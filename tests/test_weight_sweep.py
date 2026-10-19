@@ -1,5 +1,7 @@
 """CPU-only checks for pmcr.weight_sweep (no XPU, data or checkpoints)."""
+import contextlib
 import copy
+import io
 import json
 import tempfile
 import types
@@ -21,8 +23,10 @@ from pmcr.weight_sweep import (
     checkpoint,
     digest_tree,
     episode_digest,
+    parse_args,
     probe,
     publish_json,
+    require_finite_training_state,
 )
 
 
@@ -67,6 +71,32 @@ class FakeVolumes:
     def get(self, patient_id):
         self.read.append(patient_id)
         return {"patient_id": patient_id}
+
+
+class ArgumentTests(unittest.TestCase):
+    def test_initial_sweep_defaults_do_not_touch_accelerator(self):
+        with patch("torch.xpu.is_available", side_effect=AssertionError("no GPU query")):
+            args = parse_args(["--out", "unused-output"])
+        self.assertEqual(args.steps, 94)
+        self.assertEqual(tuple(args.lambdas), (0.0, 0.005, 0.05, 0.5))
+        self.assertEqual(args.steps * len(args.lambdas), 376)
+
+    def test_fixed_long_pair_is_bounded(self):
+        args = parse_args(["--out", "unused-output", "--steps", "2000",
+                           "--lambdas", "0", "0.05", "--max-seconds", "7200"])
+        self.assertEqual(args.steps * len(args.lambdas), 4000)
+        self.assertEqual(args.lambdas, [0.0, 0.05])
+        self.assertEqual(args.max_seconds, 7200)
+
+    def test_invalid_or_duplicate_requests_fail_before_io(self):
+        requests = (["--steps", "0"], ["--steps", "2001"], ["--steps", "2000"],
+                    ["--lambdas", "0", "0"], ["--lambdas", "nan"],
+                    ["--lambdas", "-0.05"], ["--max-seconds", "7201"],
+                    ["--max-seconds", "nan"])
+        for request in requests:
+            with self.subTest(request=request), contextlib.redirect_stderr(io.StringIO()), \
+                    self.assertRaises(SystemExit):
+                parse_args(["--out", "unused-output", *request])
 
 
 class TrainOnlyVolumesTests(unittest.TestCase):
@@ -129,6 +159,9 @@ class ProbeTests(unittest.TestCase):
     def test_real_tiny_model_probe_is_readonly_and_uses_hard_dice(self):
         episode = make_episode()
         model = make_model()
+        observed_parameter = next(model.encoder.parameters())
+        pending_gradient = torch.ones_like(observed_parameter)
+        observed_parameter.grad = pending_gradient.clone()
         before = digest_tree(model.state_dict())
         memory = model.crr.memory.clone()
         valid = model.crr.valid.clone()
@@ -149,6 +182,8 @@ class ProbeTests(unittest.TestCase):
         self.assertTrue(torch.equal(model.crr.memory, memory))
         self.assertTrue(torch.equal(model.crr.valid, valid))
         self.assertTrue(torch.equal(model.crr._generator.get_state(), rng))
+        assert observed_parameter.grad is not None
+        self.assertTrue(torch.equal(observed_parameter.grad, pending_gradient))
 
         args, kwargs = captured["args"], captured["kwargs"]
         self.assertEqual(len(args), 3)
@@ -183,6 +218,26 @@ class ProbeTests(unittest.TestCase):
         self.assertAlmostEqual(row["segmentation"], float(-selected.mean() / 2), places=6)
         self.assertEqual(row["episode"], episode_digest(episode))
         self.assertEqual(row["class_id"], episode.class_id)
+
+
+class FiniteStateTests(unittest.TestCase):
+    def test_model_and_momentum_must_remain_finite(self):
+        model = make_model()
+        optimizer = torch.optim.SGD(model.parameters(), lr=.001, momentum=.9)
+        parameter = next(model.parameters())
+        parameter.grad = torch.ones_like(parameter)
+        optimizer.step()
+        require_finite_training_state(model, optimizer)
+        optimizer.state[parameter]["momentum_buffer"].fill_(float("inf"))
+        with self.assertRaisesRegex(RuntimeError, "optimizer"):
+            require_finite_training_state(model, optimizer)
+
+    def test_nonfinite_memory_is_rejected(self):
+        model = make_model()
+        optimizer = torch.optim.SGD(model.parameters(), lr=.001)
+        model.crr.memory[0, 0, 0] = float("nan")
+        with self.assertRaisesRegex(RuntimeError, "crr.memory"):
+            require_finite_training_state(model, optimizer)
 
 
 class ArtifactTests(unittest.TestCase):

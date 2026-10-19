@@ -137,6 +137,7 @@ def probe(model, episodes, device, weight):
                     "hard_foreground_dice": 2 * tp / denominator if denominator else 1.0,
                     "tp": tp, "fp": fp, "fn": fn,
                     **{key: float(value) for key, value in terms.items()},
+                    "pcm_diagnostics": pcm["diagnostics"],
                     "encoder_spatial_variance": float(outputs["query_features"].var(
                         dim=(-2, -1), unbiased=False).mean()),
                 })
@@ -150,6 +151,16 @@ def probe(model, episodes, device, weight):
         raise RuntimeError("nonfinite probe metric")
     return {"examples": rows, "mean_hard_foreground_dice":
             sum(row["hard_foreground_dice"] for row in rows) / len(rows)}
+
+
+def require_finite_training_state(model, optimizer):
+    for name, value in model.state_dict().items():
+        if isinstance(value, torch.Tensor) and value.is_floating_point() and not bool(torch.isfinite(value).all()):
+            raise RuntimeError(f"nonfinite model state: {name}")
+    for state in optimizer.state.values():
+        for name, value in state.items():
+            if isinstance(value, torch.Tensor) and not bool(torch.isfinite(value).all()):
+                raise RuntimeError(f"nonfinite optimizer state: {name}")
 
 
 def publish_json(path, value):
@@ -187,14 +198,24 @@ def checkpoint(path, model, optimizer, scheduler, sampler, weight, steps, config
             temporary.unlink()
 
 
-def main(argv=None):
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--steps", default=94, type=int)
+    parser.add_argument("--lambdas", nargs="+", type=float, choices=LAMBDAS, default=LAMBDAS)
     parser.add_argument("--max-seconds", default=3600, type=float)
     args = parser.parse_args(argv)
-    if not 1 <= args.steps <= 94 or not 0 < args.max_seconds <= 3600:
-        parser.error("this bounded experiment permits 1..94 steps/arm and <=3600 seconds")
+    if not 1 <= args.steps <= 2000 or not 0 < args.max_seconds <= 7200:
+        parser.error("permit 1..2000 steps/arm and <=7200 cooperative wall seconds")
+    if len(set(args.lambdas)) != len(args.lambdas):
+        parser.error("duplicate weights would collide with exclusive arm directories")
+    if len(args.lambdas) * args.steps > 4000:
+        parser.error("this continuation is capped at 4000 total optimizer calls")
+    return args
+
+
+def main(argv=None):
+    args = parse_args(argv)
     if not torch.xpu.is_available():
         raise RuntimeError("XPU required; no CPU fallback")
     device = torch.device("xpu:0")
@@ -222,7 +243,7 @@ def main(argv=None):
               "manifest_sha256": common["dataset_manifest_sha256"],
               "fold": common["fold"], "novel_class": common["novel_class"],
               "setting": common["setting"], "seed": common["seed"], "shots": 1,
-              "arm": "both", "lambdas": LAMBDAS, "steps_per_arm": args.steps,
+              "arm": "both", "lambdas": args.lambdas, "steps_per_arm": args.steps,
               "optimizer": "SGD lr=.001 momentum=.9 weight_decay=.0005; NO clipping",
               "scheduler": "StepLR step_size=1000 gamma=.95",
               "pcm": "historical rms_cosine; unnormalized squared Frobenius residual",
@@ -230,8 +251,9 @@ def main(argv=None):
               "execution": execution_policy_metadata(STRICT_EXECUTION_POLICY),
               "device": str(device), "device_name": torch.xpu.get_device_name(0),
               "probe": "six fixed TRAIN augmented episodes, two/base class; eval BN/frozen bank",
+              "training_probe_steps": [0, *range(500, args.steps, 500), args.steps],
               "selection": "none; all fixed endpoints retained; no held evaluation",
-              "max_attempted_optimizer_calls": 4 * args.steps,
+              "max_attempted_optimizer_calls": len(args.lambdas) * args.steps,
               "max_seconds": args.max_seconds, "max_output_bytes": 2 * 1024 ** 3,
               "wall_budget_policy": "cooperative step-boundary stop; iteration/probe/checkpoint flush can overshoot",
               "sources": sources}
@@ -261,7 +283,7 @@ def main(argv=None):
     report = {"config": config, "results": results}
     try:
         with execution_context(STRICT_EXECUTION_POLICY):
-            for weight in LAMBDAS:
+            for weight in args.lambdas:
                 if stop[0] or time.monotonic() - start >= args.max_seconds:
                     raise InterruptedError("stop requested or wall budget exhausted; queue not advanced")
                 random.seed(common["seed"])
@@ -330,7 +352,14 @@ def main(argv=None):
                     result["history"].append(row)
                     if step == 1 or step % 10 == 0 or step == args.steps:
                         print(json.dumps({"lambda_be": weight, **row}), flush=True)
+                    if step % 500 == 0 and step < args.steps:
+                        require_finite_training_state(model, optimizer)
+                        measured = probe(model, probes, device, weight)
+                        result.setdefault("intermediate_probes", []).append({"step": step, **measured})
+                        print(json.dumps({"lambda_be": weight, "probe_step": step,
+                                          "training_dice": measured["mean_hard_foreground_dice"]}), flush=True)
                 optimizer.zero_grad(set_to_none=True)
+                require_finite_training_state(model, optimizer)
                 result["completed_steps"] = arm_steps
                 result["episode_stream_sha256"] = digest_tree(fingerprints)
                 result["after"] = probe(model, probes, device, weight)
