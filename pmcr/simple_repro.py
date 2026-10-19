@@ -10,9 +10,11 @@ Reference equations (paper numbering) and explicit departures:
 
 * Eq. 1-2  the paper writes a raw pixel affinity ``A = Fq^T Fs`` over support
   foreground pixels, SVD ``A = U S V^T`` and prototype projections
-  ``Ps = Vh Fs^T`` / ``Pq = U^T Fq^T``.  This file cosine-normalises the factors
-  before the dot product; that bounded variant is **our departure**, not a paper
-  requirement (the audit quotes Eq. 1 as a raw dot product).
+  ``Ps = Vh Fs^T`` / ``Pq = U^T Fq^T``.  The default ``historical`` PCM uses the
+  audited :class:`pmcr.reproduction.pcm.RealPCM` ``rms_cosine`` numerics, which
+  cosine-normalises the affinity factors; the local ``matched``/``literal``
+  experiments normalise every similarity.  Both are disclosed numerical choices,
+  not paper requirements (the audit quotes Eq. 1 as a raw dot product).
 * Eq. 3-5  nine dense single-head QKV attention modules (support, query, joint)
   with sigmoid scores divided by ``sqrt(C)`` and an unaveraged value sum.
 * Eq. 6-7  entropic transport ``min <T,C> + mu sum T log T`` solved by Sinkhorn
@@ -32,25 +34,33 @@ The classifier is also the audited support-conditioned
 local+global prototypes); it has no parameters, so an SSL checkpoint contains
 encoder tensors only.
 
-Cosine-bounded numerics (a disclosed departure)
------------------------------------------------
-Every similarity below is a cosine: inputs are unit-normalised with
-``F.normalize(..., eps=1e-6)`` before each dot product, so pixel affinity,
-prototype projections, ``Mb`` and ``Ref`` all have entries in ``[-1, 1]`` and no
-unbounded raw dot product is ever formed.  This is a numerical choice, not a
-recovered paper requirement.
+PCM modes (explicit, not interchangeable)
+------------------------------------------
+``--pcm-loss historical`` (the CLI and model default) is the method used by the
+weight sweep: the imported audited ``RealPCM`` with ``numerics='rms_cosine'``,
+all nine dense single-head QKV projections, RMS-normalised attention, unit
+cosine ``Mb``/``Ref``, the literal Eq. 9 residual ``||MbT - Ref||^2_F`` and the
+reference 100-iteration Sinkhorn solve.  It is called *historical* because it is
+the preserved sweep path, not because it is author-identical.
 
-``--pcm-loss matched`` (default) Frobenius-normalises both sides before the
-squared residual::
+``--pcm-loss matched`` and ``--pcm-loss literal`` are local experimental
+alternatives.  They use the cosine-everywhere :class:`PCM` below.  ``matched``
+Frobenius-normalises both sides before the squared residual::
 
     L_be = || MbT / ||MbT||_F  -  Ref / ||Ref||_F ||^2_F
 
-so ``0 <= L_be <= 4``; the literal Eq. 9 residual ``||MbT - Ref||^2_F`` is also
-computed and logged for comparison.  ``matched`` is a disclosed experiment for
-the requested lambda_BE sweep, not a claim that the paper's Eq. 9 is wrong.
-Both variants are scale invariant in this cosine PCM: the value projections are
-linear while Q/K and the reported similarities are normalised.  There is no
-100x scale-change claim unless an isolated raw-tensor residual example is shown.
+so ``0 <= L_be <= 4``; ``literal`` uses the local cosine PCM's unnormalised
+squared residual.  Neither experimental mode reproduces the historical sweep
+objective, and neither is the default.
+
+The default supervised loss is the audited canonical ablation objective
+``CE/2 + lambda_be * L_be + 1.0 * Dice`` implemented by
+:func:`pmcr.reproduction.losses.ablation_loss`, using its verified composite
+log-softmax categorical CE.  ``--ce-implementation native`` remains available
+for comparison, but the composite implementation is the default because native
+categorical CE is not supported by strict XPU execution.  ``lambda_be`` keeps
+the printed default ``0.5``; recipes that need another value (the full grid
+uses ``0.05``) must pass it explicitly.
 
 Historical observations, kept deliberately narrow
 -------------------------------------------------
@@ -76,8 +86,9 @@ Deliberate simplifications versus the reference equations
 3. Eq. 6 follows standard convex Sinkhorn (``exp(-cost/mu)``) with the sign that
    the paper prints inconsistently; see the audit.  ``N`` is the pixel-mean
    cosine marginal followed by softmax, which the paper does not pin down.
-4. The PCM attention keeps the reference structure with one common fixed
-   prototype count; the CRR branch itself is imported in full (item 5 below).
+4. The local experimental PCM attention keeps one common fixed prototype count;
+   the default ``historical`` PCM and the CRR branch are imported audited
+   modules, not local variants.
 5. The CRR prototype bank is the audited 5 slots per class, with updates made
    only from detached feature centroids after a successful optimizer step.
 6. The two stages are the reference's staging (SSL init, then supervised
@@ -96,8 +107,11 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import random
 import sys
+import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -107,8 +121,13 @@ from torch.nn import functional as F
 
 from pmcr.reproduction.crr import RealCRR as CRR
 from pmcr.reproduction.data import ChaosVolumes
+from pmcr.reproduction.execution import COMPOSITE_CE
+from pmcr.reproduction.losses import ablation_loss
 from pmcr.reproduction.model import AdaptiveLocalPrototypeModule, COCOResNet101Encoder
+from pmcr.reproduction.pcm import RealPCM
 from pmcr.reproduction.protocol import (
+    ORGAN_CLASS_IDS,
+    PatientSplit,
     candidate_ssl_slices,
     leave_one_organ_classes,
     patient_split,
@@ -117,7 +136,9 @@ from pmcr.reproduction.protocol import (
 __all__ = [
     "ARMS",
     "PCM",
+    "PCM_MODES",
     "CRR",
+    "SSLContext",
     "SimplePMCR",
     "build_model",
     "default_ssl_init",
@@ -149,6 +170,16 @@ SSL_CLASS_WEIGHTS = (0.05, 1.0)
 DEFAULT_LAMBDA_BE = 0.5
 #: Paper Eq. 17 weight of the global soft Dice term.
 DICE_WEIGHT = 1.0
+#: PCM implementations selectable from the CLI.  Only ``historical`` is the sweep path.
+PCM_MODES = ("historical", "matched", "literal")
+#: Default PCM mode: imported RealPCM with rms_cosine numerics.
+DEFAULT_PCM = "historical"
+#: Explicit local training-pair conventions; evaluation patients remain disjoint.
+PAIR_POLICIES = ("strict", "single-source-views-v1")
+#: Accepted supervised CE implementations (canonical composite is the default).
+CE_IMPLEMENTATIONS = (COMPOSITE_CE, "native")
+#: SSL checkpoint format produced by the preserved SSL training stage.
+SSL_CHECKPOINT_FORMAT = "pmcr-reproduction-ssl-alp-v1"
 #: Longitudinal parts of the P=3 evaluation protocol.
 ROI_PARTS = 3
 #: Default experiment directory holding the frozen spec and SSL checkpoint.
@@ -178,12 +209,128 @@ def _tile(slice_array, device):
     return tensor.unsqueeze(0).unsqueeze(0).repeat(1, 3, 1, 1)
 
 
+def _setting_number(value):
+    """Normalise the two protocol spellings to 1/2; reject anything else."""
+    if isinstance(value, bool):
+        raise ValueError(f"setting must be 1 or 2, got {value!r}")
+    if value in (1, "setting1"):
+        return 1
+    if value in (2, "setting2"):
+        return 2
+    raise ValueError(f"setting must be 1 or 2, got {value!r}")
+
+
+def _canonical_split(split):
+    """The checkpoint list representation; mirrors fit._canonical_split."""
+    if (not isinstance(split, dict)
+            or set(split) != {"train_ids", "query_ids", "support_id"}
+            or not isinstance(split["train_ids"], (tuple, list))
+            or not isinstance(split["query_ids"], (tuple, list))):
+        raise ValueError("expected patient split is malformed")
+    return {"train_ids": list(split["train_ids"]),
+            "query_ids": list(split["query_ids"]), "support_id": split["support_id"]}
+
+
+def _sha256_file(path):
+    """Hash a file exactly as the production provenance helpers do."""
+    digest = hashlib.sha256()
+    try:
+        with open(path, "rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(chunk)
+    except OSError as error:
+        raise FileNotFoundError(f"cannot read {path} for hashing: {error}") from error
+    return digest.hexdigest()
+
+
+def _dataset_manifest_sha256(processed):
+    """Hash ``processed/manifest.json``; ``None`` when the manifest is absent."""
+    manifest = Path(processed) / "manifest.json"
+    return _sha256_file(manifest) if manifest.is_file() else None
+
+
+@dataclass(frozen=True)
+class SSLContext:
+    """Explicit expected identity of an SSL initializer supplied by the caller.
+
+    There is no default context.  A caller that passes ``ssl_init`` must also pass
+    the fold, setting, novel class, patient split, dataset manifest hash and the
+    actual checkpoint step it expects.  Setting 1 does not compare novel classes:
+    its SSL candidate pool is independent of the held organ, so the same
+    initializer is reusable across novel classes only under that condition.
+    Setting 2 does compare the novel class exactly, because the candidate pool
+    excluded that organ during SSL training.
+    """
+
+    fold: int
+    setting: int
+    novel_class: int
+    split: PatientSplit
+    dataset_manifest_sha256: str | None
+    step: int
+    sha256: str | None = None
+
+
+def _validate_ssl_source(payload, context, path):
+    """Validate an SSL payload against explicit context before any model mutation."""
+    if not isinstance(context, SSLContext):
+        raise ValueError("ssl_init requires an explicit SSLContext; no default is assumed")
+    if not isinstance(payload, dict) or payload.get("format") != SSL_CHECKPOINT_FORMAT:
+        got = payload.get("format") if isinstance(payload, dict) else None
+        raise ValueError(f"ssl_init is not an old SSL checkpoint (format={got!r})")
+    saved = payload.get("config")
+    if not isinstance(saved, dict):
+        raise ValueError("ssl_init checkpoint is missing its run configuration")
+    try:
+        saved_fold = int(saved.get("fold", -1))
+    except (TypeError, ValueError) as error:
+        raise ValueError("ssl_init fold is not an integer") from error
+    if saved_fold != int(context.fold):
+        raise ValueError("ssl_init fold does not match this run")
+    saved_setting = 2 if saved.get("setting") in (2, "setting2") else 1
+    context_setting = _setting_number(context.setting)
+    if saved_setting != context_setting:
+        raise ValueError("ssl_init setting does not match this run")
+    if saved_setting == 2 and saved.get("novel_class") != context.novel_class:
+        raise ValueError(
+            "ssl_init Setting 2 checkpoint must declare the same novel_class")
+    if _canonical_split(payload.get("split")) != _canonical_split(context.split):
+        raise ValueError("ssl_init patient split does not match this run")
+    if payload.get("dataset_manifest_sha256") != context.dataset_manifest_sha256:
+        raise ValueError("ssl_init dataset manifest hash does not match this run")
+    step = payload.get("global_step")
+    if isinstance(step, bool) or not isinstance(step, int):
+        raise ValueError("ssl_init checkpoint has no integer global_step")
+    if step != int(context.step):
+        raise ValueError("ssl_init global_step does not match the expected step")
+    classes = payload.get("classes")
+    if isinstance(classes, dict):
+        for group in ("train", "test"):
+            for class_id in classes.get(group, ()):
+                if int(class_id) not in ORGAN_CLASS_IDS:
+                    raise ValueError(
+                        f"ssl_init declared a non-semantic class {class_id!r}; "
+                        "class 0 is inert and never a protocol class")
+    actual_sha = _sha256_file(path)
+    if context.sha256 is not None and actual_sha != context.sha256:
+        raise ValueError("ssl_init file hash does not match the expected SHA-256")
+    protocol = ("ssl-alp-setting2-exact-novel-class" if saved_setting == 2
+                else "ssl-alp-setting1-novel-class-independent")
+    return {"path": str(path), "sha256": actual_sha, "global_step": step,
+            "setting": saved_setting, "novel_class": saved.get("novel_class"),
+            "fold": saved_fold, "dataset_manifest_sha256":
+            payload.get("dataset_manifest_sha256"), "source_protocol": protocol}
+
+
 # ------------------------------------------------------------------------ PCM
 class PCM(nn.Module):
-    """Prototype correlation matching branch (Eqs. 1-9) in cosine-bounded form.
+    """Experimental local prototype correlation branch (Eqs. 1-9).
 
-    The nine dense QKV projections are single-head (H=1) and dense (d=C), exactly
-    as Eqs. 3-5 write them.  Every similarity used here is a cosine.
+    This cosine-everywhere module is retained only for the explicitly labelled
+    ``matched``/``literal`` experiments.  The default ``historical`` path is the
+    imported audited :class:`pmcr.reproduction.pcm.RealPCM`, not this class.  The
+    nine dense QKV projections are single-head (H=1) and dense (d=C), as Eqs. 3-5
+    write them; every similarity used here is a cosine.
     """
 
     def __init__(self, channels=256, prototypes=PROTOTYPES, mu=MU,
@@ -324,21 +471,43 @@ class PCM(nn.Module):
 
 # ----------------------------------------------------------------- full model
 class SimplePMCR(nn.Module):
-    """Encoder + ALP classifier + optional PCM/CRR branches, driven by ``--arm``."""
+    """Encoder + ALP classifier + optional PCM/CRR branches, driven by ``--arm``.
+
+    ``pcm_loss='historical'`` (default) builds the imported audited ``RealPCM``
+    with ``rms_cosine`` numerics, exactly as in the weight sweep.  ``'matched'``
+    and ``'literal'`` build the local experimental :class:`PCM`; they are kept
+    available but are explicitly not the historical objective.
+    """
 
     def __init__(self, encoder, arm="full", channels=256, feature_size=(32, 32),
-                 pcm_loss="matched"):
+                 pcm_loss=DEFAULT_PCM, seed=1234):
         super().__init__()
         if arm not in ARMS:
             raise ValueError(f"arm must be one of {ARMS}, got {arm!r}")
+        if pcm_loss not in PCM_MODES:
+            raise ValueError(f"pcm_loss must be one of {PCM_MODES}, got {pcm_loss!r}")
         self.arm = arm
         self.channels = int(channels)
+        self.pcm_loss = pcm_loss
+        self.seed = seed
         self.encoder = encoder
-        self.pcm = PCM(channels, variant=pcm_loss)
+        if pcm_loss == "historical":
+            # Imported audited sweep path: nine dense QKV projections, rms_cosine
+            # numerics, literal Eq. 9 residual, reference Sinkhorn defaults.
+            self.pcm = RealPCM(channels=channels, prototypes=PROTOTYPES,
+                               numerics="rms_cosine")
+        else:
+            self.pcm = PCM(channels, variant=pcm_loss)
         # Audited full CRR (5 slots per class and the original centroid recipe).
-        self.crr = CRR(channels=channels, feature_size=feature_size, max_shots=1)
+        self.crr = CRR(channels=channels, feature_size=feature_size, seed=seed,
+                      max_shots=1)
         # Parameter-free adaptive local/global prototype classifier.
         self.classifier = AdaptiveLocalPrototypeModule()
+
+    @property
+    def pcm_numerics(self):
+        """Numerics identifier for report metadata (``None`` for local experiments)."""
+        return "rms_cosine" if self.pcm_loss == "historical" else None
 
     @property
     def use_pcm(self):
@@ -374,9 +543,18 @@ class SimplePMCR(nn.Module):
         diagnostics = {}
         # PCM and CRR consume the original support masks.  Only the ALP masks are
         # bilinearly resized to feature resolution below.
+        pcm_diagnostics = None
         if self.use_pcm and self.training:
-            loss_be, per_shot = self.pcm(support, query, support_masks)
-            diagnostics["pcm"] = per_shot
+            pcm_output = self.pcm(support, query, support_masks)
+            if isinstance(pcm_output, dict):
+                # Imported RealPCM (historical): {"loss_be", "diagnostics"}.
+                loss_be = pcm_output["loss_be"]
+                pcm_diagnostics = pcm_output["diagnostics"]
+                diagnostics["pcm"] = [pcm_diagnostics]
+            else:
+                # Local experimental PCM: (loss, per-shot diagnostics).
+                loss_be, per_shot = pcm_output
+                diagnostics["pcm"] = per_shot
         if self.use_crr:
             if bank_class_id is None:
                 raise ValueError("the CRR arm needs an explicit organ class id")
@@ -396,45 +574,87 @@ class SimplePMCR(nn.Module):
                   "features": refined, "refined_query_features": refined,
                   "encoder_features": query, "support_features": support,
                   "query_features": query}
+        if pcm_diagnostics is not None:
+            output["pcm_diagnostics"] = pcm_diagnostics
         if centroids is not None:
             output["centroids"] = centroids
         return output
 
 
+def _validate_encoder_state(state, expected, path):
+    """Check the complete SSL encoder state before any tensor is copied."""
+    expected = {f"encoder.{key}": value for key, value in expected.items()}
+    if set(state) != set(expected):
+        missing = sorted(set(expected) - set(state))
+        unexpected = sorted(set(state) - set(expected))
+        raise ValueError(
+            f"SSL initializer {path} keys do not match the encoder; "
+            f"missing={missing}, unexpected={unexpected}")
+    checked = {}
+    for key, reference in expected.items():
+        value = state[key]
+        if not isinstance(value, torch.Tensor):
+            raise ValueError(f"SSL initializer tensor is not a tensor: {key}")
+        if value.shape != reference.shape:
+            raise ValueError(
+                f"SSL initializer shape mismatch for {key}: "
+                f"{tuple(value.shape)} != {tuple(reference.shape)}")
+        if value.dtype != reference.dtype:
+            raise ValueError(
+                f"SSL initializer dtype mismatch for {key}: "
+                f"{value.dtype} != {reference.dtype}")
+        if value.is_floating_point() and not bool(torch.isfinite(value).all()):
+            raise ValueError(f"SSL initializer contains non-finite values: {key}")
+        checked[key.split("encoder.", 1)[1]] = value
+    return checked
+
+
 def build_model(arm="full", ssl_init=None, weights=None, channels=256,
-                device: str | torch.device = "cpu", encoder=None, pcm_loss="matched"):
+                device: str | torch.device = "cpu", encoder=None,
+                pcm_loss=DEFAULT_PCM, seed=1234, ssl_context=None):
     """Build the model, optionally restoring the frozen SSL encoder checkpoint.
 
     Only the encoder is restored; the parameter-free ALP classifier and the
     PCM/CRR heads start fresh, which is the staged recipe used by the audited
     implementation.  The SSL artifact's ``model`` mapping contains encoder
-    tensors only.  A requested but missing initializer fails loudly instead of
-    silently training from a random encoder.
+    tensors only.  A requested initializer requires an explicit
+    :class:`SSLContext` and is validated before any model is built or moved, so a
+    mismatch cannot partially mutate a caller-supplied encoder.  A requested but
+    missing initializer fails loudly instead of silently training from a random
+    encoder; passing no initializer keeps the fresh-encoder test path.
     """
-    if ssl_init is not None:
+    raw_state = None
+    ssl_path = None
+    if ssl_init is None:
+        if ssl_context is not None:
+            raise ValueError("ssl_context was supplied without an SSL initializer")
+        report = {"kind": "fresh-encoder", "ssl_init": None,
+                  "ssl_init_sha256": None, "ssl_step": None,
+                  "source_protocol": "fresh-encoder-no-ssl", "restored": 0}
+    else:
         ssl_path = Path(ssl_init)
         if not ssl_path.is_file():
             raise FileNotFoundError(f"SSL initializer not found: {ssl_path}")
         payload = torch.load(ssl_path, map_location="cpu", weights_only=True)
-        state = payload.get("model", payload) if isinstance(payload, dict) else payload
-        if not isinstance(state, dict):
+        provenance = _validate_ssl_source(payload, ssl_context, ssl_path)
+        raw_state = payload.get("model")
+        if not isinstance(raw_state, dict):
             raise ValueError(f"SSL initializer {ssl_path} has no state mapping")
-        encoder_state = {key.split("encoder.", 1)[1]: value for key, value in state.items()
-                         if key.startswith("encoder.")}
-    else:
-        payload = None
-        encoder_state = None
+        report = {**provenance, "kind": "ssl-init", "ssl_init": str(ssl_path),
+                  "ssl_init_sha256": provenance["sha256"],
+                  "ssl_step": provenance["global_step"],
+                  "restored": len(raw_state)}
     if encoder is None:
         encoder = COCOResNet101Encoder(weights_path=weights, channels=channels)
-    model = SimplePMCR(encoder, arm=arm, channels=channels, pcm_loss=pcm_loss)
-    report = {"ssl_init": None, "ssl_step": None, "restored": 0}
-    if encoder_state is not None:
-        # Strict key and shape checking: the shared SSL state is the full encoder.
+    model = SimplePMCR(encoder, arm=arm, channels=channels, pcm_loss=pcm_loss,
+                       seed=seed)
+    if raw_state is not None:
+        # Validate the complete shared state before load_state_dict can copy any
+        # tensor into a caller-supplied encoder and then fail.
+        encoder_state = _validate_encoder_state(raw_state, model.encoder.state_dict(),
+                                                ssl_path)
         model.encoder.load_state_dict(encoder_state)
-        report = {"ssl_init": str(ssl_init),
-                  "ssl_step": (payload.get("global_step")
-                               if isinstance(payload, dict) else None),
-                  "restored": len(encoder_state)}
+        report["restored"] = len(encoder_state)
     return model.to(device), report
 
 
@@ -447,22 +667,27 @@ def global_soft_dice(logits, target):
                   / (probabilities.sum() + onehot.sum()).clamp_min(EPS))
 
 
-def supervised_loss(outputs, target, arm, lambda_be=DEFAULT_LAMBDA_BE):
+def supervised_loss(outputs, target, arm, lambda_be=DEFAULT_LAMBDA_BE,
+                    ce_implementation=COMPOSITE_CE):
     """Eq. 17: ``CE/C + lambda_be * L_be + 1.0 * Dice`` with per-term values.
 
-    ``CE`` is divided by the class count exactly once, here and nowhere else.
-    Dice is held on for every arm (the factorial's ``000`` baseline is PCM/CRR
-    off, Dice on); only the prototype term follows the arm, so switching the arm
-    changes which terms are active.
+    This delegates to the audited :func:`pmcr.reproduction.losses.ablation_loss`
+    so the canonical composite categorical CE is used by default (native CE is
+    not supported by strict XPU execution).  ``CE`` is divided by the class count
+    exactly once.  Dice is held on for every arm (the factorial's ``000``
+    baseline is PCM/CRR off, Dice on); only the prototype term follows the arm.
     """
-    logits = outputs["logits"]
-    segmentation = F.cross_entropy(logits, target) / logits.shape[1]
-    prototype = outputs["loss_be"] if arm in ("pcm", "full") else logits.new_zeros(())
-    weighted = float(lambda_be) * prototype
-    dice = global_soft_dice(logits, target)
-    total = segmentation + weighted + DICE_WEIGHT * dice
-    return {"total": total, "segmentation": segmentation, "prototype": prototype,
-            "prototype_weighted": weighted, "dice": dice}
+    if ce_implementation not in CE_IMPLEMENTATIONS:
+        raise ValueError(f"ce_implementation must be one of {CE_IMPLEMENTATIONS}, "
+                         f"got {ce_implementation!r}")
+    terms = ablation_loss(outputs, target,
+                          pcm_enabled=arm in ("pcm", "full"), dice_enabled=True,
+                          pcm_weight=lambda_be, dice_weight=DICE_WEIGHT,
+                          ce_implementation=ce_implementation)
+    prototype = terms["pcm"]
+    return {"total": terms["total"], "segmentation": terms["segmentation"],
+            "prototype": prototype, "prototype_weighted":
+            float(lambda_be) * prototype, "dice": terms["dice"]}
 
 
 def loss_shares(terms):
@@ -594,8 +819,11 @@ def episode_stream(volumes, split, train_classes, test_classes, setting, seed, c
                "class": target}
 
 
-def _ground_truth_pools(volumes, split, train_classes, test_classes, setting):
-    """Balanced per-class positive candidate pools with a two-patient preflight."""
+def _ground_truth_pools(volumes, split, train_classes, test_classes, setting,
+                        pair_policy="strict"):
+    """Positive pools; an explicitly requested single-source exception is narrow."""
+    if pair_policy not in PAIR_POLICIES:
+        raise ValueError(f"unknown training pair policy: {pair_policy}")
     pools = {}
     for class_id in train_classes:
         entries = []
@@ -606,29 +834,31 @@ def _ground_truth_pools(volumes, split, train_classes, test_classes, setting):
             slices = candidate_ssl_slices(positive, label, test_classes, setting)
             entries.extend((str(patient_id), int(index)) for index in slices)
         patients = {patient for patient, _ in entries}
-        if len(patients) < 2:
+        single_source = len(patients) == 1 and len(entries) == 1
+        if len(patients) < 2 and not (
+                pair_policy == "single-source-views-v1" and single_source):
             raise ValueError(
                 f"class {class_id} has positive ground-truth slices in only "
-                f"{len(patients)} training patient(s); at least 2 are required")
+                f"{len(patients)} training patient(s); at least 2 are required "
+                "unless the explicit single-source view convention applies")
         pools[int(class_id)] = entries
     return pools
 
 
 def ground_truth_stream(volumes, split, train_classes, test_classes, setting, seed,
-                        count=None):
-    """Yield class-balanced, patient-disjoint one-shot ground-truth episodes.
+                        count=None, pair_policy="strict"):
+    """Class-balanced one-shot episodes, with distinct training patients by default.
 
-    Every candidate slice is positive for its semantic organ and is filtered by
-    ``candidate_ssl_slices`` exactly as the SSL pool is (Setting 2 therefore
-    drops slices containing a held class).  A preflight check fails if any class
-    has fewer than two positive training patients; there is no silent fallback.
-    Support and query always come from distinct training patients, and the
-    returned masks are binary.  ``count=None`` yields forever.
+    Setting 2 excludes novel-containing slices in both roles. Only the explicit
+    ``single-source-views-v1`` convention permits independently augmented views
+    of one training image when that class has exactly one eligible image. This
+    is a local completion convention, not recovered author behavior. It never
+    admits held patients or relaxes image exclusion. ``count=None`` is infinite.
     """
     classes = tuple(int(class_id) for class_id in train_classes)
     if not classes:
         raise ValueError("train_classes must not be empty")
-    pools = _ground_truth_pools(volumes, split, classes, test_classes, setting)
+    pools = _ground_truth_pools(volumes, split, classes, test_classes, setting, pair_policy)
     rng = np.random.default_rng(seed)
 
     def generate():
@@ -642,9 +872,12 @@ def ground_truth_stream(volumes, split, train_classes, test_classes, setting, se
             class_id = int(order.pop())
             entries = pools[class_id]
             patients = sorted({patient for patient, _ in entries})
-            support_patient, query_patient = rng.choice(patients, size=2, replace=False)
-            support_patient = str(support_patient)
-            query_patient = str(query_patient)
+            if len(patients) == 1:
+                support_patient = query_patient = patients[0]
+            else:
+                support_patient, query_patient = rng.choice(patients, size=2, replace=False)
+                support_patient = str(support_patient)
+                query_patient = str(query_patient)
             support_entries = [entry for entry in entries if entry[0] == support_patient]
             query_entries = [entry for entry in entries if entry[0] == query_patient]
             _, support_index = support_entries[int(rng.integers(0, len(support_entries)))]
@@ -664,7 +897,10 @@ def ground_truth_stream(volumes, split, train_classes, test_classes, setting, se
                    "support_patient": str(support_patient),
                    "query_patient": str(query_patient),
                    "support_slice": int(support_index),
-                   "query_slice": int(query_index), "class": class_id}
+                   "query_slice": int(query_index), "class": class_id,
+                   "pair_policy": pair_policy,
+                   "pair_origin": ("independent-views-single-source" if len(patients) == 1
+                                   else "distinct-training-patients")}
 
     return generate()
 
@@ -691,7 +927,7 @@ def _episode_tensors(episode, device):
 
 
 def _episode_fingerprint(episode):
-    """Short hash of the complete episode actually consumed by an optimizer step."""
+    """SHA-256 of the complete episode actually consumed by an optimizer step."""
     digest = hashlib.sha256()
     for key in ("support_patient", "query_patient", "support_slice", "query_slice",
                 "class"):
@@ -700,7 +936,7 @@ def _episode_fingerprint(episode):
         array = np.ascontiguousarray(np.asarray(episode[key]))
         digest.update(f"{key}:{array.dtype}:{array.shape}|".encode())
         digest.update(array.tobytes())
-    return digest.hexdigest()[:16]
+    return digest.hexdigest()
 
 
 def train_ssl(model, episodes, steps, device, lr=1e-3, log=print):
@@ -763,7 +999,9 @@ def train_ssl(model, episodes, steps, device, lr=1e-3, log=print):
 
 
 def train_gt(model, volumes, split, train_classes, seed, steps, device,
-             lambda_be=DEFAULT_LAMBDA_BE, lr=1e-3, log=print, setting=1):
+             lambda_be=DEFAULT_LAMBDA_BE, lr=1e-3, log=print, setting=1,
+             ce_implementation=COMPOSITE_CE, pair_policy="strict",
+             stop_requested=None, optimizer_observer=None):
     """Stage 2: Eq. 17 on class-balanced ground-truth episodes.
 
     Every loop iteration consumes one complete episode and performs exactly one
@@ -777,20 +1015,26 @@ def train_gt(model, volumes, split, train_classes, seed, steps, device,
                  if class_id not in set(train_classes))
     if not held:
         raise ValueError("train_classes must leave at least one held class")
-    episodes = ground_truth_stream(volumes, split, train_classes, held, setting, seed)
+    episodes = ground_truth_stream(volumes, split, train_classes, held, setting, seed,
+                                   pair_policy=pair_policy)
     optimizer = torch.optim.SGD([p for p in model.parameters() if p.requires_grad],
                                 lr=lr, momentum=0.9, weight_decay=5e-4)
+    if optimizer_observer is not None:
+        optimizer_observer(optimizer)
     scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=1000, gamma=0.95)
     model.train()
     history = []
     for step in range(int(steps)):
+        if stop_requested is not None and stop_requested():
+            break
         episode = next(episodes)
         images, masks, query, target = _episode_tensors(episode, device)
         target = target[None].long()
         class_id = int(episode["class"])
         bank = class_id - 1
         outputs = _logits_of(model, images, masks, query, bank)
-        terms = supervised_loss(outputs, target, model.arm, lambda_be)
+        terms = supervised_loss(outputs, target, model.arm, lambda_be,
+                                ce_implementation=ce_implementation)
         if not bool(torch.isfinite(terms["total"]).all()):
             raise RuntimeError(f"non-finite ground-truth loss at step {step + 1}")
         optimizer.zero_grad(set_to_none=True)
@@ -811,6 +1055,7 @@ def train_gt(model, volumes, split, train_classes, seed, steps, device,
                  "prototype": float(terms["prototype"].detach()),
                  "dice": float(terms["dice"].detach()), "shares": shares,
                  "lr": float(optimizer.param_groups[0]["lr"]),
+                 "pair_policy": pair_policy, "pair_origin": episode["pair_origin"],
                  "episode": {"support_patient": episode["support_patient"],
                              "query_patient": episode["query_patient"],
                              "support_slice": episode.get("support_slice"),
@@ -821,6 +1066,8 @@ def train_gt(model, volumes, split, train_classes, seed, steps, device,
                       (outputs["diagnostics"].get("pcm") or [{}])[0].items()})
         history.append(entry)
         log(step + 1, entry)
+        if stop_requested is not None and stop_requested():
+            break
     return history
 
 
@@ -874,7 +1121,7 @@ def evaluate(model, volumes, fold, novel_class, device, parts=ROI_PARTS):
 
 # ------------------------------------------------------------------------ main
 def default_ssl_init(run_dir=DEFAULT_RUN):
-    """Read the frozen SSL checkpoint path from the experiment spec, if present."""
+    """Read the spec's SSL path; a helper only, never an implicit main() default."""
     spec = Path(run_dir) / "experiment_spec.json"
     if not spec.is_file():
         return None
@@ -890,7 +1137,11 @@ def build_parser():
     parser = argparse.ArgumentParser(description="Simple PMCR reproduction on CHAOS.")
     parser.add_argument("--processed", default="data/chaos/processed")
     parser.add_argument("--ssl-init", default=None,
-                        help="frozen SSL encoder checkpoint (default: experiment spec)")
+                        help="explicit frozen SSL encoder checkpoint; no implicit default")
+    parser.add_argument("--ssl-step", type=int, default=None,
+                        help="expected global_step inside --ssl-init (required with it)")
+    parser.add_argument("--ssl-sha256", default=None,
+                        help="expected SHA-256 of --ssl-init (required with it)")
     parser.add_argument("--weights", default=None, help="COCO encoder weights, optional")
     parser.add_argument("--fold", type=int, default=0)
     parser.add_argument("--novel-class", type=int, default=2)
@@ -902,9 +1153,14 @@ def build_parser():
     parser.add_argument("--seed", type=int, default=1234)
     parser.add_argument("--device", default="xpu")
     parser.add_argument("--out", required=True, help="exclusive JSON report path")
-    parser.add_argument("--pcm-loss", default="matched", choices=("matched", "literal"))
+    parser.add_argument("--pcm-loss", default=DEFAULT_PCM, choices=PCM_MODES,
+                        help="historical = audited RealPCM rms_cosine sweep path; "
+                             "matched/literal = local experimental PCM")
+    parser.add_argument("--ce-implementation", default=COMPOSITE_CE,
+                        choices=CE_IMPLEMENTATIONS)
     parser.add_argument("--lambda-be", type=float, default=DEFAULT_LAMBDA_BE)
     parser.add_argument("--log-every", type=int, default=100)
+    parser.add_argument("--pair-policy", choices=PAIR_POLICIES, default="strict")
     parser.add_argument("--no-eval", action="store_true")
     return parser
 
@@ -946,20 +1202,70 @@ def _print_table(history, title):
               f"{entry['dice']:>10.6f} {cells[0]} {cells[1]} {cells[2]}")
 
 
+def _publish_checkpoint(payload, path):
+    """Publish a model-only checkpoint atomically without replacing a file."""
+    path = Path(path)
+    if path.exists() or path.is_symlink():
+        raise FileExistsError(f"refusing to overwrite existing checkpoint {path}")
+    temp_path = None
+    try:
+        descriptor, temp_name = tempfile.mkstemp(
+            prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+        temp_path = Path(temp_name)
+        with os.fdopen(descriptor, "wb") as handle:
+            torch.save(payload, handle)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.link(temp_path, path)
+    except BaseException as error:
+        if temp_path is not None:
+            try:
+                temp_path.unlink()
+            except OSError as cleanup_error:
+                error.add_note(f"checkpoint temporary-file cleanup failed: {cleanup_error}")
+        raise
+    else:
+        assert temp_path is not None
+        temp_path.unlink()
+    return path
+
+
 def main(argv=None):
-    """Run both stages, evaluate, and write one exclusive JSON report."""
-    args = build_parser().parse_args(argv)
+    """Train, publish the checkpoint, then write one exclusive JSON report."""
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.ssl_init is not None:
+        if args.ssl_step is None:
+            parser.error("--ssl-step is required with --ssl-init")
+        if args.ssl_sha256 is None:
+            parser.error("--ssl-sha256 is required with --ssl-init")
+    if args.ssl_init is None and args.weights is None:
+        parser.error("refusing to run from random encoder weights; supply "
+                     "--ssl-init (with --ssl-step/--ssl-sha256) or --weights")
     output = Path(args.out)
-    if output.exists():
-        raise FileExistsError(f"refusing to overwrite {output}")
+    checkpoint = output.with_suffix(".pt")
+    if os.path.abspath(output) == os.path.abspath(checkpoint):
+        raise ValueError("--out and checkpoint path collide; choose a different report path")
+    for path, label in ((output, "report"), (checkpoint, "checkpoint")):
+        if path.exists() or path.is_symlink():
+            raise FileExistsError(f"refusing to overwrite existing {label} {path}")
     device = resolve_device(args.device)
     seed_all(args.seed)
     volumes = load_volumes(args.processed)
     split = patient_split(volumes.patient_ids, args.fold)
     train_classes, test_classes = leave_one_organ_classes(args.novel_class)
-    ssl_init = args.ssl_init if args.ssl_init is not None else default_ssl_init()
-    model, ssl_report = build_model(args.arm, ssl_init=ssl_init, weights=args.weights,
-                                    device=device, pcm_loss=args.pcm_loss)
+    if args.ssl_init is None:
+        ssl_context = None
+    else:
+        ssl_context = SSLContext(
+            fold=args.fold, setting=args.setting, novel_class=args.novel_class,
+            split=split,
+            dataset_manifest_sha256=_dataset_manifest_sha256(args.processed),
+            step=args.ssl_step, sha256=args.ssl_sha256)
+    model, ssl_report = build_model(args.arm, ssl_init=args.ssl_init,
+                                    weights=args.weights, device=device,
+                                    pcm_loss=args.pcm_loss, seed=args.seed,
+                                    ssl_context=ssl_context)
     episodes = episode_stream(volumes, split, train_classes, test_classes, args.setting,
                               args.seed)
     ssl_history = []
@@ -971,27 +1277,49 @@ def main(argv=None):
                           args.steps, device, lambda_be=args.lambda_be,
                           log=lambda step, entry: _print_step(step, entry)
                           if step % max(args.log_every, 1) == 0 else None,
-                          setting=args.setting)
+                          setting=args.setting,
+                          ce_implementation=args.ce_implementation,
+                          pair_policy=args.pair_policy)
     _print_table(gt_history[:: max(args.log_every, 1)] or gt_history, "per-step losses")
+    historical = args.pcm_loss == DEFAULT_PCM
     result = {"arm": args.arm, "seed": args.seed, "fold": args.fold,
               "novel_class": args.novel_class, "setting": args.setting,
-              "device": str(device), "steps": args.steps, "pcm_loss": args.pcm_loss,
-              "lambda_be": args.lambda_be, "ssl": ssl_report,
+              "device": str(device), "steps": args.steps,
+              "pcm_loss": args.pcm_loss, "pcm_mode": args.pcm_loss,
+              "pcm_implementation": ("pmcr.reproduction.pcm.RealPCM" if historical
+                                     else "pmcr.simple_repro.PCM"),
+              "pcm_numerics": "rms_cosine" if historical else None,
+              "pcm_experimental": not historical,
+              "ce_implementation": args.ce_implementation,
+              "lambda_be": args.lambda_be, "pair_policy": args.pair_policy,
+              "ssl": ssl_report,
+              "objective": {"segmentation": "CE/2",
+                            "prototype": "lambda_be * loss_be",
+                            "dice": DICE_WEIGHT,
+                            "pcm_default": DEFAULT_PCM},
               "train_classes": list(train_classes), "test_classes": list(test_classes),
               "ssl_history": ssl_history, "history": gt_history}
     if not args.no_eval:
         result["evaluation"] = evaluate(model, volumes, args.fold, args.novel_class, device)
         print(f"\nmean foreground Dice {result['evaluation']['mean_foreground_dice']:.6f}")
     features = gt_history[-1].get("pcm_mb_max") if gt_history else None
+    if isinstance(features, list):
+        features = features[-1] if features else None
     result["diagnostics"] = {"seed": args.seed, "final_mb_max": features,
                              "note": "feature/spatial variance is reported per step"}
+    _publish_checkpoint({"model": model.state_dict(), "arm": args.arm,
+                         "seed": args.seed, "pcm_loss": args.pcm_loss,
+                         "pcm_numerics": result["pcm_numerics"],
+                         "ssl": ssl_report, "artifact": "model-only-no-resume",
+                         "resume_supported": False,
+                         "resume_note": "model-only artifact; no optimizer, scheduler "
+                                        "or RNG state is stored, so resume is not supported"},
+                        checkpoint)
     try:
         with open(output, "x", encoding="utf-8") as handle:
             json.dump(result, handle, indent=2, sort_keys=True)
     except OSError as error:
         raise OSError(f"could not write the report {output}: {error}") from error
-    torch.save({"model": model.state_dict(), "arm": args.arm, "seed": args.seed},
-               str(output.with_suffix(".pt")))
     return result
 
 

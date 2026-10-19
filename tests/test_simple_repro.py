@@ -9,8 +9,12 @@ root::
 """
 
 import ast
+import copy
+import hashlib
 import inspect
+import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
@@ -18,19 +22,30 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from pmcr.reproduction.ablation_model import PMCRALPNet
+from pmcr.reproduction.execution import COMPOSITE_CE
+from pmcr.reproduction.losses import ablation_loss
+from pmcr.reproduction.pcm import RealPCM
+from pmcr.reproduction.protocol import patient_split
+from pmcr.reproduction.train import CHECKPOINT_FORMAT as SSL_CHECKPOINT_FORMAT
 from pmcr.simple_repro import (
     ARMS,
     CRR,
+    DEFAULT_PCM,
     PCM,
+    PCM_MODES,
     SimplePMCR,
+    SSLContext,
     alignment_loss,
     build_model,
+    build_parser,
     candidate_pool,
     episode_stream,
     evaluate,
     global_soft_dice,
     ground_truth_stream,
     loss_shares,
+    main,
     resolve_device,
     seed_all,
     supervised_loss,
@@ -55,6 +70,18 @@ class TinyEncoder(torch.nn.Module):
 
     def forward(self, images):
         return self.act(self.stem(images))
+
+
+class TinyFullEncoder(torch.nn.Module):
+    """Small full-model encoder returning 4x4 latent maps for CRR/PCM parity."""
+
+    def __init__(self, channels=8):
+        super().__init__()
+        self.conv = torch.nn.Conv2d(3, channels, 3, padding=1)
+        self.act = torch.nn.ReLU()
+
+    def forward(self, images):
+        return F.adaptive_avg_pool2d(self.act(self.conv(images)), (4, 4))
 
 
 def no_accelerator(test):
@@ -448,6 +475,122 @@ class ModelWiringTest(unittest.TestCase):
             SimplePMCR(TinyEncoder(), arm="nope", channels=CHANNELS)
 
 
+class HistoricalEquivalenceTest(unittest.TestCase):
+    """The default historical path is the audited full PMCR path, not the local PCM."""
+
+    CHANNELS = 8
+
+    def _pair(self):
+        torch.manual_seed(31)
+        reference = PMCRALPNet(TinyFullEncoder(self.CHANNELS), arm="both",
+                               channels=self.CHANNELS, feature_size=(4, 4),
+                               pcm_numerics="rms_cosine", seed=7).train()
+        candidate = SimplePMCR(TinyFullEncoder(self.CHANNELS), arm="full",
+                               channels=self.CHANNELS, feature_size=(4, 4),
+                               pcm_loss=DEFAULT_PCM, seed=7).train()
+        # "Cloned" means identical parameters, buffers and the private CRR
+        # generator state.  The state keys coincide by construction.
+        self.assertEqual(set(reference.state_dict()), set(candidate.state_dict()))
+        candidate.load_state_dict(copy.deepcopy(reference.state_dict()))
+        support = torch.randn(1, 3, 32, 32)
+        query = torch.randn(1, 3, 32, 32)
+        mask = torch.zeros(1, 32, 32)
+        mask[:, 8:24, 8:24] = 1
+        target = torch.zeros(1, 32, 32, dtype=torch.long)
+        target[:, 10:26, 6:22] = 1
+        return reference, candidate, support, mask, query, target
+
+    def _assert_close(self, left, right, message):
+        torch.testing.assert_close(left, right, rtol=1e-6, atol=1e-8, msg=message)
+
+    def test_historical_default_builds_the_audited_real_pcm(self):
+        model = SimplePMCR(TinyEncoder(), channels=CHANNELS)
+        self.assertEqual(model.pcm_loss, "historical")
+        self.assertIsInstance(model.pcm, RealPCM)
+        self.assertEqual(model.pcm.numerics, "rms_cosine")
+        self.assertEqual(model.pcm_numerics, "rms_cosine")
+        projections = (model.pcm.q_support, model.pcm.k_support, model.pcm.v_support,
+                       model.pcm.q_query, model.pcm.k_query, model.pcm.v_query,
+                       model.pcm.q_joint, model.pcm.k_joint, model.pcm.v_joint)
+        self.assertEqual(len(projections), 9)
+        for projection in projections:
+            self.assertEqual(tuple(projection.weight.shape), (CHANNELS, CHANNELS))
+            self.assertIsNone(projection.bias)
+        for mode in ("matched", "literal"):
+            experimental = SimplePMCR(TinyEncoder(), channels=CHANNELS, pcm_loss=mode)
+            self.assertIsInstance(experimental.pcm, PCM)
+            self.assertEqual(experimental.pcm_loss, mode)
+            self.assertIsNone(experimental.pcm_numerics)
+
+    @no_accelerator
+    def test_historical_train_forward_matches_full_pmcr(self):
+        reference, candidate, support, mask, query, _ = self._pair()
+        expected = reference(support, mask, query, bank_class_id=0)
+        actual = candidate(support, mask, query, 0)
+        for key in ("logits", "support_features", "query_features",
+                    "refined_query_features", "loss_be"):
+            self._assert_close(actual[key], expected[key], key)
+        self._assert_close(actual["loss_be"], expected["loss_be"], "raw BE")
+        self._assert_close(actual["centroids"], expected["centroids"], "centroids")
+        self._assert_close(
+            torch.tensor(actual["pcm_diagnostics"]["loss_be"]),
+            torch.tensor(expected["pcm_diagnostics"]["loss_be"]), "PCM diagnostics BE")
+
+    @no_accelerator
+    def test_historical_loss_and_per_parameter_gradients_match_full_pmcr(self):
+        reference, candidate, support, mask, query, target = self._pair()
+        expected = reference(support, mask, query, bank_class_id=0)
+        actual = candidate(support, mask, query, 0)
+        expected_loss = ablation_loss(
+            expected, target, pcm_enabled=True, dice_enabled=True,
+            pcm_weight=0.5, dice_weight=1.0, ce_implementation=COMPOSITE_CE)
+        actual_loss = supervised_loss(actual, target, "full", lambda_be=0.5,
+                                      ce_implementation=COMPOSITE_CE)
+        for key in ("total", "segmentation", "dice"):
+            self._assert_close(actual_loss[key], expected_loss[key], f"loss {key}")
+        self._assert_close(actual_loss["prototype"], expected_loss["pcm"], "pcm term")
+        reference.zero_grad(set_to_none=True)
+        candidate.zero_grad(set_to_none=True)
+        expected_loss["total"].backward()
+        actual_loss["total"].backward()
+        reference_grads = dict(reference.named_parameters())
+        candidate_grads = dict(candidate.named_parameters())
+        self.assertEqual(set(reference_grads), set(candidate_grads))
+        for name, parameter in reference_grads.items():
+            self.assertIsNotNone(parameter.grad, name)
+            self.assertIsNotNone(candidate_grads[name].grad, name)
+            self._assert_close(candidate_grads[name].grad, parameter.grad, name)
+
+    @no_accelerator
+    def test_historical_crr_bank_and_eval_forward_match_full_pmcr(self):
+        reference, candidate, support, mask, query, _ = self._pair()
+        expected = reference(support, mask, query, bank_class_id=0)
+        actual = candidate(support, mask, query, 0)
+        reference.update_memory(0, expected)
+        candidate.crr.update_memory(0, actual["centroids"])
+        self._assert_close(candidate.crr.memory, reference.crr.memory, "CRR bank")
+        self.assertTrue(torch.equal(candidate.crr.valid, reference.crr.valid))
+        reference.eval()
+        candidate.eval()
+        with torch.no_grad():
+            expected_eval = reference(support, mask, query, bank_class_id=0)
+            actual_eval = candidate(support, mask, query, 0)
+        for key in ("logits", "support_features", "query_features",
+                    "refined_query_features"):
+            self._assert_close(actual_eval[key], expected_eval[key], key)
+        self._assert_close(actual_eval["centroids"], expected_eval["centroids"],
+                           "eval centroids")
+
+    def test_historical_entrypoint_marks_experimental_modes(self):
+        parser = build_parser()
+        args = parser.parse_args(["--out", "unused.json"])
+        self.assertEqual(args.pcm_loss, DEFAULT_PCM)
+        self.assertEqual(args.ce_implementation, COMPOSITE_CE)
+        self.assertIsNone(args.ssl_init)
+        self.assertIn("matched", PCM_MODES)
+        self.assertIn("literal", PCM_MODES)
+
+
 class ProtocolTest(unittest.TestCase):
     """j) Setting 2 must drop training slices whose truth contains the novel class."""
 
@@ -549,7 +692,7 @@ class EpisodeAndStageTest(unittest.TestCase):
         self.assertFalse(bool(model.crr.valid.any()))
         self.assertEqual(len(history), 1)
         self.assertTrue(np.isfinite(history[0]["total"]))
-        self.assertEqual(len(history[0]["episode"]["fingerprint"]), 16)
+        self.assertEqual(len(history[0]["episode"]["fingerprint"]), 64)
 
     @no_accelerator
     def test_d_supervised_stage_repeats_exactly(self):
@@ -569,9 +712,10 @@ class EpisodeAndStageTest(unittest.TestCase):
         self.assertTrue(all(np.isfinite(value) for value in runs[0]))
         for entry in history:
             self.assertEqual(entry["step_index"], entry["step"] - 1)
-            self.assertIn("pcm_loss_be_matched", entry)
-            self.assertIn("pcm_loss_be_literal", entry)
-            self.assertEqual(len(entry["episode"]["fingerprint"]), 16)
+            self.assertEqual(entry["pcm_numerics"], "rms_cosine")
+            self.assertIn("pcm_loss_be", entry)
+            self.assertNotIn("pcm_loss_be_matched", entry)
+            self.assertEqual(len(entry["episode"]["fingerprint"]), 64)
             self.assertAlmostEqual(entry["lr"], 1e-3)
 
     @no_accelerator
@@ -747,19 +891,61 @@ class DeviceTest(unittest.TestCase):
 
 
 class BuildModelTest(unittest.TestCase):
-    """The SSL artifact restores encoder weights only."""
+    """SSL restoration is explicit, provenance-checked and mutation-safe."""
+
+    def _fixture(self, *, fold=0, setting=1, novel_class=2, global_step=10000,
+                 payload_overrides=None, state_mutator=None):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        split = patient_split(tuple(str(index) for index in range(1, 21)), fold)
+        source = SimplePMCR(TinyEncoder(), arm="baseline", channels=CHANNELS)
+        state = {f"encoder.{key}": value.detach().clone()
+                 for key, value in source.encoder.state_dict().items()}
+        if state_mutator is not None:
+            state_mutator(state)
+        payload = {
+            "format": SSL_CHECKPOINT_FORMAT,
+            "global_step": global_step,
+            "config": {"fold": fold, "setting": setting, "novel_class": novel_class},
+            "split": split,
+            "dataset_manifest_sha256": "fixture-manifest-sha256",
+            "classes": {"train": [1, 3, 4], "test": [novel_class]},
+            "model": state,
+        }
+        if payload_overrides is not None:
+            payload.update(payload_overrides)
+        path = root / "ssl.pt"
+        torch.save(payload, path)
+        context = SSLContext(
+            fold=fold, setting=setting, novel_class=novel_class, split=split,
+            dataset_manifest_sha256=payload["dataset_manifest_sha256"],
+            step=global_step, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        return path, context, state
+
+    def _assert_rejected(self, path, context, fragment):
+        encoder = TinyEncoder()
+        before = copy.deepcopy(encoder.state_dict())
+        with self.assertRaises(ValueError) as caught:
+            build_model("baseline", ssl_init=path, channels=CHANNELS, device="cpu",
+                        encoder=encoder, ssl_context=context)
+        self.assertIn(fragment, str(caught.exception))
+        for key, value in encoder.state_dict().items():
+            self.assertTrue(torch.equal(value, before[key]), key)
 
     @no_accelerator
-    def test_ssl_init_restores_the_encoder(self):
-        model = SimplePMCR(TinyEncoder(), arm="baseline", channels=CHANNELS)
-        state = {f"encoder.{key}": value for key, value in model.encoder.state_dict().items()}
-        with mock.patch("torch.load", return_value={"model": state,
-                                                    "global_step": 10000}), \
-                mock.patch.object(Path, "is_file", return_value=True):
-            built, report = build_model("baseline", ssl_init="fake.pt", channels=CHANNELS,
-                                        device="cpu", encoder=TinyEncoder())
+    def test_ssl_init_restores_encoder_and_records_provenance(self):
+        path, context, state = self._fixture()
+        built, report = build_model("baseline", ssl_init=path, channels=CHANNELS,
+                                    device="cpu", encoder=TinyEncoder(),
+                                    ssl_context=context)
+        self.assertEqual(report["kind"], "ssl-init")
         self.assertEqual(report["restored"], len(state))
         self.assertEqual(report["ssl_step"], 10000)
+        self.assertEqual(report["ssl_init_sha256"],
+                         hashlib.sha256(path.read_bytes()).hexdigest())
+        self.assertEqual(report["source_protocol"],
+                         "ssl-alp-setting1-novel-class-independent")
         for key, value in state.items():
             name = key.split("encoder.", 1)[1]
             self.assertTrue(torch.equal(built.encoder.state_dict()[name], value))
@@ -771,14 +957,179 @@ class BuildModelTest(unittest.TestCase):
 
     @no_accelerator
     def test_ssl_initializer_requires_the_full_encoder_state(self):
-        model = SimplePMCR(TinyEncoder(), arm="baseline", channels=CHANNELS)
-        state = {f"encoder.{key}": value for key, value in model.encoder.state_dict().items()}
-        state.pop(next(iter(state)))
-        with mock.patch("torch.load", return_value={"model": state}), \
-                mock.patch.object(Path, "is_file", return_value=True), \
-                self.assertRaises(RuntimeError):
-            build_model("baseline", ssl_init="fake.pt", channels=CHANNELS,
-                        device="cpu", encoder=TinyEncoder())
+        def drop_one(state):
+            state.pop(next(iter(state)))
+
+        path, context, _ = self._fixture(state_mutator=drop_one)
+        encoder = TinyEncoder()
+        before = copy.deepcopy(encoder.state_dict())
+        with self.assertRaisesRegex(ValueError, "keys do not match"):
+            build_model("baseline", ssl_init=path, channels=CHANNELS, device="cpu",
+                        encoder=encoder, ssl_context=context)
+        for name, value in encoder.state_dict().items():
+            torch.testing.assert_close(value, before[name], rtol=0, atol=0)
+
+    def test_malformed_ssl_tensor_state_rejected_without_encoder_mutation(self):
+        cases = (
+            ("shape", lambda state: state.__setitem__(
+                next(iter(state)), next(iter(state.values())).reshape(-1))),
+            ("dtype", lambda state: state.__setitem__(
+                next(iter(state)), next(iter(state.values())).to(torch.float64))),
+            ("non-finite", lambda state: state[next(iter(state))].fill_(float("nan"))),
+        )
+        for label, mutate in cases:
+            with self.subTest(kind=label):
+                path, context, _ = self._fixture(state_mutator=mutate)
+                encoder = TinyEncoder()
+                before = copy.deepcopy(encoder.state_dict())
+                with self.assertRaises(ValueError):
+                    build_model("baseline", ssl_init=path, channels=CHANNELS,
+                                device="cpu", encoder=encoder, ssl_context=context)
+                for key, value in encoder.state_dict().items():
+                    torch.testing.assert_close(value, before[key], rtol=0, atol=0)
+
+    def test_ssl_init_without_context_fails_closed(self):
+        path, _, _ = self._fixture()
+        encoder = TinyEncoder()
+        before = copy.deepcopy(encoder.state_dict())
+        with self.assertRaises(ValueError):
+            build_model("baseline", ssl_init=path, channels=CHANNELS, device="cpu",
+                        encoder=encoder)
+        for key, value in encoder.state_dict().items():
+            self.assertTrue(torch.equal(value, before[key]), key)
+
+    def test_fresh_encoder_needs_no_context(self):
+        built, report = build_model("baseline", channels=CHANNELS, device="cpu",
+                                    encoder=TinyEncoder())
+        self.assertEqual(report["kind"], "fresh-encoder")
+        self.assertIsNone(report["ssl_step"])
+        self.assertEqual(report["restored"], 0)
+
+    @no_accelerator
+    def test_mismatched_provenance_is_rejected_without_mutation(self):
+        path, context, _ = self._fixture()
+        other_split = patient_split(tuple(str(index) for index in range(1, 21)), 1)
+        cases = {
+            "fold": replace(context, fold=1),
+            "setting": replace(context, setting=2),
+            "split": replace(context, split=other_split),
+            "manifest": replace(context, dataset_manifest_sha256="wrong"),
+            "step": replace(context, step=9999),
+            "sha": replace(context, sha256="0" * 64),
+        }
+        for name, wrong in cases.items():
+            with self.subTest(name=name):
+                self._assert_rejected(path, wrong, name if name != "sha" else "hash")
+        missing_step, _, _ = self._fixture(payload_overrides={"global_step": None})
+        self._assert_rejected(missing_step, context, "global_step")
+
+    @no_accelerator
+    def test_setting2_requires_exact_novel_class(self):
+        path, context, _ = self._fixture(setting=2, novel_class=2)
+        self._assert_rejected(path, replace(context, novel_class=3), "novel_class")
+
+    @no_accelerator
+    def test_setting1_initializer_is_reusable_across_novel_classes(self):
+        path, context, _ = self._fixture(setting=1, novel_class=2)
+        built, report = build_model("baseline", ssl_init=path, channels=CHANNELS,
+                                    device="cpu", encoder=TinyEncoder(),
+                                    ssl_context=replace(context, novel_class=3))
+        self.assertEqual(report["setting"], 1)
+        self.assertEqual(report["novel_class"], 2)
+        self.assertIn("setting1", report["source_protocol"])
+
+    def test_cli_rejects_unsafe_paths_before_device_resolution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cases: list[tuple[str, list[str], type[BaseException]]] = [
+                ("random", ["--out", str(root / "random.json")], SystemExit)]
+            existing = root / "existing.json"
+            existing.write_text("sentinel", encoding="utf-8")
+            cases.append(("existing-report", ["--weights", "fake", "--out", str(existing)],
+                          FileExistsError))
+            dangling = root / "dangling.json"
+            dangling.symlink_to(root / "absent.json")
+            cases.append(("dangling-report", ["--weights", "fake", "--out", str(dangling)],
+                          FileExistsError))
+            checkpoint_report = root / "existing-pt.json"
+            (root / "existing-pt.pt").write_text("sentinel", encoding="utf-8")
+            cases.append(("existing-checkpoint", ["--weights", "fake", "--out",
+                                                    str(checkpoint_report)], FileExistsError))
+            cases.append(("collision", ["--weights", "fake", "--out",
+                                          str(root / "collision.pt")], ValueError))
+            for name, arguments, error_type in cases:
+                with self.subTest(name=name), mock.patch(
+                        "pmcr.simple_repro.resolve_device",
+                        side_effect=AssertionError("device resolution reached")), \
+                        self.assertRaises(error_type):
+                    main(arguments)
+            self.assertEqual(existing.read_text(encoding="utf-8"), "sentinel")
+
+    def test_checkpoint_publish_safe_roundtrip_refuses_overwrite_and_cleans_owned_temp(self):
+        from pmcr.simple_repro import _publish_checkpoint
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "model.pt"
+            sentinel = root / "unrelated.txt"
+            sentinel.write_text("untouched", encoding="utf-8")
+            payload = {"model": {"weight": torch.arange(4)},
+                       "artifact": "model-only-no-resume", "resume_supported": False}
+            _publish_checkpoint(payload, target)
+            loaded = torch.load(target, map_location="cpu", weights_only=True)
+            self.assertEqual(loaded["artifact"], "model-only-no-resume")
+            self.assertFalse(loaded["resume_supported"])
+            self.assertNotIn("optimizer", loaded)
+            self.assertNotIn("scheduler", loaded)
+            torch.testing.assert_close(loaded["model"]["weight"], payload["model"]["weight"])
+            with self.assertRaises(FileExistsError):
+                _publish_checkpoint(payload, target)
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "untouched")
+
+            for failure, operation in (("save", "torch.save"), ("link", "os.link"),
+                                       ("fsync", "os.fsync")):
+                failed_target = root / f"{failure}.pt"
+                patcher = mock.patch(f"pmcr.simple_repro.{operation}",
+                                     side_effect=OSError(f"injected {failure} failure"))
+                with self.subTest(failure=failure), patcher, \
+                        self.assertRaisesRegex(OSError, f"injected {failure} failure"):
+                    _publish_checkpoint(payload, failed_target)
+                self.assertFalse(failed_target.exists())
+                self.assertEqual(list(root.glob(f".{failure}.pt.*.tmp")), [])
+                self.assertEqual(sentinel.read_text(encoding="utf-8"), "untouched")
+
+    def test_checkpoint_publish_preserves_primary_and_reports_cleanup_failure(self):
+        from pmcr.simple_repro import _publish_checkpoint
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "model.pt"
+            sentinel = root / "sentinel"
+            sentinel.write_text("untouched", encoding="utf-8")
+            original_unlink = Path.unlink
+
+            def fail_owned_temp(path, *args, **kwargs):
+                if path.parent == root and path.name.startswith(".model.pt."):
+                    raise PermissionError("injected temp cleanup failure")
+                return original_unlink(path, *args, **kwargs)
+
+            with mock.patch("pmcr.simple_repro.os.link",
+                            side_effect=OSError("primary link failure")), \
+                    mock.patch.object(Path, "unlink", fail_owned_temp), \
+                    self.assertRaisesRegex(OSError, "primary link failure") as caught:
+                _publish_checkpoint({"model": {}}, target)
+            self.assertTrue(any("temp cleanup failure" in note
+                                for note in getattr(caught.exception, "__notes__", ())))
+            self.assertEqual(len(list(root.glob(".model.pt.*.tmp"))), 1)
+            self.assertFalse(target.exists())
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "untouched")
+
+            with mock.patch.object(Path, "unlink", fail_owned_temp), \
+                    self.assertRaisesRegex(PermissionError, "temp cleanup failure"):
+                _publish_checkpoint({"model": {"weight": torch.ones(1)}}, target)
+            self.assertTrue(target.is_file())  # link succeeded; cleanup failure is not hidden
+            self.assertEqual(len(list(root.glob(".model.pt.*.tmp"))), 2)
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "untouched")
 
 
 if __name__ == "__main__":  # pragma: no cover
