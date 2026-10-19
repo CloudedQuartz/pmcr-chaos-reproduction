@@ -11,6 +11,45 @@ Reasoning for Few-Shot Medical Image Segmentation* (IEEE TMI 2024):
 
 **Neither currently reproduces the paper's published PMCR scores.**
 
+## Fixed full-coverage reconstruction (prepared, not completed)
+
+`pmcr/simple_repro.py` is the readable entrypoint using the audited full-size
+historical PCM, CRR, and adaptive prototype classifier. `pmcr/chaos_benchmark.py`
+plans 5 folds × 4 novel organs × 2 settings, each with a matched Dice-on baseline
+(no PCM/CRR) and full model. It uses 25 **fresh** 1000-step SSL teachers (Setting 1
+shared within a fold; Setting 2 specific to fold/novel organ), then 1000 GT updates
+per arm: **105000 optimizer calls**. The user selected this uniform reduced budget
+to retain all configurations under the 48-hour cap. Architecture is not reduced.
+
+```bash
+# Plan only: no model/checkpoint loading, hardware query, or output creation.
+.venv-xpu212/bin/python -m pmcr.chaos_benchmark \
+  --weights data/weights/deeplabv3_resnet101_coco-586e9e4e.pth \
+  --out runs/chaos-all40-paired-budget-v1
+```
+
+`--execute` starts sequential XPU training in a fresh directory. The driver has
+48-hour/64-GiB cooperative caps, counts attempted/completed SGD calls, checks
+semantic stage completion, and stops on the first failure or interrupt. No
+retries/resume are offered. GT interrupts finish the current iteration and save
+an explicitly non-resumable model-only partial. Endpoints are fixed; evaluation
+uses P=3 corresponding ROI support chunks and a frozen semantic bank, not
+unspecified test-time fine-tuning. The time cap may prevent full completion.
+
+**Local recipe changes:** coefficient λ_BE=0.05, historical RMS/cosine conventions,
+Dice-on comparator, and independently augmented views of the sole eligible
+training image in exactly f2/novel1/S2 and f4/novel1/S2 (spleen). Default sampling
+still requires distinct training patients; exclusions and held separation remain.
+These are disclosed reconstruction choices, not recovered author settings.
+
+The fresh 2000-update single-fold coefficient confirmation used the existing
+10000-step teacher and six fixed **training-only** probes: λ=0 reached **90.57%**
+Dice versus **89.81%** for λ=0.05. Both arms retained PCM/CRR; λ=0 is therefore
+**not** the no-PCM/no-CRR coverage baseline. This does not demonstrate a benefit
+from the prototype term or establish held-out performance. The current-source
+strict SSL replay separately passed all 19 integrity checks with 8 XPU updates;
+that is state-replay evidence, not convergence or fidelity evidence.
+
 ## Real-data ALP baseline
 
 The recipe follows the ALP reference repository listed below, pinned to commit
