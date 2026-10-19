@@ -1,0 +1,31 @@
+{
+  "artifact": "torchvision COCO backbone checkpoint",
+  "file": "data/weights/deeplabv3_resnet101_coco-586e9e4e.pth",
+  "filename": "deeplabv3_resnet101_coco-586e9e4e.pth",
+  "official_url": "https://download.pytorch.org/models/deeplabv3_resnet101_coco-586e9e4e.pth",
+  "enum_class": "torchvision.models.segmentation.DeepLabV3_ResNet101_Weights",
+  "enum_member": "COCO_WITH_VOC_LABELS_V1",
+  "resolution_method": "enum .url property (meta API), not guessed",
+  "enum_recipe_meta": {
+    "min_size": "(1, 1)",
+    "_docs": "\n        These weights were trained on a subset of COCO, using only the 20 categories that are present in the Pascal VOC\n        dataset.\n    ",
+    "num_params": "60996202",
+    "recipe": "https://github.com/pytorch/vision/tree/main/references/segmentation#fcn_resnet101",
+    "_metrics": "{'COCO-val2017-VOC-labels': {'miou': 67.4, 'pixel_acc': 92.4}}",
+    "_ops": "258.743",
+    "_file_size": "233.217"
+  },
+  "num_categories": 21,
+  "sha256": "586e9e4e203fcbf17e1ad45533d8d33ab133fc762bf03101c5dd743995c08c0d",
+  "size_bytes": 244545539,
+  "size_mb": 233.217,
+  "validation": {
+    "check_hash": true,
+    "weights_only": true,
+    "map_location": "cpu",
+    "state_dict_tensors": 676,
+    "hash_prefix_validated": "586e9e4e"
+  },
+  "preexisting_preserved": false,
+  "recorded_utc": "2026-10-02T10:54:35.576575+00:00"
+}

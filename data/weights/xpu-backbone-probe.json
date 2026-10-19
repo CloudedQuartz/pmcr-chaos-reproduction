@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-10-02T10:56:29.556443+00:00",
+  "torch": "2.12.0+xpu",
+  "torchvision_xpu": true,
+  "oneapi_runtime": "20250302",
+  "device": "Intel(R) Graphics [0x64a0]",
+  "device_type": "xpu",
+  "checkpoint": "data/weights/deeplabv3_resnet101_coco-586e9e4e.pth",
+  "batch": 2,
+  "input": "256x256",
+  "feature_shape": [
+    2,
+    2048,
+    32,
+    32
+  ],
+  "projected_shape": [
+    2,
+    256,
+    32,
+    32
+  ],
+  "loss": 0.027110671624541283,
+  "fwd_bwd_sync_s": 15.249,
+  "peak_mem_mib_allocated": 1986.7,
+  "peak_mem_mib_reserved": 2072.0,
+  "backbone_params_with_grad": 312,
+  "backbone_nonzero_grad": 312,
+  "backbone_nonfinite": 0,
+  "localconv_params_with_grad": 2,
+  "localconv_nonzero_grad": 1,
+  "localconv_nonfinite": 0,
+  "result": "PASS"
+}
