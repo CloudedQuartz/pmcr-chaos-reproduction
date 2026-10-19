@@ -617,6 +617,23 @@ class SslCheckpointTests(unittest.TestCase):
         def mutate_fused(p):
             p["optimizer"]["param_groups"][0]["fused"] = True
 
+        def mutate_differentiable(p):
+            p["optimizer"]["param_groups"][0]["differentiable"] = True
+
+        def mutate_param_order(p):
+            ids = p["optimizer"]["param_groups"][0]["params"]
+            if len(ids) > 1:
+                ids[0], ids[1] = ids[1], ids[0]
+
+        def mutate_negative_progress(p):
+            p["scheduler"]["last_epoch"] = -1
+            p["scheduler"]["_step_count"] = 0
+            p["scheduler_last_epoch"] = -1
+            p["global_step"] = -1
+
+        def mutate_float_progress(p):
+            p["global_step"] = float(p["global_step"])
+
         def mutate_duplicate_id(p):
             ids = p["optimizer"]["param_groups"][0]["params"]
             if len(ids) > 1:
@@ -680,6 +697,8 @@ class SslCheckpointTests(unittest.TestCase):
             ("model-extra", mutate_model_extra), ("model-shape", mutate_model_shape),
             ("param-id", mutate_param_id), ("param-duplicate", mutate_duplicate_id),
             ("foreach", mutate_foreach), ("fused", mutate_fused),
+            ("differentiable", mutate_differentiable), ("param-order", mutate_param_order),
+            ("negative-progress", mutate_negative_progress), ("float-progress", mutate_float_progress),
             ("momentum-shape", mutate_momentum_shape),
             ("momentum-nonfinite", mutate_momentum_nonfinite),
             ("unknown-buffer", mutate_unknown_buffer), ("unknown-state", mutate_unknown_state),
@@ -705,6 +724,20 @@ class SslCheckpointTests(unittest.TestCase):
                 target._restore(path)
             self.assertEqual(before, _digest(target), name)
             self.assertEqual(target.step, 0, name)
+
+    def test_strict_progress_beyond_requested_steps_is_rejected_before_mutation(self):
+        controller = self._strict_run(name="long", steps=4)
+        checkpoint = self._checkpoint_path("long", controller)
+        with ssl_execution_context(STRICT_SSL_EXECUTION_POLICY):
+            target = _build_controller(_ssl_volumes(5), self.root / "short",
+                                       policy=STRICT_SSL_EXECUTION_POLICY, steps=2)
+        before = _digest(target)
+        with self.assertRaisesRegex(ValueError, "beyond the requested"), \
+                ssl_execution_context(STRICT_SSL_EXECUTION_POLICY):
+            target._restore(checkpoint)
+        self.assertEqual(before, _digest(target))
+        self.assertEqual(target.step, 0)
+        self.assertEqual(target.scheduler.last_epoch, 0)
 
     def test_snapshot_clears_transient_gradients_only_at_strict_boundary(self):
         with ssl_execution_context(STRICT_SSL_EXECUTION_POLICY):

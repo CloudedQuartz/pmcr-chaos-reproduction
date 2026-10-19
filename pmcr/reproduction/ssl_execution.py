@@ -314,19 +314,21 @@ def validate_ssl_scheduler_state(payload: dict, scheduler, optimizer) -> None:
     (:meth:`pmcr.reproduction.fit.PMCRController._validate_experimental_scheduler`)
     with two deliberate changes: the expected rate is computed by the scheduler's
     own recursive decay instead of ``initial * gamma ** n``, and optimizer entries
-    are additionally bound to the current parameter objects and their expected
-    momentum buffers.  ``Optimizer.state_dict`` stores 0-based parameter indices,
-    so the saved id list is zipped positionally against the current parameter
-    objects and must be the canonical unique id set; the saved ``foreach``/``fused``
-    execution mode must match the reference builder instead of a different kernel
-    path.
+    are bound to the live optimizer's own serialized parameter lists: every saved
+    group must match the reference group's schema and field values, including the
+    ordered ``params`` list, so an equal-sized permutation cannot quietly reattach
+    momentum to a different parameter and execution-affecting fields such as
+    ``differentiable`` cannot drift.  Momentum buffers are then checked against the
+    parameter each saved index refers to.
     """
     state = payload.get("scheduler")
     if not isinstance(state, dict) or set(state) != set(scheduler.state_dict()):
         raise ValueError("strict SSL checkpoint scheduler state is missing or has a different schema")
     epoch, count = state["last_epoch"], state["_step_count"]
-    if (type(epoch) is not int or type(count) is not int or count != epoch + 1
-            or epoch != payload.get("scheduler_last_epoch") or epoch != payload.get("global_step")):
+    saved_epoch, saved_step = payload.get("scheduler_last_epoch"), payload.get("global_step")
+    if any(type(value) is not int for value in (epoch, count, saved_epoch, saved_step)):
+        raise ValueError("strict SSL checkpoint progress fields must be exact integers")
+    if epoch < 0 or count != epoch + 1 or epoch != saved_epoch or epoch != saved_step:
         raise ValueError("strict SSL checkpoint scheduler progress differs")
     if state["step_size"] != SSL_SCHEDULER_STEP_SIZE or state["gamma"] != SSL_SCHEDULER_GAMMA:
         raise ValueError("strict SSL checkpoint scheduler recipe differs")
@@ -337,25 +339,24 @@ def validate_ssl_scheduler_state(payload: dict, scheduler, optimizer) -> None:
     if not isinstance(saved_optimizer, dict) or set(saved_optimizer) != {"state", "param_groups"}:
         raise ValueError("strict SSL checkpoint optimizer state is missing or malformed")
     groups = saved_optimizer["param_groups"]
-    if not isinstance(groups, list) or len(groups) != len(optimizer.param_groups):
+    reference_groups = optimizer.state_dict()["param_groups"]
+    if not isinstance(groups, list) or len(groups) != len(reference_groups):
         raise ValueError("strict SSL checkpoint optimizer group schema differs")
-    parameters = {}
-    for saved_group, current_group in zip(groups, optimizer.param_groups):
-        if not isinstance(saved_group, dict):
-            raise ValueError("strict SSL checkpoint optimizer group is malformed")
-        ids = saved_group.get("params")
-        current_ids = current_group["params"]
-        if not isinstance(ids, list) or len(ids) != len(current_ids):
-            raise ValueError("strict SSL checkpoint optimizer parameter list differs")
-        for key in ("foreach", "fused"):
-            if saved_group.get(key) != current_group.get(key):
-                raise ValueError("strict SSL checkpoint optimizer execution mode differs")
-        for saved_id, parameter in zip(ids, current_ids):
-            if type(saved_id) is not int or saved_id < 0 or saved_id in parameters:
-                raise ValueError("strict SSL checkpoint optimizer parameter identity differs")
-            parameters[saved_id] = parameter
-    if set(parameters) != set(range(sum(len(group["params"]) for group in optimizer.param_groups))):
-        raise ValueError("strict SSL checkpoint optimizer parameter ids are not canonical")
+    ordered = [parameter for group in optimizer.param_groups for parameter in group["params"]]
+    parameters = {index: parameter for index, parameter in enumerate(ordered)}
+    for saved_group, reference_group in zip(groups, reference_groups):
+        if not isinstance(saved_group, dict) or set(saved_group) != set(reference_group):
+            raise ValueError("strict SSL checkpoint optimizer group schema differs")
+        # Ordered identity: an equal-sized permutation must not silently reattach
+        # momentum to a different parameter.  ``lr``/``initial_lr`` are validated
+        # against the recursive schedule below instead of this fresh optimizer,
+        # which has not stepped to the checkpoint's epoch yet.
+        if saved_group["params"] != reference_group["params"]:
+            raise ValueError("strict SSL checkpoint optimizer parameter order differs")
+        for key in ("momentum", "dampening", "nesterov", "maximize", "weight_decay",
+                    "foreach", "fused", "differentiable"):
+            if key in reference_group and saved_group[key] != reference_group[key]:
+                raise ValueError(f"strict SSL checkpoint optimizer group field differs: {key}")
     for key in ("base_lrs", "_last_lr"):
         rates = state[key]
         if not isinstance(rates, list) or len(rates) != len(groups):

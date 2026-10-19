@@ -732,6 +732,12 @@ class SSLController:
         if self.config.strict_execution:
             # Whole-state schema and identity are validated here, before any load can
             # mutate the model, optimizer, scheduler or RNG.
+            progress = payload.get("global_step")
+            if type(progress) is not int or progress < 0 or progress > self.config.steps:
+                raise ValueError(
+                    "cannot resume: strict checkpoint progress is invalid or beyond the "
+                    f"requested {self.config.steps} steps"
+                )
             validate_ssl_model_state(payload, self.model)
             validate_ssl_scheduler_state(payload, self.scheduler, self.optimizer)
         for key in ("fold", "group", "seed"):
