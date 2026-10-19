@@ -1,0 +1,2 @@
+{"alignment": 0.4363931119441986, "device_memory_bytes": 527139840, "lr": 0.001, "provenance": {"patient_id": "34", "pseudo_id": 18, "slice": 15}, "query_area": 1096, "query_ce": 0.3248341679573059, "step": 3, "support_area": 793, "total": 0.7612272500991821}
+{"alignment": 0.0, "device_memory_bytes": 528188416, "lr": 0.001, "provenance": {"patient_id": "31", "pseudo_id": 17, "slice": 20}, "query_area": 39, "query_ce": 0.14281491935253143, "step": 4, "support_area": 44, "total": 0.14281491935253143}

@@ -1,0 +1,19 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+.venv-xpu*/
+
+# Test / linter caches
+.pytest_cache/
+.ruff_cache/
+
+# Training artifacts / checkpoints (inputs like *.npz and docs/ stay tracked)
+*.pt
+outputs/
+
+# Downloaded medical datasets and real-data run artifacts
+data/
+runs/

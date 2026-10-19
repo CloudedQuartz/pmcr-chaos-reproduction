@@ -1,0 +1,402 @@
+{
+  "architecture": {
+    "coco_resnet101_os8_c256": true,
+    "parameter_count": 43024448,
+    "strict_sslalpnet_full_trainable_no_auxiliary_modules": true
+  },
+  "artifact_bytes": 1034893872,
+  "automatic_queueing": {
+    "configurations": 40,
+    "scheduled_from_this_probe": false,
+    "teachers": 25
+  },
+  "budget": {
+    "attempted_optimizer_calls": 8,
+    "completed_optimizer_calls": 8,
+    "deadline_enforcement": "cooperative operation-boundary checks; no in-flight kernel preemption",
+    "elapsed_seconds": 43.6342952720006,
+    "maximum_artifact_bytes": 1287441612,
+    "maximum_optimizer_calls": 8,
+    "maximum_seconds": 200,
+    "phase": "ssl-strict-replay-xpu-v1:continuation-comparison"
+  },
+  "checkpoint_steps": [
+    4,
+    2,
+    4
+  ],
+  "checkpoints": [
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-strict-replay-xpu-v1/a/checkpoint-00000004.pt",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-strict-replay-xpu-v1/b/checkpoint-00000002.pt",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-strict-replay-xpu-v1/resumed/checkpoint-00000004.pt"
+  ],
+  "closed_prior_pilot": {
+    "closed": true,
+    "gt_pilot_optimizer_calls": 216,
+    "reset_or_relabelled_by_this_probe": false
+  },
+  "coco_weights": {
+    "coco_sha256": "586e9e4e203fcbf17e1ad45533d8d33ab133fc762bf03101c5dd743995c08c0d",
+    "path": "/home/ayanp/courseWork/project-1/base/data/weights/deeplabv3_resnet101_coco-586e9e4e.pth",
+    "teacher_manifest": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-10k-20261003-main-recovery/manifest.json"
+  },
+  "earliest_phase": "ssl-strict-replay-xpu-v1:continuation-comparison",
+  "episode_hashes": {
+    "a_final": [
+      "2b4a8887a083773a82397e887581ba1ec8b921d252139b614fd0b0801f23f399",
+      "bde5a7c301de6202052800bd7afc9376db58b62ba0a7ea72b2f8dafd6bf6a923",
+      "3077d191eb7fc26fb062097a8042c3a999a4f1af48628b4a37bb3404a3ca574a"
+    ],
+    "a_initial": [
+      "0811a7debb2533aff65fe0839b5afa24495c16e4bccec7bbe34ef1bef92eafca",
+      "938e0f6b14c85a0b9deb91aaad931037fc282b9b11169390d7c7a2c1ddf6e637",
+      "0644a6f03f1ab0cdc29ee5a24a20bd99566fa6718a8b89031f2dfb4faa3eabad"
+    ],
+    "a_midpoint": [
+      "0644a6f03f1ab0cdc29ee5a24a20bd99566fa6718a8b89031f2dfb4faa3eabad",
+      "7155f420fcb56027f9dc2e7de8c6d976b2fb735d8d4c22f78818d1a6f2c9f503",
+      "2b4a8887a083773a82397e887581ba1ec8b921d252139b614fd0b0801f23f399"
+    ],
+    "b_initial": [
+      "0811a7debb2533aff65fe0839b5afa24495c16e4bccec7bbe34ef1bef92eafca",
+      "938e0f6b14c85a0b9deb91aaad931037fc282b9b11169390d7c7a2c1ddf6e637",
+      "0644a6f03f1ab0cdc29ee5a24a20bd99566fa6718a8b89031f2dfb4faa3eabad"
+    ],
+    "c_final": [
+      "2b4a8887a083773a82397e887581ba1ec8b921d252139b614fd0b0801f23f399",
+      "bde5a7c301de6202052800bd7afc9376db58b62ba0a7ea72b2f8dafd6bf6a923",
+      "3077d191eb7fc26fb062097a8042c3a999a4f1af48628b4a37bb3404a3ca574a"
+    ],
+    "c_restored": [
+      "0644a6f03f1ab0cdc29ee5a24a20bd99566fa6718a8b89031f2dfb4faa3eabad",
+      "7155f420fcb56027f9dc2e7de8c6d976b2fb735d8d4c22f78818d1a6f2c9f503",
+      "2b4a8887a083773a82397e887581ba1ec8b921d252139b614fd0b0801f23f399"
+    ]
+  },
+  "execution_policy": {
+    "alignment_ignore_index": 255,
+    "alignment_reduction": "mean-over-valid-targets-per-shot",
+    "ce_implementation": "composite-weighted-ignore255-ce-v1",
+    "deterministic_algorithms": true,
+    "name": "strict-deterministic-ssl-weighted-ignore-ce-v1",
+    "precision": "float32-float64-no-autocast",
+    "query_weights": [
+      0.05,
+      1.0
+    ],
+    "warn_only": false
+  },
+  "finalization_errors": [],
+  "held_patient_ids": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "8"
+  ],
+  "held_query_access": false,
+  "helper_sha256": {
+    "v1": "f9c9ca1667db0a35c3577fc862e30f3a174d1df015fe5dd153aa5e593034aec7",
+    "v2": "d69447af6a5e956b9415d209dffa9595f5ca6845eed158bdf587a6260bd6db34",
+    "v6": "1759a90f01af66cd2e452e7ae00d415342eb5152d10d765a5f0b3f17a7d58fb7"
+  },
+  "historical_baseline_v2_source_archive": {
+    "note": "pre-SSL-integration archive retained for history only",
+    "path": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/deterministic-execution-proposal-v1/source-after.json",
+    "sha256": "cd25deed032668557666ef45fac46a9809298a078b9625b428aef1c11be8bcd6",
+    "validates_current_modified_ssl_source": false
+  },
+  "integrity_checks": {
+    "coco_weights_unchanged": true,
+    "continuation_model_optimizer_scheduler_rng_metadata_input_replay": true,
+    "episode_probe_rng_restoration_audited": true,
+    "exactly_three_checkpoints_at_4_2_4": true,
+    "execution_flags_restored": true,
+    "fresh_storage_within_preregistered_limit": true,
+    "immediate_reload_exact_whole_payload": true,
+    "initial_payload_extra_and_input_identity_exact": true,
+    "live_initial_payload_schema_validated": true,
+    "no_held_reads": true,
+    "nonzero_sgd_momentum_observed": true,
+    "physical_optimizer_calls_exactly_eight": true,
+    "positive_alignment_observed": true,
+    "pre_serialization_trajectory_matches_original_tolerances": true,
+    "processed_manifest_unchanged": true,
+    "sigint_handler_restored": true,
+    "source_and_helper_sha256_unchanged": true,
+    "strict_model_configuration": true,
+    "training_data_unchanged": true
+  },
+  "kind": "fresh-real-chaos-strict-ssl-model-replay-xpu-v1",
+  "launch_contract": {
+    "expected_writer": "parent launch freeze",
+    "path": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-strict-replay-xpu-v1/contract.json",
+    "state": "absent-pre-freeze"
+  },
+  "metrics": {
+    "a": [
+      {
+        "alignment": 1.0573649406433105,
+        "device_memory_bytes": 529761280,
+        "lr": 0.001,
+        "provenance": {
+          "patient_id": "32",
+          "pseudo_id": 22,
+          "slice": 25
+        },
+        "query_area": 11,
+        "query_ce": 0.31913888454437256,
+        "step": 1,
+        "support_area": 82,
+        "total": 1.376503825187683
+      },
+      {
+        "alignment": 0.40405797958374023,
+        "device_memory_bytes": 530023424,
+        "lr": 0.001,
+        "provenance": {
+          "patient_id": "15",
+          "pseudo_id": 12,
+          "slice": 2
+        },
+        "query_area": 3484,
+        "query_ce": 0.36455219984054565,
+        "step": 2,
+        "support_area": 3587,
+        "total": 0.7686101794242859
+      },
+      {
+        "alignment": 0.4363931119441986,
+        "device_memory_bytes": 530285568,
+        "lr": 0.001,
+        "provenance": {
+          "patient_id": "34",
+          "pseudo_id": 18,
+          "slice": 15
+        },
+        "query_area": 1096,
+        "query_ce": 0.3248341679573059,
+        "step": 3,
+        "support_area": 793,
+        "total": 0.7612272500991821
+      },
+      {
+        "alignment": 0.0,
+        "device_memory_bytes": 530285568,
+        "lr": 0.001,
+        "provenance": {
+          "patient_id": "31",
+          "pseudo_id": 17,
+          "slice": 20
+        },
+        "query_area": 39,
+        "query_ce": 0.14281491935253143,
+        "step": 4,
+        "support_area": 44,
+        "total": 0.14281491935253143
+      }
+    ],
+    "b": [
+      {
+        "alignment": 1.0573649406433105,
+        "device_memory_bytes": 527664128,
+        "lr": 0.001,
+        "provenance": {
+          "patient_id": "32",
+          "pseudo_id": 22,
+          "slice": 25
+        },
+        "query_area": 11,
+        "query_ce": 0.31913888454437256,
+        "step": 1,
+        "support_area": 82,
+        "total": 1.376503825187683
+      },
+      {
+        "alignment": 0.40405797958374023,
+        "device_memory_bytes": 528188416,
+        "lr": 0.001,
+        "provenance": {
+          "patient_id": "15",
+          "pseudo_id": 12,
+          "slice": 2
+        },
+        "query_area": 3484,
+        "query_ce": 0.36455219984054565,
+        "step": 2,
+        "support_area": 3587,
+        "total": 0.7686101794242859
+      }
+    ],
+    "c": [
+      {
+        "alignment": 0.4363931119441986,
+        "device_memory_bytes": 527139840,
+        "lr": 0.001,
+        "provenance": {
+          "patient_id": "34",
+          "pseudo_id": 18,
+          "slice": 15
+        },
+        "query_area": 1096,
+        "query_ce": 0.3248341679573059,
+        "step": 3,
+        "support_area": 793,
+        "total": 0.7612272500991821
+      },
+      {
+        "alignment": 0.0,
+        "device_memory_bytes": 528188416,
+        "lr": 0.001,
+        "provenance": {
+          "patient_id": "31",
+          "pseudo_id": 17,
+          "slice": 20
+        },
+        "query_area": 39,
+        "query_ce": 0.14281491935253143,
+        "step": 4,
+        "support_area": 44,
+        "total": 0.14281491935253143
+      }
+    ]
+  },
+  "midpoint_exact_digest_equal": true,
+  "native": true,
+  "native_execution": {
+    "cpu_fallback": false,
+    "device": "xpu",
+    "model_downscaling": false,
+    "required": true
+  },
+  "new_scoped_phase": {
+    "name": "ssl-strict-replay-xpu-v1",
+    "optimizer_calls": {
+      "attempted": 8,
+      "completed": 8
+    },
+    "status": "closed"
+  },
+  "phase": "ssl-strict-replay-xpu-v1",
+  "pid": 325968,
+  "positive_alignment_gate": "required",
+  "preregistered_verification_budget": {
+    "deadline_enforcement": "cooperative operation-boundary checks; no in-flight kernel preemption",
+    "free_disk_floor_bytes": 10737418240,
+    "maximum_artifact_bytes": 1288490188,
+    "maximum_physical_optimizer_updates": 8,
+    "maximum_wall_seconds": 200,
+    "snapshot_reserve_bytes": 419430400
+  },
+  "processed_manifest_sha256": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4",
+  "semantic_memory_concept_ssl": {
+    "introduced": false
+  },
+  "source_sha256": {
+    "README.md": "cceb2d09ffce836a04136fcef3eb7583706d3c41a9f2947ffa73d43d37df873e",
+    "pmcr/__init__.py": "66f2729190f0360f650fe50d82406c69448c7b66bf11666bb9c311f7d314a069",
+    "pmcr/__main__.py": "164301877b3e7c66d9fe8dee1e8bd6714017e17b02051f35b08dee5b651192bf",
+    "pmcr/cli.py": "ae9e83d3deec0b37fb40a6a87ee1a0479fa4da7617727f23b0f1840224e9a2d1",
+    "pmcr/crr.py": "90f17bc9d25019355fe8eca4585e9b18bed8ad90b519c3e56737cba62f2dacab",
+    "pmcr/data.py": "47df3a13b1f159d0ed03f8d1e944dbd87a9d2e406d28996ea96220ebd17d0858",
+    "pmcr/decoder.py": "7f30751aadeb069e440311db9aed8d958546393dccdccc76a1ce754a1e1eadf0",
+    "pmcr/encoder.py": "14cfdc8ae3a79144e8858426a0cdd7004eec2215f3a141dfe5236a578cceaa7e",
+    "pmcr/model.py": "1cd2f45928c91e6f3f8a966d06ceb769abe1b30411a5735be2b82e1420ebf748",
+    "pmcr/pcm.py": "4bba7d95de4a515de5366275e2e24d2d0c68542ed7b7e9393976cc5d45b73395",
+    "pmcr/reproduction/__init__.py": "645d5233cab2c12ee5060255a406517c7647dc9d42e606b7e38e63b6c3e64077",
+    "pmcr/reproduction/__main__.py": "9102e4f0b7aa540352c536f4472169d813ff5fe37fce3a7d72677a19c6515ab1",
+    "pmcr/reproduction/ablation_model.py": "e3cb916834049e2c88b68064c6d0e94de40f7db833f5526762a037dd7cd3bafe",
+    "pmcr/reproduction/augment.py": "380a9bc5cca7be6b67b88a3424eab40045d57f7118abd9d3a27892b2f5291447",
+    "pmcr/reproduction/crr.py": "411ebd32f313f38f32668e843ec7f70cb247180d07ffd77bb0e3d6e2b6c7601e",
+    "pmcr/reproduction/data.py": "046da8ce64033338cff37ca2b4de71ae28e3e95198f33d97b88ce2912691cade",
+    "pmcr/reproduction/diagnose.py": "85ab919e27cac03722c6c58ce764165b1d776d6e4fe05acc605405082fa690cc",
+    "pmcr/reproduction/diagnose_be.py": "940d415cdfa038fe84f41b954b9c1909e1848b3ac21315ec15dfb6e55c9989f0",
+    "pmcr/reproduction/diagnose_history.py": "a00cbcda008b1898f30337f1ca9d11ef30e069312062e340c6ecae0b2ae0c356",
+    "pmcr/reproduction/diagnose_scores.py": "3d85434bbc04653e17b37d9df20910ff9ac1dbd0e0fbb5108f8f7b80740c9ace",
+    "pmcr/reproduction/episodes.py": "c938cfc7c9338b989d5a3e87d3f8ddbf0e0cb3e2745c1c8af0bd741b987a7bc7",
+    "pmcr/reproduction/evaluation.py": "d1147aa54d477baab766e049ce0abd8a41dc0f6fa928de87a451ce52854f9c70",
+    "pmcr/reproduction/execution.py": "bbd4c8eb0cfa647e04af09618f4af6cc150157f21d7df24d7a9194defbc4c564",
+    "pmcr/reproduction/factorial.py": "7ac3cdaae096d77de70622a8ad17c6e29c253c07e09e70bb72773a2e3181e672",
+    "pmcr/reproduction/fit.py": "5a7f0cf7ee36e12838d2bd23892af215b1db543af26d0afbb5b59a7eceebf557",
+    "pmcr/reproduction/losses.py": "16d5f9b270980a6ffa489f088bd607a4d85b1c39f46ba07f3e75daff606efd40",
+    "pmcr/reproduction/model.py": "2fe8c393577463ace7e71f830607cfec8e8d46f6d64db88e2ec505049736a0f8",
+    "pmcr/reproduction/optimization.py": "c43e3aa5441bcc5fab1d1a987e7f24136f413239b3eb7c4d764a2f2012dbf5a3",
+    "pmcr/reproduction/pcm.py": "c4df02ffeb019eb951290b40ee1101e6921a675b5a810efb6edf147375c56cf6",
+    "pmcr/reproduction/preflight.py": "6dd2497dd70e11d3d69227fbcab3d41352dde7a582da8e1773acf1432e08885e",
+    "pmcr/reproduction/preprocess.py": "f2206a80cbf629450e1a2133824ff5f2ca9e0838f3a5646c70c6d2cef82aee77",
+    "pmcr/reproduction/protocol.py": "f7c0a0a730d0ec19e7a54689b848b7e253dfd1ba55164b091ad66d478f3ee714",
+    "pmcr/reproduction/ssl_execution.py": "909f2af97ae6bd9bb13f3d78f5376496ead867f448de6f08c4d81850680522ec",
+    "pmcr/reproduction/train.py": "893ab90661057298ffff540db018723ef7c0a40d266bf58f8c826fdcc048a361",
+    "pmcr/transport.py": "56bf6b3ea9f1ea49f54946c61b95f58e9b8fe16f1208734812ae639541f3fc35",
+    "runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-strict-replay-xpu-v1/run.py": "17945cb409baa03f0520efa680b019fa116f86704f60803b50a22539ec83149b",
+    "runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-strict-replay-xpu-v1/test_driver.py": "6ea274ab825892353da18facabccfc8fb16badb85844c17af086f9f93efe255b",
+    "tests/test_ablation_model.py": "28746ade686d5604cdbae550a9ead08a5ff498cf8468bcc06ce360248122e527",
+    "tests/test_crr.py": "34d60332fe1a3e056873243aadedc679f01da2590173dde54a1eb01f72ddde89",
+    "tests/test_data_cli.py": "bfa24c63a2b0ef30902b72d4679860491eaeb9331f2e1dcb0ab4e491a5e24794",
+    "tests/test_factorial.py": "da5063f38499fa6b2d58af7683b881ce2bd0dc31a9a60332fa4c31dc5da12f77",
+    "tests/test_model.py": "0f09cfb18958c87a17b39911e0d0c3fdfca0fdff16058cc4f9316cf6ec74a970",
+    "tests/test_paper_protocol.py": "25cb0052f92a3cc8caf34a3b65033d8453bc2f574f817ba62fd422e900c3f1c9",
+    "tests/test_pcm.py": "b76f1314af2f34bbb5fd7286b1267ae26579100ce9ff167095ce784adcbc16da",
+    "tests/test_pmcr_be_reporting_v2.py": "28cdbc5e5816be237efe6e78785660dcbd8a22cff8ec9445c90aa0500b6b45e6",
+    "tests/test_pmcr_cli.py": "ea24d5c856bb52421e453fca8212fc30c8ce2e3362ecf3116966a603840cd4af",
+    "tests/test_pmcr_diagnose.py": "debabfb9c9a84b54e08808cbe60205808854a2b74f395f5b96673ee065b1ffb2",
+    "tests/test_pmcr_diagnose_be.py": "9a2fc07a3b877a44c31bd98c2607503a0691dcfa57b045da2a9fa47c4208696b",
+    "tests/test_pmcr_diagnose_history.py": "fb4156716b067725d8d5fb7814bfac978231c1a8bdd7e8c9e1a6dc18c46eaaaf",
+    "tests/test_pmcr_diagnose_scores.py": "fbe51488f1fa568cc8b41ee888ec1d51ab4b173a0799df6aeae6c18ceeb4765a",
+    "tests/test_pmcr_execution.py": "90a6c42e24e80edfdbfaa5121ddbbfb8eca723c276c96e500697d35fb4fe6737",
+    "tests/test_pmcr_experimental_driver.py": "cf37b4d40f18730d8fae28193f8e8a166364a3bb6f6f396097a57f4b429f70c1",
+    "tests/test_pmcr_fit.py": "f7473746f2d2d6ebb8eda418f87951a1a52e5176d8014b3012bb98c35a026494",
+    "tests/test_pmcr_optimization.py": "ff038211c2ca9bc858becbcbf22588de04d6c7bab7984eb1b94dcfc7006d3e45",
+    "tests/test_pmcr_preflight.py": "8dfec736eb57becd83381075ff5782e81ce2410fa995db21aa6c8b47ccb00c97",
+    "tests/test_pmcr_scheduler_rounding.py": "d922a86e2f7cc77a50be35f49bd8d8ff4dd1b4fcc97979ac6f23ad90badfe4f7",
+    "tests/test_real_crr.py": "f42b2e46fe00e7d30bf302af24e8e96426aac0de8f4c5b714fe9cf1ce3510b99",
+    "tests/test_real_pcm.py": "ee589fe7dd74a76cfe17e2abe5842a8e75aad66e1c6bc1b06985ac276f38a536",
+    "tests/test_reproduction_data.py": "e5df6a8d09b0193f74f5fc63834b59c659d28a57d616eb4f6214979d9e14a5c4",
+    "tests/test_reproduction_episodes.py": "fc274aabd2e50294eefd1b9cce38280e380bfaff330a3b8fb1e21c494d6a06d0",
+    "tests/test_reproduction_evaluation.py": "ca414328bff9d4bf1edd5197e2bc363472260e0bd7779080484808da5e9813a6",
+    "tests/test_reproduction_losses.py": "78cec6c5d21439aeb77d4329492cf8142842dfb94b30f97ef2ccf1abd42a9a8f",
+    "tests/test_reproduction_model.py": "21418597bd7d69bdf4e35ab314d733511707897640123a483c1ec5e23f3b42c1",
+    "tests/test_reproduction_training.py": "b0db6fee79d1efa16c09828c9454a187fcbf7cb25acc73ebe656d72f1291a240",
+    "tests/test_ssl_execution.py": "83da04c9f2e4204312ba80a23cf73f7fcfde1064b9408d948de7daa1807822ab",
+    "tests/test_ssl_execution_cli.py": "9a499ea10efb3c4792386327df532142b8b3d002c418fd3b2e25262fec27bc1f"
+  },
+  "source_ssl_checkpoint": {
+    "initialized_from_old_ssl_model": false,
+    "path": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-10k-20261003-main-recovery/checkpoint-00010000.pt",
+    "read": "cpu-weights-only"
+  },
+  "status": "passed_fresh_real_chaos_strict_ssl_model_replay",
+  "training_file_sha256": {
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_10.npz": "327289b0fe226b9957cf7623cd640fdc02bc8f0d3657c74aef828656a93c3065",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_10_pseudo.npz": "d7f85e6d5130cfffb84691d09104ca2865844c1dd41c8d46fb7c374ea3d48aba",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_13.npz": "05d17e12b166e18ab68831df67cf82b274302433f9c50d50583cc9b355f386c0",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_13_pseudo.npz": "3358184689ecf11269b48d8ce180adcfefc89c8c916d1a7456bf3dd1e55185e8",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_15.npz": "933b662e0df39f7299b7ec23cf28e997c74fe79ba7555ea32c1c7e66e34b75a0",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_15_pseudo.npz": "5030f59eb7f52fdb907d9e170c5f237f95da875705bc1a0aa0b323904297f51d",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_19.npz": "3f3a2d8ce839224b060584cf5f7b18cfac210538cfa49a567d6445ef10ab3aa6",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_19_pseudo.npz": "79266781e7e9b45b381eaea10b4af2908f70842c36dc9de1ca2a8b293863e87d",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_20.npz": "bfe1f096141180b544bb7bc2aeca7e5067e934d96b5565a8e5631436df285734",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_20_pseudo.npz": "600f88615e5f0fe0116f5f2c7ac6c6d2fac191b8fb4586c210b378a2124c7f85",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_21.npz": "ee136b2e029c5a7b023dd8ba9b062e902bfa4400587a6dfdbba33e67ee6ac945",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_21_pseudo.npz": "4a0fdf204ed47606f62140423eb78255fe4860a0645ca124a1b41fc7df5691e5",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_22.npz": "ec3e30ff76a5dc63740338366515cfd0966e3e7a33669b055bf0b9df003d4feb",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_22_pseudo.npz": "1ad9daaaefa7cd05fa0f08a57493250a3449cedd93d65a727a4a74182b6cf468",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_31.npz": "60b6831ac9ec60768666bb765dc9b398727892afd98dfb3e73e6100fb26b9617",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_31_pseudo.npz": "963a4ed973093a0a868326a94083c213ad093406b5b0608b8ba1304b1e624859",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_32.npz": "d5690d8d546d23a9ee10fb2ccd0e351f36637aa49e34ffec040135d7a5ea7067",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_32_pseudo.npz": "cba20074c852ef94fad33de3aa09edc5e7b6f92be2a9869ff13bcbbea4c1d073",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_33.npz": "6848f0e6bf2cb9a7a8b2e1d440bd4be860005d97e93a0fbda1f1b7096993428b",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_33_pseudo.npz": "ff8fd923345b4fa06e9777d2d825cca4a6d42df7f9dfe3baa9081be8b66a8e86",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_34.npz": "64dbbfe7a11da352e10de0d9dbac3c40441a599701a661f14383f4412254d15f",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_34_pseudo.npz": "6ff60de6f361195c6a9166017a5b44ae0e571fd5c055a9c0f01513416beb37f9",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_36.npz": "d92893b774b98d76cab241b09e47d852061f363c183e044517483df329b27709",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_36_pseudo.npz": "04b3b41cf05c934a4f330b0d33b8ab032899a317cabb0f40725fc8f6355e5e27",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_37.npz": "f9c0a1a6560eddbd926310f0353b958453163a3137e53e058b5a6649b0dd49ed",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_37_pseudo.npz": "e56793a2b976c0d11ffce0d3c53fac823ad3146be68e2074eaffde9c01471e99",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_38.npz": "f72a3593679e13fb84b3c6027227b4b343e83ff78e0ee505f483671db85b7b93",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_38_pseudo.npz": "1507803894989ea9038564ed5be5ac4785189d37d55034bf5115e0e7daf66472",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_39.npz": "5e54bf9b6be99574d9331d12a439f70ba99f5aa300f3f3f270a63da39fb33943",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_39_pseudo.npz": "f80b4e37d027410ea3d6e86b3c62074a7f2e13f98df09739f291ee0399ca8915"
+  },
+  "training_files_hashed": 30
+}

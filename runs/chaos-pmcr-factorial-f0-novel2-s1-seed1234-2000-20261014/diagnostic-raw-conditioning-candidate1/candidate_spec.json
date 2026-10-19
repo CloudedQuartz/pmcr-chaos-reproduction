@@ -1,0 +1,60 @@
+{
+  "kind": "predeclared-zero-update-reconstruction-candidate",
+  "candidate_count": 1,
+  "deployment_status": "counterfactual study only; not a production recipe",
+  "source_status": "Paper does not specify N or QKV initialization; these choices are not recovered author code.",
+  "checkpoint": "../cell-101/checkpoint-00000000.pt",
+  "native_raw_reference": {
+    "report": "../diagnostic-native-raw-logstable-attempt1/pmcr_diagnose_native_raw.json",
+    "sha256": "22b043d10ec032e4c4f3eaacfd874c7dcd93a6288f7a21c624358bb379a151d1"
+  },
+  "raw_scale_attribution": {
+    "report": "../diagnostic-native-raw-scale-attribution-attempt1/pmcr_diagnose_raw_scale.json",
+    "sha256": "d54b50beb96dbb12e7e1b376fef8e5da4e02e4d450006bd68a2a229a322afbdb"
+  },
+  "unchanged": [
+    "full encoder and trainability, shared SSL weights, 256-channel 32x32 features",
+    "S=16, H=1, all nine dense QKV matrices, bias-free projections",
+    "raw pixel affinity, current detached CPU SVD rank/sign convention and live projections",
+    "sigmoid attention sums, raw enhanced MB and raw reference dot products",
+    "no runtime context division, compensating gain, extra residual, smaller network or frozen encoder",
+    "CE/2 + 0.5 BE + Dice, fresh SGD lr=0.001 and weight_decay=0.0005",
+    "log-stable live XPU transport, epsilon=0.1, iterations=100, marginal L1 tolerance=0.001"
+  ],
+  "marginal_normalization": {
+    "formula": "log u = log_softmax(mean_pixels(unit_rows(P_s) @ unit_rows(pixel_rows_s).T)); analogously log v for query; prototypes are SxC and pixel_rows are NxC",
+    "unit_norm": "L2 over feature channels, epsilon=0.000001",
+    "softmax_temperature": 1.0,
+    "location": "ONLY inside unspecified marginal function N; never replace raw MB or raw reference by cosine",
+    "derivatives": "live prototypes and pixel features; only native SVD bases remain detached"
+  },
+  "initialization": {
+    "draws": "reuse pinned step-0 Torch-default draws, not new seeds or fitted weights",
+    "q_and_k": "all six matrices unchanged; their channel fan-in is 256",
+    "v_support.weight": {"nominal_context_tokens": 1024, "initial_multiplier": 0.03125},
+    "v_query.weight": {"nominal_context_tokens": 1024, "initial_multiplier": 0.03125},
+    "v_joint.weight": {"nominal_context_tokens": 32, "initial_multiplier_formula": "1/sqrt(32)"},
+    "rationale": "One variance-based context-fan-in initializer using architectural maximum support/query grid sizes. This does NOT assume it cancels the observed coherent means or fixes curvature; the native gradient gates must reject it otherwise.",
+    "scope": "one-time counterfactual initialization of three value matrices in an ephemeral model; no optimizer step, no saved weights, no runtime scaling"
+  },
+  "episodes": {
+    "source": "same six pinned positive base-training episodes from completed native history",
+    "order_fingerprint_prefixes": ["70aff99ad8d2", "31c3384b01ae", "2c4d40028335", "dbe9593f8420", "35615534cdde", "ed3f4e002626"],
+    "maximum_forwards": 6,
+    "stop": "first numerical failure, failed gate or invariant; no retry, next candidate or queue advancement",
+    "held_query_access": false
+  },
+  "gates": {
+    "finite_losses_and_gradients": true,
+    "all_nine_head_gradients_nonzero": true,
+    "all_actual_marginals_positive": true,
+    "transport_max_entry_exclusive_upper_bound": 0.5,
+    "transport_combined_marginal_l1_max": 0.001,
+    "fresh_sgd_relative_update_max": 0.1,
+    "update_groups": ["all", "encoder", "pcm_heads", "each of nine PCM matrices"],
+    "classification": "CE, Dice and counts replay unchanged native initialization",
+    "foreground_direction": "If CE+Dice improves the correct-class foreground margin, total CE+0.5BE+Dice must not reverse it; compute only after numeric/update gates pass. Use native detached-basis derivatives, not finite-step trajectory claims.",
+    "state": "after initialization, all parameters/versions/grads, BN/modes, global and model-private RNG remain unchanged/restored; original checkpoint/data/source hashes remain pinned"
+  },
+  "outcome_rule": "Failure establishes no viable candidate, not a reason to try other gains, clipping, normalizers or seeds. Passing permits only a reviewed frozen-recipe and fixed-budget pilot proposal with full-model state replay before training; it does not authorize training or prove useful convergence."
+}

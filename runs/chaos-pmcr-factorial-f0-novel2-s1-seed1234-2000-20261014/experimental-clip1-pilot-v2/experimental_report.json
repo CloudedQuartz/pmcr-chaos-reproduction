@@ -1,0 +1,231 @@
+{
+  "budget": {
+    "attempted_optimizer_calls": 0,
+    "completed_optimizer_calls": 0,
+    "deadline_enforcement": "cooperative operation-boundary checks; no in-flight kernel preemption",
+    "elapsed_seconds": 15.212665511000523,
+    "maximum_artifact_bytes": 4294967296,
+    "maximum_optimizer_calls": 216,
+    "maximum_seconds": 1800,
+    "phase": "zero-update-gates-111"
+  },
+  "checks": {
+    "approval_metadata_and_prior_failures_unchanged": true,
+    "dataset_manifest_unchanged": true,
+    "episode_tensors_unchanged": true,
+    "implementation_source_unchanged": true,
+    "initial_ssl_unchanged": true,
+    "no_held_reads": true,
+    "training_volume_bytes_unchanged": true,
+    "within_artifact_cap": true,
+    "within_optimizer_cap": true
+  },
+  "data_integrity_scope": "training-only NPZ bytes before/after; historical manifest lacks payload checksums",
+  "error": "fixed preflight transport collapsed or lost native graph",
+  "failed_episode": {
+    "checks": {
+      "model_state_unchanged": true,
+      "modes_restored": true,
+      "no_grad_accumulation": true,
+      "parameter_versions_unchanged": true,
+      "rng_unchanged_and_restored": true
+    },
+    "class_id": 3,
+    "cleanup_errors": [],
+    "failed_gate": "fixed preflight transport collapsed or lost native graph",
+    "features": {
+      "query_features": {
+        "mean_l2": 3.4814393520355225,
+        "rms": 0.22201719880104065
+      },
+      "support_features": {
+        "mean_l2": 3.3002734184265137,
+        "rms": 0.21062888205051422
+      }
+    },
+    "fingerprint": "31c3384b01ae5a6ca15d5ac443a2e1fe42e46d0509aaf3697eb83557db7033dd",
+    "losses": {
+      "dice": 0.01351010799407959,
+      "pcm": 1699915.25,
+      "segmentation": 0.00822177343070507,
+      "total": 849957.625
+    },
+    "metrics": {
+      "cross_entropy_over_classes": 0.00822177343070507,
+      "dice": 0.9433160132262636,
+      "fn": 191,
+      "fp": 49,
+      "global_soft_dice": 0.01351010799407959,
+      "mean_p_fg_background": 0.00911097414791584,
+      "mean_p_fg_foreground": 0.8591249585151672,
+      "precision": 0.9760508308895406,
+      "predicted_fg_fraction": 0.031219482421875,
+      "recall": 0.9127056672760512,
+      "target_fg_fraction": 0.03338623046875,
+      "tp": 1997
+    },
+    "pcm_diagnostics": {
+      "attention_raw_norm_joint": [
+        106.00708770751953
+      ],
+      "attention_raw_norm_query": [
+        83.2964096069336
+      ],
+      "attention_raw_norm_support": [
+        4.978267192840576
+      ],
+      "effective_s": [
+        16
+      ],
+      "fg_count": [
+        37
+      ],
+      "loss_be": 1699915.25,
+      "mb_max": [
+        352.06787109375
+      ],
+      "mb_min": [
+        340.3356628417969
+      ],
+      "num_shots": 1,
+      "numerics": "raw_cosine_marginals",
+      "rank": [
+        37
+      ],
+      "residual": [
+        2.037733793258667e-06
+      ],
+      "svd_bases_requires_grad": [
+        false
+      ]
+    },
+    "transport": {
+      "device": "xpu:0",
+      "maximum": 0.013995598070323467,
+      "minimum": 0.00184915610589087,
+      "requires_grad": true
+    }
+  },
+  "finalization_errors": [],
+  "foreground_conflict_policy": "log only; user-authorized v2",
+  "gates": {
+    "111": []
+  },
+  "held_query_access": false,
+  "kind": "separate-clip1-matched-pilot-v2",
+  "metadata_sha256": {
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-failed-case-cpu-forensic-v2/forensic_report.json": "7b64f9a497c3de88fab09feaed97f796141674a236058dc84e21c117ee73e5dc",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-reference-boundary-cpu-v1/reference_boundary_report.json": "898b445acf2cb81c07208947c5e42c509c50f8bbbacc9768dadf5b301ffbdedf",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experiment_spec.json": "c63773121c27a3e4c8c20b151102e3a599c9eb4b535b87dff2f91dfd72ba9a77",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v1/experimental_report.json": "d1be3261c076c78bdb1a67f314346eb6e58910e36734ef8a3fec65683dd4d48b",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v1/source-after.json": "6c72751fe947b3b42105a3677caebfa067107311be74ad3165781f48bb3204a0",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v2/approval.json": "10878fcd29757df4800d1fd1ed3b3888bca8ace7cf2b50d1bc475509e68e593c",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v2/experiment_spec.json": "78c19e1f12cc25c6988d3729faf97eef7bb32e2c64b853ff541822fef7eff1b4",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v2/source-after.json": "604d187af3d7b49c640f5f5ba2ea778800181045bb441967a50b1e0d3482bd30",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v2/source-before.json": "4f86d00fa01c6ebfe49e86140871ca8525b1d776a5050a83c29052e0aa7ffd21",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v2/source-before.tar.gz": "4a298f09a6cc222c41ee33e796adf893e5744d07c64499efc60d6575f4ff0686"
+  },
+  "pid": 85931,
+  "pilots": {},
+  "prior_failed_workflow_remains_closed": true,
+  "recipe_unchanged": "experimental-raw-cos-marginal-fanin-clip1-v1",
+  "replay": {},
+  "source_sha256": {
+    "README.md": "4f0f6c9a1e47f453764816cd7e12bdfbba82d409efc03ddc97c997e78741928e",
+    "pmcr/__init__.py": "66f2729190f0360f650fe50d82406c69448c7b66bf11666bb9c311f7d314a069",
+    "pmcr/__main__.py": "164301877b3e7c66d9fe8dee1e8bd6714017e17b02051f35b08dee5b651192bf",
+    "pmcr/cli.py": "ae9e83d3deec0b37fb40a6a87ee1a0479fa4da7617727f23b0f1840224e9a2d1",
+    "pmcr/crr.py": "90f17bc9d25019355fe8eca4585e9b18bed8ad90b519c3e56737cba62f2dacab",
+    "pmcr/data.py": "47df3a13b1f159d0ed03f8d1e944dbd87a9d2e406d28996ea96220ebd17d0858",
+    "pmcr/decoder.py": "7f30751aadeb069e440311db9aed8d958546393dccdccc76a1ce754a1e1eadf0",
+    "pmcr/encoder.py": "14cfdc8ae3a79144e8858426a0cdd7004eec2215f3a141dfe5236a578cceaa7e",
+    "pmcr/model.py": "1cd2f45928c91e6f3f8a966d06ceb769abe1b30411a5735be2b82e1420ebf748",
+    "pmcr/pcm.py": "4bba7d95de4a515de5366275e2e24d2d0c68542ed7b7e9393976cc5d45b73395",
+    "pmcr/reproduction/__init__.py": "645d5233cab2c12ee5060255a406517c7647dc9d42e606b7e38e63b6c3e64077",
+    "pmcr/reproduction/__main__.py": "0f1ee59a7192dc2e219d64549beaba75e7502f5aab768a5489a73f68dcd2b0a6",
+    "pmcr/reproduction/ablation_model.py": "e3cb916834049e2c88b68064c6d0e94de40f7db833f5526762a037dd7cd3bafe",
+    "pmcr/reproduction/augment.py": "380a9bc5cca7be6b67b88a3424eab40045d57f7118abd9d3a27892b2f5291447",
+    "pmcr/reproduction/crr.py": "411ebd32f313f38f32668e843ec7f70cb247180d07ffd77bb0e3d6e2b6c7601e",
+    "pmcr/reproduction/data.py": "046da8ce64033338cff37ca2b4de71ae28e3e95198f33d97b88ce2912691cade",
+    "pmcr/reproduction/diagnose.py": "85ab919e27cac03722c6c58ce764165b1d776d6e4fe05acc605405082fa690cc",
+    "pmcr/reproduction/diagnose_be.py": "940d415cdfa038fe84f41b954b9c1909e1848b3ac21315ec15dfb6e55c9989f0",
+    "pmcr/reproduction/diagnose_history.py": "a00cbcda008b1898f30337f1ca9d11ef30e069312062e340c6ecae0b2ae0c356",
+    "pmcr/reproduction/diagnose_scores.py": "3d85434bbc04653e17b37d9df20910ff9ac1dbd0e0fbb5108f8f7b80740c9ace",
+    "pmcr/reproduction/episodes.py": "c938cfc7c9338b989d5a3e87d3f8ddbf0e0cb3e2745c1c8af0bd741b987a7bc7",
+    "pmcr/reproduction/evaluation.py": "d1147aa54d477baab766e049ce0abd8a41dc0f6fa928de87a451ce52854f9c70",
+    "pmcr/reproduction/factorial.py": "7ac3cdaae096d77de70622a8ad17c6e29c253c07e09e70bb72773a2e3181e672",
+    "pmcr/reproduction/fit.py": "ae08aae1d44c00432b46200ce4335d86ab987605895a56ccc4cc652144fc8420",
+    "pmcr/reproduction/losses.py": "758da4c25bacf1fa7e1a76742f4937070b21ee173ea228631b76e53a3fcabcad",
+    "pmcr/reproduction/model.py": "46123dc74326eac017a6cee8473676c7bf9ba5ef395099f0f136de38a1e74100",
+    "pmcr/reproduction/optimization.py": "c43e3aa5441bcc5fab1d1a987e7f24136f413239b3eb7c4d764a2f2012dbf5a3",
+    "pmcr/reproduction/pcm.py": "c4df02ffeb019eb951290b40ee1101e6921a675b5a810efb6edf147375c56cf6",
+    "pmcr/reproduction/preflight.py": "6dd2497dd70e11d3d69227fbcab3d41352dde7a582da8e1773acf1432e08885e",
+    "pmcr/reproduction/preprocess.py": "f2206a80cbf629450e1a2133824ff5f2ca9e0838f3a5646c70c6d2cef82aee77",
+    "pmcr/reproduction/protocol.py": "f7c0a0a730d0ec19e7a54689b848b7e253dfd1ba55164b091ad66d478f3ee714",
+    "pmcr/reproduction/train.py": "0ea0593164ba25ebd4592290202a012b818505338670803b0089f063cac8573c",
+    "pmcr/transport.py": "56bf6b3ea9f1ea49f54946c61b95f58e9b8fe16f1208734812ae639541f3fc35",
+    "runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v1/run.py": "f9c9ca1667db0a35c3577fc862e30f3a174d1df015fe5dd153aa5e593034aec7",
+    "runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v2/diagnostics.py": "57b733955a1249b598b05038cc955ac6ae9aa2cd8041fd5f36cab996f4b7fbd9",
+    "runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v2/run.py": "e1dd0d0205313176b000ad29f52d5ccd7bb98418c150d771ee4a1438f2e05a0d",
+    "runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v2/test_diagnostics.py": "3c1ed10901a196b54f6a5e0284ec59097ff9ae5530e99868156c0834320a2159",
+    "runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v2/test_driver.py": "5a6ca415e331bca7188fda93929382cea3f9066e259b680e2f22983803d73d27",
+    "tests/test_ablation_model.py": "28746ade686d5604cdbae550a9ead08a5ff498cf8468bcc06ce360248122e527",
+    "tests/test_crr.py": "34d60332fe1a3e056873243aadedc679f01da2590173dde54a1eb01f72ddde89",
+    "tests/test_data_cli.py": "bfa24c63a2b0ef30902b72d4679860491eaeb9331f2e1dcb0ab4e491a5e24794",
+    "tests/test_factorial.py": "da5063f38499fa6b2d58af7683b881ce2bd0dc31a9a60332fa4c31dc5da12f77",
+    "tests/test_model.py": "0f09cfb18958c87a17b39911e0d0c3fdfca0fdff16058cc4f9316cf6ec74a970",
+    "tests/test_paper_protocol.py": "25cb0052f92a3cc8caf34a3b65033d8453bc2f574f817ba62fd422e900c3f1c9",
+    "tests/test_pcm.py": "b76f1314af2f34bbb5fd7286b1267ae26579100ce9ff167095ce784adcbc16da",
+    "tests/test_pmcr_be_reporting_v2.py": "28cdbc5e5816be237efe6e78785660dcbd8a22cff8ec9445c90aa0500b6b45e6",
+    "tests/test_pmcr_cli.py": "ea24d5c856bb52421e453fca8212fc30c8ce2e3362ecf3116966a603840cd4af",
+    "tests/test_pmcr_diagnose.py": "debabfb9c9a84b54e08808cbe60205808854a2b74f395f5b96673ee065b1ffb2",
+    "tests/test_pmcr_diagnose_be.py": "9a2fc07a3b877a44c31bd98c2607503a0691dcfa57b045da2a9fa47c4208696b",
+    "tests/test_pmcr_diagnose_history.py": "fb4156716b067725d8d5fb7814bfac978231c1a8bdd7e8c9e1a6dc18c46eaaaf",
+    "tests/test_pmcr_diagnose_scores.py": "fbe51488f1fa568cc8b41ee888ec1d51ab4b173a0799df6aeae6c18ceeb4765a",
+    "tests/test_pmcr_experimental_driver.py": "cf37b4d40f18730d8fae28193f8e8a166364a3bb6f6f396097a57f4b429f70c1",
+    "tests/test_pmcr_fit.py": "f7473746f2d2d6ebb8eda418f87951a1a52e5176d8014b3012bb98c35a026494",
+    "tests/test_pmcr_optimization.py": "ff038211c2ca9bc858becbcbf22588de04d6c7bab7984eb1b94dcfc7006d3e45",
+    "tests/test_pmcr_preflight.py": "8dfec736eb57becd83381075ff5782e81ce2410fa995db21aa6c8b47ccb00c97",
+    "tests/test_real_crr.py": "f42b2e46fe00e7d30bf302af24e8e96426aac0de8f4c5b714fe9cf1ce3510b99",
+    "tests/test_real_pcm.py": "ee589fe7dd74a76cfe17e2abe5842a8e75aad66e1c6bc1b06985ac276f38a536",
+    "tests/test_reproduction_data.py": "e5df6a8d09b0193f74f5fc63834b59c659d28a57d616eb4f6214979d9e14a5c4",
+    "tests/test_reproduction_episodes.py": "fc274aabd2e50294eefd1b9cce38280e380bfaff330a3b8fb1e21c494d6a06d0",
+    "tests/test_reproduction_evaluation.py": "ca414328bff9d4bf1edd5197e2bc363472260e0bd7779080484808da5e9813a6",
+    "tests/test_reproduction_losses.py": "78cec6c5d21439aeb77d4329492cf8142842dfb94b30f97ef2ccf1abd42a9a8f",
+    "tests/test_reproduction_model.py": "21418597bd7d69bdf4e35ab314d733511707897640123a483c1ec5e23f3b42c1",
+    "tests/test_reproduction_training.py": "b0db6fee79d1efa16c09828c9454a187fcbf7cb25acc73ebe656d72f1291a240"
+  },
+  "status": "stopped_failed_gate",
+  "training_file_sha256": {
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_10.npz": "327289b0fe226b9957cf7623cd640fdc02bc8f0d3657c74aef828656a93c3065",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_10_pseudo.npz": "d7f85e6d5130cfffb84691d09104ca2865844c1dd41c8d46fb7c374ea3d48aba",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_13.npz": "05d17e12b166e18ab68831df67cf82b274302433f9c50d50583cc9b355f386c0",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_13_pseudo.npz": "3358184689ecf11269b48d8ce180adcfefc89c8c916d1a7456bf3dd1e55185e8",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_15.npz": "933b662e0df39f7299b7ec23cf28e997c74fe79ba7555ea32c1c7e66e34b75a0",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_15_pseudo.npz": "5030f59eb7f52fdb907d9e170c5f237f95da875705bc1a0aa0b323904297f51d",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_19.npz": "3f3a2d8ce839224b060584cf5f7b18cfac210538cfa49a567d6445ef10ab3aa6",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_19_pseudo.npz": "79266781e7e9b45b381eaea10b4af2908f70842c36dc9de1ca2a8b293863e87d",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_20.npz": "bfe1f096141180b544bb7bc2aeca7e5067e934d96b5565a8e5631436df285734",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_20_pseudo.npz": "600f88615e5f0fe0116f5f2c7ac6c6d2fac191b8fb4586c210b378a2124c7f85",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_21.npz": "ee136b2e029c5a7b023dd8ba9b062e902bfa4400587a6dfdbba33e67ee6ac945",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_21_pseudo.npz": "4a0fdf204ed47606f62140423eb78255fe4860a0645ca124a1b41fc7df5691e5",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_22.npz": "ec3e30ff76a5dc63740338366515cfd0966e3e7a33669b055bf0b9df003d4feb",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_22_pseudo.npz": "1ad9daaaefa7cd05fa0f08a57493250a3449cedd93d65a727a4a74182b6cf468",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_31.npz": "60b6831ac9ec60768666bb765dc9b398727892afd98dfb3e73e6100fb26b9617",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_31_pseudo.npz": "963a4ed973093a0a868326a94083c213ad093406b5b0608b8ba1304b1e624859",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_32.npz": "d5690d8d546d23a9ee10fb2ccd0e351f36637aa49e34ffec040135d7a5ea7067",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_32_pseudo.npz": "cba20074c852ef94fad33de3aa09edc5e7b6f92be2a9869ff13bcbbea4c1d073",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_33.npz": "6848f0e6bf2cb9a7a8b2e1d440bd4be860005d97e93a0fbda1f1b7096993428b",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_33_pseudo.npz": "ff8fd923345b4fa06e9777d2d825cca4a6d42df7f9dfe3baa9081be8b66a8e86",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_34.npz": "64dbbfe7a11da352e10de0d9dbac3c40441a599701a661f14383f4412254d15f",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_34_pseudo.npz": "6ff60de6f361195c6a9166017a5b44ae0e571fd5c055a9c0f01513416beb37f9",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_36.npz": "d92893b774b98d76cab241b09e47d852061f363c183e044517483df329b27709",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_36_pseudo.npz": "04b3b41cf05c934a4f330b0d33b8ab032899a317cabb0f40725fc8f6355e5e27",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_37.npz": "f9c0a1a6560eddbd926310f0353b958453163a3137e53e058b5a6649b0dd49ed",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_37_pseudo.npz": "e56793a2b976c0d11ffce0d3c53fac823ad3146be68e2074eaffde9c01471e99",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_38.npz": "f72a3593679e13fb84b3c6027227b4b343e83ff78e0ee505f483671db85b7b93",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_38_pseudo.npz": "1507803894989ea9038564ed5be5ac4785189d37d55034bf5115e0e7daf66472",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_39.npz": "5e54bf9b6be99574d9331d12a439f70ba99f5aa300f3f3f270a63da39fb33943",
+    "/home/ayanp/courseWork/project-1/base/data/chaos/processed/chaos_t2spir_39_pseudo.npz": "f80b4e37d027410ea3d6e86b3c62074a7f2e13f98df09739f291ee0399ca8915"
+  }
+}

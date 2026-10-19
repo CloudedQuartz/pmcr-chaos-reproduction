@@ -1,0 +1,29 @@
+{
+  "absolute_tolerance": 1e-05,
+  "conclusion": "Legitimate float32 expanded differentiation can fail the existing L2 check while float64 passes; this does not establish the cause of the actual-case CPU additivity failure or waive any prior gate.",
+  "device": "cpu",
+  "real_optimizer_calls": 0,
+  "relative_tolerance": 0.0001,
+  "results": {
+    "torch.float32": {
+      "additivity_check_passes": false,
+      "component_gradient_l2_sum": 1060.5544639866619,
+      "error_with_float64_component_accumulation": 4.462373400664902e-05,
+      "gradient_reconstruction_error_l2": 4.462373400664902e-05,
+      "native_gradient_l2": 0.0008935655673887193,
+      "parameter_grad_untouched": true,
+      "unchanged_l2_additivity_bound": 1.0089356556738873e-05
+    },
+    "torch.float64": {
+      "additivity_check_passes": true,
+      "component_gradient_l2_sum": 1060.5544559876491,
+      "error_with_float64_component_accumulation": 7.387887209626124e-14,
+      "gradient_reconstruction_error_l2": 7.387887209626124e-14,
+      "native_gradient_l2": 0.0008895334758974142,
+      "parameter_grad_untouched": true,
+      "unchanged_l2_additivity_bound": 1.0088953347589742e-05
+    }
+  },
+  "scope": "synthetic matrices only; no actual failed-case attribution",
+  "seed": 12345
+}

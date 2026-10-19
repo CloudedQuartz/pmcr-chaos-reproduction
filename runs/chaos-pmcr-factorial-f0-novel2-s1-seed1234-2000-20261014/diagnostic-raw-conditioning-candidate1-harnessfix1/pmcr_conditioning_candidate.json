@@ -1,0 +1,400 @@
+{
+  "candidate_spec": {
+    "candidate_count": 1,
+    "checkpoint": "../cell-101/checkpoint-00000000.pt",
+    "deployment_status": "counterfactual study only; not a production recipe",
+    "episodes": {
+      "held_query_access": false,
+      "maximum_forwards": 6,
+      "order_fingerprint_prefixes": [
+        "70aff99ad8d2",
+        "31c3384b01ae",
+        "2c4d40028335",
+        "dbe9593f8420",
+        "35615534cdde",
+        "ed3f4e002626"
+      ],
+      "source": "same six pinned positive base-training episodes from completed native history",
+      "stop": "first numerical failure, failed gate or invariant; no retry, next candidate or queue advancement"
+    },
+    "gates": {
+      "all_actual_marginals_positive": true,
+      "all_nine_head_gradients_nonzero": true,
+      "classification": "CE, Dice and counts replay unchanged native initialization",
+      "finite_losses_and_gradients": true,
+      "foreground_direction": "If CE+Dice improves the correct-class foreground margin, total CE+0.5BE+Dice must not reverse it; compute only after numeric/update gates pass. Use native detached-basis derivatives, not finite-step trajectory claims.",
+      "fresh_sgd_relative_update_max": 0.1,
+      "state": "after initialization, all parameters/versions/grads, BN/modes, global and model-private RNG remain unchanged/restored; original checkpoint/data/source hashes remain pinned",
+      "transport_combined_marginal_l1_max": 0.001,
+      "transport_max_entry_exclusive_upper_bound": 0.5,
+      "update_groups": [
+        "all",
+        "encoder",
+        "pcm_heads",
+        "each of nine PCM matrices"
+      ]
+    },
+    "initialization": {
+      "draws": "reuse pinned step-0 Torch-default draws, not new seeds or fitted weights",
+      "q_and_k": "all six matrices unchanged; their channel fan-in is 256",
+      "rationale": "One variance-based context-fan-in initializer using architectural maximum support/query grid sizes. This does NOT assume it cancels the observed coherent means or fixes curvature; the native gradient gates must reject it otherwise.",
+      "scope": "one-time counterfactual initialization of three value matrices in an ephemeral model; no optimizer step, no saved weights, no runtime scaling",
+      "v_joint.weight": {
+        "initial_multiplier_formula": "1/sqrt(32)",
+        "nominal_context_tokens": 32
+      },
+      "v_query.weight": {
+        "initial_multiplier": 0.03125,
+        "nominal_context_tokens": 1024
+      },
+      "v_support.weight": {
+        "initial_multiplier": 0.03125,
+        "nominal_context_tokens": 1024
+      }
+    },
+    "kind": "predeclared-zero-update-reconstruction-candidate",
+    "marginal_normalization": {
+      "derivatives": "live prototypes and pixel features; only native SVD bases remain detached",
+      "formula": "log u = log_softmax(mean_pixels(unit_rows(P_s) @ unit_rows(pixel_rows_s).T)); analogously log v for query; prototypes are SxC and pixel_rows are NxC",
+      "location": "ONLY inside unspecified marginal function N; never replace raw MB or raw reference by cosine",
+      "softmax_temperature": 1.0,
+      "unit_norm": "L2 over feature channels, epsilon=0.000001"
+    },
+    "native_raw_reference": {
+      "report": "../diagnostic-native-raw-logstable-attempt1/pmcr_diagnose_native_raw.json",
+      "sha256": "22b043d10ec032e4c4f3eaacfd874c7dcd93a6288f7a21c624358bb379a151d1"
+    },
+    "outcome_rule": "Failure establishes no viable candidate, not a reason to try other gains, clipping, normalizers or seeds. Passing permits only a reviewed frozen-recipe and fixed-budget pilot proposal with full-model state replay before training; it does not authorize training or prove useful convergence.",
+    "raw_scale_attribution": {
+      "report": "../diagnostic-native-raw-scale-attribution-attempt1/pmcr_diagnose_raw_scale.json",
+      "sha256": "d54b50beb96dbb12e7e1b376fef8e5da4e02e4d450006bd68a2a229a322afbdb"
+    },
+    "source_status": "Paper does not specify N or QKV initialization; these choices are not recovered author code.",
+    "unchanged": [
+      "full encoder and trainability, shared SSL weights, 256-channel 32x32 features",
+      "S=16, H=1, all nine dense QKV matrices, bias-free projections",
+      "raw pixel affinity, current detached CPU SVD rank/sign convention and live projections",
+      "sigmoid attention sums, raw enhanced MB and raw reference dot products",
+      "no runtime context division, compensating gain, extra residual, smaller network or frozen encoder",
+      "CE/2 + 0.5 BE + Dice, fresh SGD lr=0.001 and weight_decay=0.0005",
+      "log-stable live XPU transport, epsilon=0.1, iterations=100, marginal L1 tolerance=0.001"
+    ]
+  },
+  "checks": {
+    "all_episode_invariants": true,
+    "checkpoint_unchanged": true,
+    "experiment_unchanged": true,
+    "first_failure_stopped": true,
+    "held_get_absent": true,
+    "history_unchanged": true,
+    "inputs_unchanged": true,
+    "manifest_unchanged": true,
+    "post_initialization_state_unchanged": true,
+    "source_and_policy_unchanged": true
+  },
+  "episodes": [
+    {
+      "checks": {
+        "methods_restored": true,
+        "no_grad_accumulation": true,
+        "numerics_restored": true,
+        "parameter_versions_unchanged": true,
+        "post_initialization_state_unchanged": true,
+        "rng_unchanged_and_restored": true,
+        "training_flags_restored": true
+      },
+      "class_id": 4,
+      "fingerprint": "70aff99ad8d2866550ce40ebf2f108a93501b330433e992d4f1ab912392d5355",
+      "gates": {
+        "all_nine_head_gradients_nonzero": true,
+        "classification_replay": true,
+        "finite_losses_and_gradients": true,
+        "foreground_direction": null,
+        "positive_marginals": true,
+        "predicted_update": false,
+        "transport_not_one_cell": true,
+        "transport_residual": true
+      },
+      "hypothetical_fresh_sgd": {
+        "all": {
+          "gradient_l2": 29564129.11675131,
+          "hypothetical_update_l2": 29564.12911675131,
+          "parameter_l2": 64.26943756315998,
+          "passed": false,
+          "relative_update": 460.00292265974065
+        },
+        "encoder": {
+          "gradient_l2": 29434704.40253425,
+          "hypothetical_update_l2": 29434.70440253425,
+          "parameter_l2": 60.133982883856525,
+          "passed": false,
+          "relative_update": 489.48536236797725
+        },
+        "pcm.k_joint.weight": {
+          "gradient_l2": 53440.69259904315,
+          "hypothetical_update_l2": 53.440692599043146,
+          "parameter_l2": 9.236776348431613,
+          "passed": false,
+          "relative_update": 5.7856432355988865
+        },
+        "pcm.k_query.weight": {
+          "gradient_l2": 3466.6504894418313,
+          "hypothetical_update_l2": 3.4666505295421848,
+          "parameter_l2": 9.253666274140947,
+          "passed": false,
+          "relative_update": 0.374624546297895
+        },
+        "pcm.k_support.weight": {
+          "gradient_l2": 9557.924048135572,
+          "hypothetical_update_l2": 9.557924186518685,
+          "parameter_l2": 9.230247983349772,
+          "passed": false,
+          "relative_update": 1.0355002599886807
+        },
+        "pcm.q_joint.weight": {
+          "gradient_l2": 52883.16512386358,
+          "hypothetical_update_l2": 52.883165123863584,
+          "parameter_l2": 9.223218472924117,
+          "passed": false,
+          "relative_update": 5.733699714379375
+        },
+        "pcm.q_query.weight": {
+          "gradient_l2": 3197.1803063105635,
+          "hypothetical_update_l2": 3.19718042019678,
+          "parameter_l2": 9.221902443120833,
+          "passed": false,
+          "relative_update": 0.34669423580616465
+        },
+        "pcm.q_support.weight": {
+          "gradient_l2": 10007.749431136897,
+          "hypothetical_update_l2": 10.00774900359791,
+          "parameter_l2": 9.239731952320996,
+          "passed": false,
+          "relative_update": 1.083121139794969
+        },
+        "pcm.v_joint.weight": {
+          "gradient_l2": 155063.96211673773,
+          "hypothetical_update_l2": 155.06396211673774,
+          "parameter_l2": 1.6336349347717236,
+          "passed": false,
+          "relative_update": 94.91959238641383
+        },
+        "pcm.v_query.weight": {
+          "gradient_l2": 2740165.131463171,
+          "hypothetical_update_l2": 2740.165131463171,
+          "parameter_l2": 0.2875407356816783,
+          "passed": false,
+          "relative_update": 9529.658901953524
+        },
+        "pcm.v_support.weight": {
+          "gradient_l2": 312236.918317909,
+          "hypothetical_update_l2": 312.236918317909,
+          "parameter_l2": 0.28896864790295707,
+          "passed": false,
+          "relative_update": 1080.5217818050835
+        },
+        "pcm_heads": {
+          "gradient_l2": 2763314.6704073376,
+          "hypothetical_update_l2": 2763.314670352947,
+          "parameter_l2": 22.681814646083968,
+          "passed": false,
+          "relative_update": 121.82952349582115
+        }
+      },
+      "losses": {
+        "dice": 0.018743515014648438,
+        "pcm": 3273614.25,
+        "segmentation": 0.013192452490329742,
+        "total": 1636807.125
+      },
+      "metrics": {
+        "cross_entropy_over_classes": 0.013192452490329742,
+        "dice": 0.8436490181456624,
+        "fn": 13,
+        "fp": 616,
+        "global_soft_dice": 0.018743515014648438,
+        "mean_p_fg_background": 0.018320564180612564,
+        "mean_p_fg_foreground": 0.965471088886261,
+        "precision": 0.7336792044963251,
+        "predicted_fg_fraction": 0.0352935791015625,
+        "recall": 0.9923976608187135,
+        "target_fg_fraction": 0.026092529296875,
+        "tp": 1697
+      },
+      "native_raw_marginal_diagnostics": "omitted: actual N is substituted and reported here",
+      "provenance": {
+        "class_id": 4,
+        "query_area": 1710,
+        "query_patient_id": "33",
+        "query_slice": 19,
+        "support_area": 2902,
+        "support_areas": [
+          2902
+        ],
+        "support_patient_id": "21",
+        "support_patient_ids": [
+          "21"
+        ],
+        "support_slice": 22,
+        "support_slices": [
+          22
+        ]
+      },
+      "solver": {
+        "col": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 0.10323499888181686,
+          "min": 0.040776997804641724,
+          "requires_grad": true,
+          "shape": [
+            16
+          ],
+          "sum": 1.0000001192092896,
+          "zero_count": 0
+        },
+        "combined_marginal_l1": 1.560896635055542e-06,
+        "cost": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": -307.5264892578125,
+          "min": -313.91845703125,
+          "requires_grad": true,
+          "shape": [
+            16,
+            16
+          ],
+          "sum": -79395.96875,
+          "zero_count": 0
+        },
+        "log_col": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": -2.270747423171997,
+          "min": -3.1996371746063232,
+          "requires_grad": true,
+          "shape": [
+            16
+          ],
+          "sum": -44.793548583984375,
+          "zero_count": 0
+        },
+        "log_row": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": -2.0464441776275635,
+          "min": -2.9536211490631104,
+          "requires_grad": true,
+          "shape": [
+            16
+          ],
+          "sum": -44.8092041015625,
+          "zero_count": 0
+        },
+        "row": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 0.1291934847831726,
+          "min": 0.05215052142739296,
+          "requires_grad": true,
+          "shape": [
+            16
+          ],
+          "sum": 1.0,
+          "zero_count": 0
+        },
+        "transport": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 0.013524645008146763,
+          "min": 0.0021012837532907724,
+          "requires_grad": true,
+          "shape": [
+            16,
+            16
+          ],
+          "sum": 1.0,
+          "zero_count": 0
+        }
+      },
+      "status": "stopped_failed_gate",
+      "trainability_contract": {
+        "crr_enabled": false,
+        "crr_frozen_names": [
+          "crr.base_kernel",
+          "crr.channel_transform.weight",
+          "crr.channel_weight",
+          "crr.graph_key.weight",
+          "crr.graph_query.weight",
+          "crr.graph_transform.weight",
+          "crr.query_linear.weight",
+          "crr.spatial_weight"
+        ],
+        "crr_parameters": 8,
+        "encoder_parameters": 313,
+        "named_parameters": 330,
+        "non_crr_parameters": 322,
+        "pcm_enabled": true,
+        "pcm_non_bias_parameters": 9,
+        "pcm_parameters": 9
+      }
+    }
+  ],
+  "harness_correction": {
+    "old_runner_path": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-raw-conditioning-candidate1/run.py",
+    "old_runner_sha256": "030b247ee361c99b44ab26d4ecd00ab826e340ac182418b36c0783836ba99f8c",
+    "reason": "disabled CRR frozen by design; original incorrect assertion stopped before any audited forward; numerical candidate unchanged"
+  },
+  "initialization": {
+    "multipliers": {
+      "pcm.v_joint.weight": 0.17677669529663687,
+      "pcm.v_query.weight": 0.03125,
+      "pcm.v_support.weight": 0.03125
+    },
+    "other_state_unchanged": true,
+    "post_initialization_state_sha256": "ece972d09ff56b3eee465995bf99abe9c38de50238da738842e9f9a4669c38a5"
+  },
+  "kind": "single-counterfactual-conditioning-study",
+  "limits": "Not author initialization, not a production recipe, no training approval or convergence claim. No follow-on candidate.",
+  "scope": {
+    "bank_updates": 0,
+    "checkpoint_writes": 0,
+    "forwards": 1,
+    "gradients": "full native encoder and PCM parameters",
+    "held_query_access": false,
+    "optimizer_steps": 0
+  },
+  "source_sha256": {
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/__main__.py": "0f1ee59a7192dc2e219d64549beaba75e7502f5aab768a5489a73f68dcd2b0a6",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/ablation_model.py": "e3cb916834049e2c88b68064c6d0e94de40f7db833f5526762a037dd7cd3bafe",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/augment.py": "380a9bc5cca7be6b67b88a3424eab40045d57f7118abd9d3a27892b2f5291447",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/crr.py": "411ebd32f313f38f32668e843ec7f70cb247180d07ffd77bb0e3d6e2b6c7601e",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/data.py": "046da8ce64033338cff37ca2b4de71ae28e3e95198f33d97b88ce2912691cade",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/diagnose.py": "85ab919e27cac03722c6c58ce764165b1d776d6e4fe05acc605405082fa690cc",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/diagnose_be.py": "c54b0d815c7a2eee8b8c8af1bc50faaf060d45d7479ed2edd9bfece816a12ab6",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/diagnose_history.py": "a00cbcda008b1898f30337f1ca9d11ef30e069312062e340c6ecae0b2ae0c356",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/episodes.py": "c938cfc7c9338b989d5a3e87d3f8ddbf0e0cb3e2745c1c8af0bd741b987a7bc7",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/fit.py": "f48c09b0e486b9f54453aca1290369527c9375cb816972e1f1f8b65ef2482cd3",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/losses.py": "758da4c25bacf1fa7e1a76742f4937070b21ee173ea228631b76e53a3fcabcad",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/model.py": "46123dc74326eac017a6cee8473676c7bf9ba5ef395099f0f136de38a1e74100",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/pcm.py": "834c5b0a948c578f020986c68dec438719d07d89b99273059520500f483fcdbf",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/protocol.py": "f7c0a0a730d0ec19e7a54689b848b7e253dfd1ba55164b091ad66d478f3ee714",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/train.py": "0ea0593164ba25ebd4592290202a012b818505338670803b0089f063cac8573c",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-native-raw-20261015-attempt1/pmcr_diagnose_native_raw.json": "b0008848b6a27f48ef0b243e66faee9f42bf1904b7c6ca3c4ea8006274c32938",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-native-raw-20261015-attempt1/run.py": "de8f496aa4000be915bd35c724936dced0efdb8b4412a15eb901d1d6a3cd6ecb",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-native-raw-logstable-attempt1/pmcr_diagnose_native_raw.json": "22b043d10ec032e4c4f3eaacfd874c7dcd93a6288f7a21c624358bb379a151d1",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-native-raw-logstable-attempt1/run.py": "52eb8abe4005b1c2569b3cf034cbe826a072e5226e8fc772e4cf66497309c4e0",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-native-raw-scale-attribution-attempt1/pmcr_diagnose_raw_scale.json": "d54b50beb96dbb12e7e1b376fef8e5da4e02e4d450006bd68a2a229a322afbdb",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-native-raw-scale-attribution-attempt1/run.py": "026fb5096a6b0cf3d96182bd182bf30583fba82c4392aa17683e00f33ff2a8b7",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-raw-conditioning-candidate1-harnessfix1/candidate_spec.json": "6a9d10d41680f48c58383d58707dcddb257b3cca174385ad4c0a48fe6a725db4",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-raw-conditioning-candidate1-harnessfix1/run.py": "0b558dd76c6bf5ca07f20a0fd8494390743adf6fc72e884229206364100c9583",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-raw-conditioning-candidate1/run.py": "030b247ee361c99b44ab26d4ecd00ab826e340ac182418b36c0783836ba99f8c"
+  },
+  "status": "stopped_failed_gate"
+}

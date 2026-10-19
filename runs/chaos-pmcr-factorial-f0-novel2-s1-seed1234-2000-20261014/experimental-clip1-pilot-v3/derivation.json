@@ -1,0 +1,56 @@
+{
+  "aggregate_artifact_limit": 4294967296,
+  "aggregate_optimizer_limit": 216,
+  "file_sha256": {
+    "approval.json": "10878fcd29757df4800d1fd1ed3b3888bca8ace7cf2b50d1bc475509e68e593c",
+    "diagnostics.py": "57b733955a1249b598b05038cc955ac6ae9aa2cd8041fd5f36cab996f4b7fbd9",
+    "experiment_spec.json": "78c19e1f12cc25c6988d3729faf97eef7bb32e2c64b853ff541822fef7eff1b4",
+    "run.py": "eb27339a9fd5b98db0cc1e0ef087b1a3bd9e7ccda9260b647f0c29d66fd82293",
+    "test_diagnostics.py": "3c1ed10901a196b54f6a5e0284ec59097ff9ae5530e99868156c0834320a2159",
+    "test_driver.py": "5a6ca415e331bca7188fda93929382cea3f9066e259b680e2f22983803d73d27"
+  },
+  "kind": "device-alias-only-harness-correction-plus-aggregate-resource-accounting",
+  "model_and_diagnostic_math_changed": false,
+  "prior_native_seconds": 15.212665511000523,
+  "prior_physical_updates": 0,
+  "remaining_native_seconds": 1700,
+  "replacements": [
+    {
+      "new": "transport.device != next(model.parameters()).device",
+      "old": "transport.device != device"
+    },
+    {
+      "new": "PRIOR_ROOT = PARENT/'experimental-clip1-pilot-v2'\n\n\ndef prior_bytes():\n    return sum(p.stat().st_size for p in PRIOR_ROOT.rglob('*') if p.is_file())\n\n\nclass Budget(V1['Budget']):\n    def __init__(self, root, **kwargs):\n        # 15.22s used; 1700s leaves >84s for native setup/finalization.\n        kwargs.setdefault('seconds', 1700)\n        super().__init__(root, **kwargs)\n\n    def check_storage(self, reserve=0):",
+      "old": "class Budget(V1['Budget']):\n    def check_storage(self, reserve=0):"
+    },
+    {
+      "new": "return super().check_storage(reserve + REPORT_RESERVE + prior_bytes())",
+      "old": "return super().check_storage(reserve + REPORT_RESERVE)"
+    },
+    {
+      "new": "if len(data) > REPORT_RESERVE or size+len(data)+prior_bytes() > 4*1024**3:",
+      "old": "if len(data) > REPORT_RESERVE or size+len(data) > 4*1024**3:"
+    },
+    {
+      "new": "'source-after.json', 'run.py', 'diagnostics.py', 'test_diagnostics.py', 'test_driver.py', 'prepare.py', 'derivation.json', 'test_device_alias.py', '__pycache__'}",
+      "old": "'source-after.json', 'run.py', 'diagnostics.py', 'test_diagnostics.py', 'test_driver.py', '__pycache__'}"
+    },
+    {
+      "new": "protected_paths += [root/'prepare.py', root/'derivation.json']\n    protected_paths += [p for p in PRIOR_ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts]\n    metadata_pins = {str(path.resolve()): _sha256_file(path) for path in protected_paths}",
+      "old": "metadata_pins = {str(path.resolve()): _sha256_file(path) for path in protected_paths}"
+    },
+    {
+      "new": "'kind': 'separate-clip1-matched-pilot-v3-device-alias-fix'",
+      "old": "'kind': 'separate-clip1-matched-pilot-v2'"
+    },
+    {
+      "new": "'prior_failed_workflow_remains_closed': True,\n              'aggregate_prior_seconds': 15.212665511000523, 'current_runtime_limit_seconds': 1700,\n              'aggregate_prior_optimizer_calls': 0, 'aggregate_artifacts': 'v2 plus v3 including reports/archive/temp files',",
+      "old": "'prior_failed_workflow_remains_closed': True,"
+    },
+    {
+      "new": "sum(p.stat().st_size for p in root.rglob('*') if p.is_file()) + prior_bytes() < 4*1024**3}",
+      "old": "sum(p.stat().st_size for p in root.rglob('*') if p.is_file()) < 4*1024**3}"
+    }
+  ],
+  "v2_driver_sha256": "e1dd0d0205313176b000ad29f52d5ccd7bb98418c150d771ee4a1438f2e05a0d"
+}

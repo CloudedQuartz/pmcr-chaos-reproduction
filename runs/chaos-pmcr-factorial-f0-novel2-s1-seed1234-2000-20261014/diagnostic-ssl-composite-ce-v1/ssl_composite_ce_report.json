@@ -1,0 +1,130 @@
+{
+  "accelerator_used": false,
+  "case_files_written": [],
+  "dataset_reads": 0,
+  "device": "cpu",
+  "gradient_api": "torch.autograd.grad plus explicit CPU gradcheck/gradgradcheck only",
+  "kind": "cpu-ssl-composite-binary-categorical-ce-operator-proof-v1",
+  "limitations": [
+    "CPU-only operator proof; no accelerator, production model, data or optimizer was used.",
+    "The three production sites are pinned by source hash but were not executed here.",
+    "Outer coefficients, per-example scaling and the separate logging call site remain outside the helper and are only verified by source pinning.",
+    "gradcheck/gradgradcheck are numerical CPU checks on small float64 tensors, not formal proofs.",
+    "This is not a full SSL pipeline validation and not an XPU/native-kernel certification."
+  ],
+  "measurements": {
+    "float32_max_gradient_abs_error_vs_float64_oracle": 6.110182837471001e-08,
+    "float32_max_gradient_relative_l2_vs_float64_oracle": 2.1709785253319252e-07,
+    "float32_max_value_abs_error_vs_float64_oracle": 3.814697265625e-06,
+    "float64_max_gradient_abs_error_vs_independent_oracle": 2.7755575615628914e-17,
+    "float64_max_value_abs_error_vs_independent_oracle": 1.1102230246251565e-16
+  },
+  "objective_contract": {
+    "all_ignored": "rejected with ValueError (fail closed, never zero or NaN)",
+    "autocast": "rejected for the logits device",
+    "ignore_index": 255,
+    "ignored_pixels": "zero numerator contribution and exactly zero gradient",
+    "log_softmax_calls": 1,
+    "log_softmax_dim": 1,
+    "logging_call_site": "separate production call, not folded into the helper",
+    "outer_coefficients": "not applied; per-example and stage coefficients stay with the caller",
+    "supported_logits_dtypes": [
+      "float32",
+      "float64"
+    ],
+    "target_dtype": "int64",
+    "unweighted_denominator": "valid target pixel count",
+    "weight": "two-element constant float32/float64 tensor, same device and dtype as logits",
+    "weighted_denominator": "sum of selected target weights over valid targets"
+  },
+  "optimizer_steps": 0,
+  "production_pins": {
+    "reference_files": {
+      "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/losses.py": "16d5f9b270980a6ffa489f088bd607a4d85b1c39f46ba07f3e75daff606efd40",
+      "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/model.py": "46123dc74326eac017a6cee8473676c7bf9ba5ef395099f0f136de38a1e74100",
+      "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/train.py": "0ea0593164ba25ebd4592290202a012b818505338670803b0089f063cac8573c"
+    },
+    "source_count": 3,
+    "sources": [
+      {
+        "definition_sha256": "96a4ff385db7bdb206eb580e27a728394750c3f43c129a06b41dfabd92e6d588",
+        "file_sha256": "46123dc74326eac017a6cee8473676c7bf9ba5ef395099f0f136de38a1e74100",
+        "line": 405,
+        "path": "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/model.py",
+        "relative_path": "pmcr/reproduction/model.py",
+        "role": "ssl_query_weighted_ce",
+        "symbol": "ssl_loss"
+      },
+      {
+        "definition_sha256": "561943b9e15469fe8aa8c7ae460cb27037098c9888d17c9738420db79ceb4b6c",
+        "file_sha256": "46123dc74326eac017a6cee8473676c7bf9ba5ef395099f0f136de38a1e74100",
+        "line": 327,
+        "path": "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/model.py",
+        "relative_path": "pmcr/reproduction/model.py",
+        "role": "ssl_alignment_ignored_ce",
+        "symbol": "SSLALPNet.alignment_loss"
+      },
+      {
+        "definition_sha256": "ed9df6762dc61a20e91d86d803afd438cd9d671dd067034906f8559d8634bdb3",
+        "file_sha256": "0ea0593164ba25ebd4592290202a012b818505338670803b0089f063cac8573c",
+        "line": 464,
+        "path": "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/train.py",
+        "relative_path": "pmcr/reproduction/train.py",
+        "role": "ssl_logging_query_ce",
+        "symbol": "SSLController._query_ce"
+      }
+    ],
+    "unchanged_before_after": true
+  },
+  "raw_tensors_in_report": false,
+  "real_model_forwards": 0,
+  "scope": "CPU-only mathematical operator proof for the SSL categorical objective; not a full SSL pipeline run and not an XPU certification",
+  "source_sha256": {
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-composite-ce-v1/binary_ce.py": "6ad30b62ec4dc6355d00714dafaddf467b423480a076ad8059307e0e8f672410",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-composite-ce-v1/test_binary_ce.py": "2482e5117f327b20d1d5be2478b213dc1a07573e920281a1cad4c465f55e683e"
+  },
+  "status": "passed_cpu_ssl_composite_ce_operator_proof",
+  "test_commands": [
+    {
+      "command": "/home/ayanp/courseWork/project-1/base/.venv-xpu212/bin/python -m unittest /home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-composite-ce-v1/test_binary_ce.py -v",
+      "name": "authoritative-unittest",
+      "working_directory": "/home/ayanp/courseWork/project-1/base"
+    },
+    {
+      "command": "SSL_CE_REPORT=/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-composite-ce-v1/ssl_composite_ce_report.json SSL_CE_TEST_LOG=/tmp/ssl_composite_ce_unittest.log /home/ayanp/courseWork/project-1/base/.venv-xpu212/bin/python /home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-composite-ce-v1/test_binary_ce.py",
+      "name": "report-generator",
+      "working_directory": "/home/ayanp/courseWork/project-1/base"
+    }
+  ],
+  "test_run": {
+    "authoritative_run": {
+      "log_path": "/tmp/ssl_composite_ce_unittest.log",
+      "summary": [
+        "Ran 12 tests in 0.533s",
+        "OK"
+      ]
+    },
+    "elapsed_seconds": 0.5498165600001812,
+    "errors": 0,
+    "failures": 0,
+    "outcomes": {
+      "__main__.CompositeBinaryCETests.test_autocast_state_rejected": "passed",
+      "__main__.CompositeBinaryCETests.test_float32_matches_native_and_float64_oracle": "passed",
+      "__main__.CompositeBinaryCETests.test_float64_matches_native_and_independent_oracle": "passed",
+      "__main__.CompositeBinaryCETests.test_float64_value_gradient_second_derivative_and_gradchecks": "passed",
+      "__main__.CompositeBinaryCETests.test_ignored_logits_have_exact_zero_gradient_and_no_effect": "passed",
+      "__main__.CompositeBinaryCETests.test_invalid_inputs_rejected": "passed",
+      "__main__.CompositeBinaryCETests.test_logit_regimes_offset_confident_wrong_near_ties_and_weights": "passed",
+      "__main__.CompositeBinaryCETests.test_noncontiguous_logits_and_target": "passed",
+      "__main__.CompositeBinaryCETests.test_outer_coefficients_stay_outside_helper": "passed",
+      "__main__.CompositeBinaryCETests.test_source_contract_static": "passed",
+      "__main__.CompositeBinaryCETests.test_unweighted_ignore_normalizes_by_valid_pixels_only": "passed",
+      "__main__.CompositeBinaryCETests.test_weighted_denominator_is_selected_weight_sum_not_pixel_count": "passed"
+    },
+    "python": "3.12.3",
+    "skipped": 0,
+    "tests_run": 12,
+    "torch": "2.12.0+xpu"
+  },
+  "total_seconds": 0.5616413710013148
+}

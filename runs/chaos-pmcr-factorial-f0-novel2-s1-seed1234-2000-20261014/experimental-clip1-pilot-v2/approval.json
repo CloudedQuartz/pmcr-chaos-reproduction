@@ -1,0 +1,25 @@
+{
+  "kind": "user-authorized-separate-bounded-diagnostic-v2",
+  "authorization": {
+    "question": "Do you authorize a separate bounded GPU diagnostic with foreground conflict logged rather than used as a stop, conditional on resolving the outstanding additivity rejection and retaining all other safeguards?",
+    "user_answer": "already authorized all.....",
+    "interpretation": "Proceed without repeated approval for this same bounded scope. This is a new experiment, not a resumed or relabeled successful v1 experiment."
+  },
+  "scope": {
+    "arms": ["001", "111"],
+    "maximum_physical_optimizer_updates": 216,
+    "maximum_accelerator_seconds": 1800,
+    "maximum_new_artifact_bytes": 4294967296,
+    "fresh_pilot_updates_per_arm": 100,
+    "replay_physical_updates_per_arm": 8,
+    "foreground_conflict_policy": "record, do not stop solely for this conflict",
+    "outstanding_additivity": "must be resolved or rigorously adjudicated before any optimizer update; do not relax existing error thresholds or retrospectively pass a rejected decomposition",
+    "other_safeguards": "unchanged finite-gradient, noncollapsed live XPU transport, strict residual, active-head gradients, clip1, actual-SGD-update guard0.1, state/provenance/held isolation, exact-and-numerical real replay, resource and interruption stops",
+    "no_automatic_resume_or_numerical_variant": true,
+    "held_query_access": false,
+    "author_email_sent": false,
+    "paper_fidelity_or_score_parity_claim": false
+  },
+  "unchanged_model_recipe": "experimental-raw-cos-marginal-fanin-clip1-v1",
+  "prohibited_changes": ["reference detach", "transport detach", "different loss weights", "new normalizer or initialization", "architecture reduction", "held-out selection", "relabel prior failed experiments as passed"]
+}

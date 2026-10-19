@@ -1,0 +1,151 @@
+{
+  "artifact_paths": [
+    "experimental-clip1-pilot-v1",
+    "experimental-clip1-pilot-v2",
+    "experimental-clip1-pilot-v3",
+    "diagnostic-deterministic-replay-xpu-v1",
+    "diagnostic-deterministic-replay-xpu-v2",
+    "diagnostic-bilinear-determinism-xpu-v1",
+    "diagnostic-composite-ce-v1",
+    "diagnostic-reporting-fix-v2",
+    "diagnostic-failed-case-cpu-forensic-v2",
+    "diagnostic-replay-cpu-v1",
+    "diagnostic-reference-boundary-cpu-v1",
+    "diagnostic-failed-case-cpu-parity-v1",
+    "diagnostic-equation-contract-v1",
+    "continuation-proposal-v1",
+    "deterministic-execution-proposal-v1",
+    "diagnostic-ssl-composite-ce-v1",
+    "experimental-clip1-pilot-v4-strict",
+    "ssl-strict-execution-followup.md",
+    "continuation-contract-v4.json",
+    "prepare_resource_ledger_v4.py",
+    "resource-ledger-v4.json",
+    "full-coverage-contract-draft.md"
+  ],
+  "baseline_certificate_path": "diagnostic-deterministic-replay-xpu-v2/deterministic_replay_report.json",
+  "baseline_certificate_sha256": "9fb547af4fba4326ab1af3a5cb857cf8a01464bb8a2fd41732c083a3c25fb7f8",
+  "contract_path": "continuation-contract-v4.json",
+  "contract_sha256": "d7b80bf81f0e7aef12eb18747f423a2c75320b8599f3602f90f7b65f711436f6",
+  "counting": "Apparent bytes of every existing file including caches and temporary files; current aggregate is recomputed at every runtime boundary. CPU-only work is not charged as accelerator time. No files are removed.",
+  "current_aggregate_bytes_at_preparation": 2108595710,
+  "excluded": [
+    "pre-budget cell-* factorial checkpoints/evaluations",
+    "immutable dataset/COCO/SSL inputs"
+  ],
+  "existing_checkpoint_bytes": {
+    "diagnostic-deterministic-replay-xpu-v2/a/checkpoint-00000004.pt": 350821823,
+    "diagnostic-deterministic-replay-xpu-v2/b/checkpoint-00000002.pt": 350821759,
+    "diagnostic-deterministic-replay-xpu-v2/resumed/checkpoint-00000004.pt": 350822079,
+    "experimental-clip1-pilot-v3/replay-001-a/checkpoint-00000004.pt": 350821503,
+    "experimental-clip1-pilot-v3/replay-001-b/checkpoint-00000002.pt": 350821439,
+    "experimental-clip1-pilot-v3/replay-001-resumed/checkpoint-00000004.pt": 350821759
+  },
+  "existing_checkpoint_sha256": {
+    "diagnostic-deterministic-replay-xpu-v2/a/checkpoint-00000004.pt": "ec8a0bb4c4f4ee5fb85cad117baef9ca1ff9333fba280e07f935d7d3bfa6f7cb",
+    "diagnostic-deterministic-replay-xpu-v2/b/checkpoint-00000002.pt": "eac66a33bf9bd15e164c640c932b22be32651bcde1325aeb3af6be7e8f94a1c7",
+    "diagnostic-deterministic-replay-xpu-v2/resumed/checkpoint-00000004.pt": "ae43f24d5e7106dc8bc9d5803f1e8e96efa90dc8987d241e6a01fa544956f8df",
+    "experimental-clip1-pilot-v3/replay-001-a/checkpoint-00000004.pt": "e7fe156ff32c5d64e4277a66e2b4603ab4386d0efbcd974a42fa8b097f12aa39",
+    "experimental-clip1-pilot-v3/replay-001-b/checkpoint-00000002.pt": "cd335ca415cff5681c48601243133507f8ff22d4a131e937bbbb2b1d64864bcf",
+    "experimental-clip1-pilot-v3/replay-001-resumed/checkpoint-00000004.pt": "3d812a9d2dc9a074b1632ba5de867c7dc7bdb7a3fb957c22fee1728703138fd6"
+  },
+  "forecast_remaining_bytes_before_ledger_publication": 64053762,
+  "future_reservation_bytes": 2122317824,
+  "kind": "conservative-all-prior-experimental-artifact-ledger-v4",
+  "prior_artifact_bytes_at_preparation": 2108189919,
+  "prior_artifact_paths": [
+    "experimental-clip1-pilot-v1",
+    "experimental-clip1-pilot-v2",
+    "experimental-clip1-pilot-v3",
+    "diagnostic-deterministic-replay-xpu-v1",
+    "diagnostic-deterministic-replay-xpu-v2",
+    "diagnostic-bilinear-determinism-xpu-v1",
+    "diagnostic-composite-ce-v1",
+    "diagnostic-reporting-fix-v2",
+    "diagnostic-failed-case-cpu-forensic-v2",
+    "diagnostic-replay-cpu-v1",
+    "diagnostic-reference-boundary-cpu-v1",
+    "diagnostic-failed-case-cpu-parity-v1",
+    "diagnostic-equation-contract-v1",
+    "continuation-proposal-v1",
+    "deterministic-execution-proposal-v1"
+  ],
+  "prior_attempted_optimizer_calls": 16,
+  "prior_completed_optimizer_calls": 16,
+  "prior_directory_bytes": {
+    "continuation-proposal-v1": 11565,
+    "deterministic-execution-proposal-v1": 323658,
+    "diagnostic-bilinear-determinism-xpu-v1": 9021,
+    "diagnostic-composite-ce-v1": 30562,
+    "diagnostic-deterministic-replay-xpu-v1": 26572,
+    "diagnostic-deterministic-replay-xpu-v2": 1052505637,
+    "diagnostic-equation-contract-v1": 50337,
+    "diagnostic-failed-case-cpu-forensic-v2": 16102,
+    "diagnostic-failed-case-cpu-parity-v1": 15202,
+    "diagnostic-reference-boundary-cpu-v1": 36577,
+    "diagnostic-replay-cpu-v1": 12225,
+    "diagnostic-reporting-fix-v2": 301695,
+    "experimental-clip1-pilot-v1": 357348,
+    "experimental-clip1-pilot-v2": 404250,
+    "experimental-clip1-pilot-v3": 1054089168
+  },
+  "prior_elapsed_seconds": 251.02638911399663,
+  "prior_reports": [
+    {
+      "attempted_optimizer_calls": 0,
+      "completed_optimizer_calls": 0,
+      "elapsed_seconds": 43.328889646996686,
+      "path": "experimental-clip1-pilot-v1/experimental_report.json",
+      "sha256": "d1be3261c076c78bdb1a67f314346eb6e58910e36734ef8a3fec65683dd4d48b",
+      "status": "stopped_failed_gate"
+    },
+    {
+      "attempted_optimizer_calls": 0,
+      "completed_optimizer_calls": 0,
+      "elapsed_seconds": 15.212665511000523,
+      "path": "experimental-clip1-pilot-v2/experimental_report.json",
+      "sha256": "492c39012c2e3ff8da0b8f352741c675a7395fa016e3d092c74dbd614a5b78ee",
+      "status": "stopped_failed_gate"
+    },
+    {
+      "attempted_optimizer_calls": 8,
+      "completed_optimizer_calls": 8,
+      "elapsed_seconds": 126.14500320700063,
+      "path": "experimental-clip1-pilot-v3/experimental_report.json",
+      "sha256": "17580f46ada75fc69d6c8af64a4a671668f6436090536e666136b9e16bef6851",
+      "status": "stopped_failed_gate"
+    },
+    {
+      "attempted_optimizer_calls": 0,
+      "completed_optimizer_calls": 0,
+      "elapsed_seconds": 8.466738826000437,
+      "path": "diagnostic-deterministic-replay-xpu-v1/deterministic_replay_report.json",
+      "sha256": "bd7c4bd332687bbe9454b1ffa7f40acde2a35445f82583ac5291707f3ad7bb83",
+      "status": "stopped_deterministic_replay_diagnostic"
+    },
+    {
+      "attempted_optimizer_calls": 8,
+      "completed_optimizer_calls": 8,
+      "elapsed_seconds": 54.096585905999746,
+      "path": "diagnostic-deterministic-replay-xpu-v2/deterministic_replay_report.json",
+      "sha256": "9fb547af4fba4326ab1af3a5cb857cf8a01464bb8a2fd41732c083a3c25fb7f8",
+      "status": "passed_tested_deterministic_baseline_replay"
+    },
+    {
+      "attempted_optimizer_calls": 0,
+      "completed_optimizer_calls": 0,
+      "elapsed_seconds": 2.2296441759990557,
+      "path": "diagnostic-bilinear-determinism-xpu-v1/operator_report.json",
+      "sha256": "884904ef94e7f4955c53ce1d35bfce28f520a77cff86d9639309bb96f64793fb",
+      "status": "aborted_operator_probe"
+    },
+    {
+      "attempted_optimizer_calls": 0,
+      "completed_optimizer_calls": 0,
+      "elapsed_seconds": 1.5468618409995543,
+      "path": "diagnostic-composite-ce-v1/composite_ce_report.json",
+      "sha256": "4fc102150b23c79be675c580817b3a2f982af38f982da7d210bc953cb0fd372f",
+      "status": "passed_tested_strict_composite_ce_operator"
+    }
+  ]
+}

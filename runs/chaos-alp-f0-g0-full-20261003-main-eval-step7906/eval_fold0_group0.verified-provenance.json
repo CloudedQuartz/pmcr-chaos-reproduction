@@ -1,0 +1,803 @@
+{
+  "kind": "post_hoc_verified_provenance_record",
+  "schema_version": "1.0",
+  "generated_utc": "2026-10-03T12:07:11.067553+00:00",
+  "validation_status": "verified: 74/74 offline checks passed",
+  "run": {
+    "eval_artifact": "runs/chaos-alp-f0-g0-full-20261003-main-eval-step7906/eval_fold0_group0.json",
+    "fold": 0,
+    "group": 0,
+    "setting": 1,
+    "seed": 1234,
+    "global_step": 7906,
+    "device": "xpu",
+    "torch_version": "2.12.0+xpu",
+    "source_pin": "a3029d82768678982a57b3b09158f3ce3ded6b51"
+  },
+  "source": {
+    "pin": "a3029d82768678982a57b3b09158f3ce3ded6b51",
+    "origin": "previous_verified_sidecar:runs/chaos-alp-f0-g0-1000-20261003-recovery-eval/eval_fold0_group0.verified-provenance.json",
+    "authority": "previous verified source (ALP a3029d82768678982a57b3b09158f3ce3ded6b51) / known SOURCE_RECIPE"
+  },
+  "training_state": {
+    "state": "paused/interrupted",
+    "completed": false,
+    "resumed": false,
+    "manifest": "interrupted - NOT full finished; eval-only verification, no resume performed",
+    "resume_performed": false
+  },
+  "execution_record": {
+    "command": "main XPU eval CLI (exact parent CLI log recorded by the delegating agent's bash task; not re-run here)",
+    "device_flag": "--device xpu",
+    "runtime_attestation": "post-hoc artifact verification only - NOT a cryptographic runtime attestation",
+    "parent_runtime_evidence": "parent bash task bash-1sf0b1ry: main XPU eval exited 0; log tail authoritative"
+  },
+  "artifacts": {
+    "eval_7906": {
+      "path": "runs/chaos-alp-f0-g0-full-20261003-main-eval-step7906/eval_fold0_group0.json",
+      "sha256": "8fd37ebe08dcfa18e521c383f3869a3c949c1c09c74c9e7cfac0050eb757aa90",
+      "bytes": 10866
+    },
+    "checkpoint_7906": {
+      "path": "runs/chaos-alp-f0-g0-full-20261003-main/checkpoint-00007906.pt",
+      "sha256": "971ee998367d09bb99867e15ccaef534482d14a193525cc6d262efe0cceea23a",
+      "bytes": 344949671
+    },
+    "eval_1000": {
+      "path": "runs/chaos-alp-f0-g0-1000-20261003-recovery-eval/eval_fold0_group0.json",
+      "sha256": "e017cde3d2516df817c1b164eef42eb2e542beb8807ccd43fa0061646cf2eb95",
+      "bytes": 10868
+    },
+    "eval_100": {
+      "path": "runs/chaos-alp-f0-g0-pilot-20261002-eval/eval_fold0_group0.json",
+      "sha256": "6f9715c6f35a437f39759613c46e08d1b166ad7b0139a10da51da6e7f388b04e",
+      "bytes": 10866
+    },
+    "prior_verified_sidecar": {
+      "path": "runs/chaos-alp-f0-g0-1000-20261003-recovery-eval/eval_fold0_group0.verified-provenance.json",
+      "sha256": "b4bea0bfc1428c8d9d50ab23adc819ff4ed2dced47b912fe47010ffaa05c8d9d",
+      "bytes": 21603
+    },
+    "coco_weights_file": {
+      "path": "data/weights/deeplabv3_resnet101_coco-586e9e4e.pth",
+      "sha256": "586e9e4e203fcbf17e1ad45533d8d33ab133fc762bf03101c5dd743995c08c0d",
+      "bytes": 244545539
+    },
+    "dataset_manifest": {
+      "path": "data/chaos/processed/manifest.json",
+      "sha256": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4",
+      "bytes": 336113
+    }
+  },
+  "hashes": {
+    "stream_chunk_bytes": 1048576,
+    "eval_7906": "8fd37ebe08dcfa18e521c383f3869a3c949c1c09c74c9e7cfac0050eb757aa90",
+    "checkpoint_7906": "971ee998367d09bb99867e15ccaef534482d14a193525cc6d262efe0cceea23a",
+    "config_canonical_sha256": "9b5f237e6096fd29077d89d61fbcb0b169e1d2d8d0e68c4c2167285d02d6a1fa",
+    "config_embedded_in_checkpoint": true,
+    "coco_weights_file": "586e9e4e203fcbf17e1ad45533d8d33ab133fc762bf03101c5dd743995c08c0d",
+    "dataset_manifest": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4"
+  },
+  "dataset_and_coco_hashes": {
+    "coco": {
+      "path": "data/weights/deeplabv3_resnet101_coco-586e9e4e.pth",
+      "resolved_from": "checkpoint.config.weights",
+      "sha256": "586e9e4e203fcbf17e1ad45533d8d33ab133fc762bf03101c5dd743995c08c0d",
+      "checkpoint_coco_sha256": "586e9e4e203fcbf17e1ad45533d8d33ab133fc762bf03101c5dd743995c08c0d",
+      "matches": true,
+      "matches_prior_verified": true
+    },
+    "dataset_manifest": {
+      "path": "data/chaos/processed/manifest.json",
+      "resolved_from": "checkpoint.config.processed",
+      "sha256": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4",
+      "checkpoint_dataset_manifest_sha256": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4",
+      "matches": true,
+      "matches_prior_verified": true
+    },
+    "note": "verified separately per scope; COCO sha deliberately never cross-compared with CHAOS manifest sha"
+  },
+  "checkpoint": {
+    "path": "runs/chaos-alp-f0-g0-full-20261003-main/checkpoint-00007906.pt",
+    "sha256": "971ee998367d09bb99867e15ccaef534482d14a193525cc6d262efe0cceea23a",
+    "size_bytes": 344949671,
+    "loader": "torch.load(map_location='cpu', weights_only=True, mmap=True)",
+    "mmap_fallback": false,
+    "tensors_materialized": false,
+    "top_level_keys": [
+      "classes",
+      "coco_sha256",
+      "config",
+      "controller_rng",
+      "dataset_manifest_sha256",
+      "device",
+      "format",
+      "global_step",
+      "model",
+      "optimizer",
+      "rng",
+      "scheduler_last_epoch",
+      "scheduler_recipe",
+      "seed",
+      "split",
+      "torch_version"
+    ],
+    "global_step": 7906,
+    "scheduler_last_epoch": 7906,
+    "learning_rate_scheduler": {
+      "optimizer_param_groups_0_lr": 0.0006983372960937497
+    },
+    "classes": {
+      "train": [
+        1,
+        4
+      ],
+      "held_out": [
+        2,
+        3
+      ]
+    },
+    "config": {
+      "fold": 0,
+      "group": 0,
+      "setting": 1,
+      "seed": 1234,
+      "device": "xpu",
+      "weights": "data/weights/deeplabv3_resnet101_coco-586e9e4e.pth",
+      "processed": "data/chaos/processed"
+    },
+    "config_canonical_sha256": "9b5f237e6096fd29077d89d61fbcb0b169e1d2d8d0e68c4c2167285d02d6a1fa",
+    "split": {
+      "train_ids": [
+        "10",
+        "13",
+        "15",
+        "19",
+        "20",
+        "21",
+        "22",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "query_ids": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "support_id": "8"
+    },
+    "known_gap": {
+      "eval_coco_weights_entries": {
+        "eval": "absent",
+        "coco": "absent",
+        "weights": "absent"
+      },
+      "report": "architecture-only strict checkpoint restore: no eval/coco/weights payloads materialised; eval JSON coco_sha256/weights_path null"
+    }
+  },
+  "results": {
+    "cases": [
+      {
+        "class_id": 2,
+        "patient_id": "1",
+        "dice_percent": 88.57,
+        "dice": 0.885706340378198,
+        "tp": 15925,
+        "fp": 1918,
+        "fn": 2192,
+        "roi": [
+          12,
+          25
+        ],
+        "slices": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "class_id": 2,
+        "patient_id": "2",
+        "dice_percent": 78.07,
+        "dice": 0.7807416620299152,
+        "tp": 11927,
+        "fp": 3428,
+        "fn": 3271,
+        "roi": [
+          2,
+          15
+        ],
+        "slices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "class_id": 2,
+        "patient_id": "3",
+        "dice_percent": 83.73,
+        "dice": 0.8373051655287904,
+        "tp": 13000,
+        "fp": 1939,
+        "fn": 3113,
+        "roi": [
+          6,
+          18
+        ],
+        "slices": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "class_id": 2,
+        "patient_id": "5",
+        "dice_percent": 89.17,
+        "dice": 0.89171974522293,
+        "tp": 12390,
+        "fp": 527,
+        "fn": 2482,
+        "roi": [
+          8,
+          21
+        ],
+        "slices": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      {
+        "class_id": 3,
+        "patient_id": "1",
+        "dice_percent": 83.8,
+        "dice": 0.8379974198670239,
+        "tp": 16889,
+        "fp": 5438,
+        "fn": 1092,
+        "roi": [
+          14,
+          29
+        ],
+        "slices": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      },
+      {
+        "class_id": 3,
+        "patient_id": "2",
+        "dice_percent": 85.35,
+        "dice": 0.8535137120470128,
+        "tp": 13943,
+        "fp": 3398,
+        "fn": 1388,
+        "roi": [
+          3,
+          16
+        ],
+        "slices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      {
+        "class_id": 3,
+        "patient_id": "3",
+        "dice_percent": 84.49,
+        "dice": 0.8449048515944665,
+        "tp": 13009,
+        "fp": 1709,
+        "fn": 3067,
+        "roi": [
+          3,
+          15
+        ],
+        "slices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "class_id": 3,
+        "patient_id": "5",
+        "dice_percent": 85.77,
+        "dice": 0.8576501923646049,
+        "tp": 14490,
+        "fp": 1384,
+        "fn": 3426,
+        "roi": [
+          9,
+          22
+        ],
+        "slices": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ]
+      }
+    ],
+    "organ_scores": {
+      "2": 0.8488682282899584,
+      "3": 0.8485165439682771
+    },
+    "class2_right_dice": 0.8488682282899584,
+    "class3_left_dice": 0.8485165439682771,
+    "mean": 0.8486923861291178,
+    "mean_formula": "Dice=2TP/(2TP+FP+FN); macro per held-out class over its 4 cases; mean over classes {2,3}",
+    "cases_per_class": {
+      "2": 4,
+      "3": 4
+    }
+  },
+  "protocol_comparison": {
+    "same_fold": true,
+    "same_group": true,
+    "classes": {
+      "train": [
+        1,
+        4
+      ],
+      "held_out": [
+        2,
+        3
+      ]
+    },
+    "split": {
+      "train_ids": 15,
+      "query_ids": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "support_id": "8"
+    },
+    "support_slices": {
+      "2": [
+        5,
+        11,
+        17
+      ],
+      "3": [
+        6,
+        12,
+        18
+      ]
+    },
+    "per_case_roi_slices_identical_across_runs": {
+      "n_compared": 8,
+      "n_matching": 8
+    },
+    "runs": {
+      "100": {
+        "path": "runs/chaos-alp-f0-g0-pilot-20261002-eval/eval_fold0_group0.json",
+        "mean": 0.27811759591010454,
+        "organ_scores": {
+          "2": 0.26809123531487655,
+          "3": 0.28814395650533253
+        }
+      },
+      "1000": {
+        "path": "runs/chaos-alp-f0-g0-1000-20261003-recovery-eval/eval_fold0_group0.json",
+        "mean": 0.571274528087004,
+        "organ_scores": {
+          "2": 0.44878723038974017,
+          "3": 0.6937618257842677
+        }
+      },
+      "7906": {
+        "path": "runs/chaos-alp-f0-g0-full-20261003-main-eval-step7906/eval_fold0_group0.json",
+        "mean": 0.8486923861291178,
+        "organ_scores": {
+          "2": 0.8488682282899584,
+          "3": 0.8485165439682771
+        }
+      }
+    },
+    "delta_pp": {
+      "100_to_1000": 29.31569321768994,
+      "1000_to_7906": 27.741785804211382,
+      "100_to_7906": 57.05747902190132
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "check": "source pin a3029d827686 present in previous verified source"
+    },
+    {
+      "ok": true,
+      "check": "unique prior 100-step eval == runs/chaos-alp-f0-g0-pilot-20261002-eval/eval_fold0_group0.json"
+    },
+    {
+      "ok": true,
+      "check": "7906 mean=0.8486923861291178 == 0.8486923861291178 (dev 0.0e+00)"
+    },
+    {
+      "ok": true,
+      "check": "7906 organ_scores Right2=0.8488682282899584 Left3=0.8485165439682771"
+    },
+    {
+      "ok": true,
+      "check": "1000 mean=0.571274528087004 == 0.571274528087004"
+    },
+    {
+      "ok": true,
+      "check": "100 mean=0.27811759591010454 == 0.27811759591010454"
+    },
+    {
+      "ok": true,
+      "check": "[100] fold=0 group=0"
+    },
+    {
+      "ok": true,
+      "check": "[100] classes train=[1, 4] held_out=[2, 3]"
+    },
+    {
+      "ok": true,
+      "check": "[100] 8 cases, 4 per held-out class"
+    },
+    {
+      "ok": true,
+      "check": "[100] all 8 cases carry class_id/patient_id/roi/slices"
+    },
+    {
+      "ok": true,
+      "check": "[100] Dice=2TP/(2TP+FP+FN) reproduces recorded case dice (max dev 0.0e+00)"
+    },
+    {
+      "ok": true,
+      "check": "[100] organ_scores[2]=0.2680912353148766 == mean of its 4 case dices (dev 5.6e-17)"
+    },
+    {
+      "ok": true,
+      "check": "[100] organ_scores[3]=0.2881439565053325 == mean of its 4 case dices (dev 0.0e+00)"
+    },
+    {
+      "ok": true,
+      "check": "[100] macro mean-of-classes == mean-of-8-cases == recorded roi_volume_dice_fraction"
+    },
+    {
+      "ok": true,
+      "check": "[100] split.query_ids=['1', '2', '3', '5'] == 1/2/3/5"
+    },
+    {
+      "ok": true,
+      "check": "[100] split.support_id='8' == 8"
+    },
+    {
+      "ok": true,
+      "check": "[100] split.train_ids n=15"
+    },
+    {
+      "ok": true,
+      "check": "[100] support_slices: 3 slices per held-out class {'2': [5, 11, 17], '3': [6, 12, 18]}"
+    },
+    {
+      "ok": true,
+      "check": "[100] device=xpu"
+    },
+    {
+      "ok": true,
+      "check": "[1000] fold=0 group=0"
+    },
+    {
+      "ok": true,
+      "check": "[1000] classes train=[1, 4] held_out=[2, 3]"
+    },
+    {
+      "ok": true,
+      "check": "[1000] 8 cases, 4 per held-out class"
+    },
+    {
+      "ok": true,
+      "check": "[1000] all 8 cases carry class_id/patient_id/roi/slices"
+    },
+    {
+      "ok": true,
+      "check": "[1000] Dice=2TP/(2TP+FP+FN) reproduces recorded case dice (max dev 0.0e+00)"
+    },
+    {
+      "ok": true,
+      "check": "[1000] organ_scores[2]=0.4487872303897402 == mean of its 4 case dices (dev 0.0e+00)"
+    },
+    {
+      "ok": true,
+      "check": "[1000] organ_scores[3]=0.6937618257842677 == mean of its 4 case dices (dev 1.1e-16)"
+    },
+    {
+      "ok": true,
+      "check": "[1000] macro mean-of-classes == mean-of-8-cases == recorded roi_volume_dice_fraction"
+    },
+    {
+      "ok": true,
+      "check": "[1000] split.query_ids=['1', '2', '3', '5'] == 1/2/3/5"
+    },
+    {
+      "ok": true,
+      "check": "[1000] split.support_id='8' == 8"
+    },
+    {
+      "ok": true,
+      "check": "[1000] split.train_ids n=15"
+    },
+    {
+      "ok": true,
+      "check": "[1000] support_slices: 3 slices per held-out class {'2': [5, 11, 17], '3': [6, 12, 18]}"
+    },
+    {
+      "ok": true,
+      "check": "[1000] device=xpu"
+    },
+    {
+      "ok": true,
+      "check": "[7906] fold=0 group=0"
+    },
+    {
+      "ok": true,
+      "check": "[7906] classes train=[1, 4] held_out=[2, 3]"
+    },
+    {
+      "ok": true,
+      "check": "[7906] 8 cases, 4 per held-out class"
+    },
+    {
+      "ok": true,
+      "check": "[7906] all 8 cases carry class_id/patient_id/roi/slices"
+    },
+    {
+      "ok": true,
+      "check": "[7906] Dice=2TP/(2TP+FP+FN) reproduces recorded case dice (max dev 0.0e+00)"
+    },
+    {
+      "ok": true,
+      "check": "[7906] organ_scores[2]=0.8488682282899584 == mean of its 4 case dices (dev 0.0e+00)"
+    },
+    {
+      "ok": true,
+      "check": "[7906] organ_scores[3]=0.8485165439682771 == mean of its 4 case dices (dev 1.1e-16)"
+    },
+    {
+      "ok": true,
+      "check": "[7906] macro mean-of-classes == mean-of-8-cases == recorded roi_volume_dice_fraction"
+    },
+    {
+      "ok": true,
+      "check": "[7906] split.query_ids=['1', '2', '3', '5'] == 1/2/3/5"
+    },
+    {
+      "ok": true,
+      "check": "[7906] split.support_id='8' == 8"
+    },
+    {
+      "ok": true,
+      "check": "[7906] split.train_ids n=15"
+    },
+    {
+      "ok": true,
+      "check": "[7906] support_slices: 3 slices per held-out class {'2': [5, 11, 17], '3': [6, 12, 18]}"
+    },
+    {
+      "ok": true,
+      "check": "[7906] device=xpu"
+    },
+    {
+      "ok": true,
+      "check": "[1000] same 8 (class_id,patient_id) as 7906"
+    },
+    {
+      "ok": true,
+      "check": "[1000] identical split as 7906"
+    },
+    {
+      "ok": true,
+      "check": "[1000] identical support_slices as 7906"
+    },
+    {
+      "ok": true,
+      "check": "[1000] identical per-case ROI/slices as 7906"
+    },
+    {
+      "ok": true,
+      "check": "[100] same 8 (class_id,patient_id) as 7906"
+    },
+    {
+      "ok": true,
+      "check": "[100] identical split as 7906"
+    },
+    {
+      "ok": true,
+      "check": "[100] identical support_slices as 7906"
+    },
+    {
+      "ok": true,
+      "check": "[100] identical per-case ROI/slices as 7906"
+    },
+    {
+      "ok": true,
+      "check": "known gap: eval JSON coco_sha256/weights_path are null (architecture-only eval record)"
+    },
+    {
+      "ok": true,
+      "check": "checkpoint loaded CPU-only (torch 2.12.0+xpu, torch.load(map_location='cpu', weights_only=True, mmap=True)); no tensor normalisation/copy"
+    },
+    {
+      "ok": true,
+      "check": "cp.global_step=7906 == 7906"
+    },
+    {
+      "ok": true,
+      "check": "cp.scheduler_last_epoch==7906"
+    },
+    {
+      "ok": true,
+      "check": "cp.optimizer.param_groups[0].lr=0.0006983372960937497 == 0.0006983372960937497"
+    },
+    {
+      "ok": true,
+      "check": "cp.config fold=0 group=0 setting=1 seed=1234"
+    },
+    {
+      "ok": true,
+      "check": "cp.config device='xpu' (XPU)"
+    },
+    {
+      "ok": true,
+      "check": "cp.classes train=[1, 4] (None) == {1,4}"
+    },
+    {
+      "ok": true,
+      "check": "cp.classes test=[2, 3] == {2,3}"
+    },
+    {
+      "ok": true,
+      "check": "cp.split has train_ids/query_ids/support_id"
+    },
+    {
+      "ok": true,
+      "check": "cp.split train=15 query=1/2/3/5 support=8"
+    },
+    {
+      "ok": true,
+      "check": "cp.split == eval split"
+    },
+    {
+      "ok": true,
+      "check": "cp.format='pmcr-reproduction-ssl-alp-v1'"
+    },
+    {
+      "ok": true,
+      "check": "known gap: no materialised eval/coco/weights payload in checkpoint (architecture-only metadata)"
+    },
+    {
+      "ok": true,
+      "check": "COCO weights file exists: data/weights/deeplabv3_resnet101_coco-586e9e4e.pth"
+    },
+    {
+      "ok": true,
+      "check": "dataset manifest exists: data/chaos/processed/manifest.json"
+    },
+    {
+      "ok": true,
+      "check": "cp.coco_sha256 == sha256(weights file) [COCO scope]"
+    },
+    {
+      "ok": true,
+      "check": "cp.dataset_manifest_sha256 == sha256(processed/manifest.json) [CHAOS scope]"
+    },
+    {
+      "ok": true,
+      "check": "COCO weights sha unchanged vs prior verified run (frozen)"
+    },
+    {
+      "ok": true,
+      "check": "dataset manifest sha unchanged vs prior verified run (frozen)"
+    },
+    {
+      "ok": true,
+      "check": "COCO sha != CHAOS dataset manifest sha (never cross-compared)"
+    }
+  ],
+  "failed_checks": []
+}

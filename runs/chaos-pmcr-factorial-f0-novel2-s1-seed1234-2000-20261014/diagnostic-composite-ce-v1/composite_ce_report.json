@@ -1,0 +1,46 @@
+{
+  "autograd_grad_calls": 3,
+  "checks": {
+    "global_rng_unchanged": true,
+    "gradient_relative_l2": true,
+    "gradient_vs_independent_oracle": true,
+    "input_target_unchanged": true,
+    "no_gradient_accumulation": true,
+    "repeat_gradients_exact": true,
+    "repeat_losses_exact": true,
+    "value_vs_independent_oracle": true
+  },
+  "cleanup_errors": [],
+  "dataset_reads": 0,
+  "deadline_enforcement": "cooperative Python/native-return boundaries plus SIGALRM; no blocked-native-call preemption guarantee",
+  "elapsed_seconds": 1.5468618409995543,
+  "equivalence_scope": "unweighted binary CE mean; outer CE/2 unchanged and not included here",
+  "execution_flags_restored": true,
+  "forwards": 3,
+  "kind": "strict-XPU-composite-binary-categorical-CE-operator-validation",
+  "maximum_new_bytes": 10485760,
+  "maximum_seconds": 60,
+  "measurements": {
+    "gradient_absolute_max": 6.299224683536941e-11,
+    "gradient_relative_l2": 7.484002018798491e-08,
+    "native_value": 3.0964102745056152,
+    "oracle_value": 3.096409840844211,
+    "value_absolute_error": 4.3366140412004484e-07
+  },
+  "optimizer_steps": 0,
+  "real_model_forwards": 0,
+  "rng_restored": true,
+  "source_sha256": {
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-composite-ce-v1/binary_ce.py": "e180fabe7bbe54d0f552b6d0c22bad3d9f4b991808e53f262f6d287e15bb238a",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-composite-ce-v1/run_xpu.py": "96a5453829ba2e86b068e5b21461645d06de8078206755575ea501922cc94bc9",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-composite-ce-v1/test_binary_ce.py": "8e03d38681accc8b7cad827204da528413e68898cac1751e1eb97fe56432be50"
+  },
+  "sources_unchanged": true,
+  "status": "passed_tested_strict_composite_ce_operator",
+  "thresholds": {
+    "gradient_relative_l2_max": 1e-06,
+    "repeat_loss_and_gradient": "bitwise exact",
+    "value_gradient_atol": 1e-06,
+    "value_gradient_rtol": 1e-05
+  }
+}

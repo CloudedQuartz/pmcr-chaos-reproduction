@@ -1,0 +1,199 @@
+{
+  "accelerator_operations": 0,
+  "backwards": 0,
+  "exact_fields": {
+    "episode_hash": true,
+    "model_recipe": true,
+    "protocol": true,
+    "rng": true,
+    "sampler_rng": true,
+    "scheduler": true,
+    "source": true
+  },
+  "forwards": 0,
+  "interpretation": "Fresh reference/split streams differ before checkpoint reload; this is not evidence of a uniquely serialization-caused divergence. Exact RNG/episode fields do not prove numerical kernel determinism.",
+  "kind": "CPU-only-saved-replay-forensics",
+  "metrics": [
+    {
+      "before_reload": true,
+      "episode_hash_equal": true,
+      "reference_applied_norm": 0.9707325189230483,
+      "reference_grad_norm": 0.9707324920141502,
+      "reference_total": 0.03193596750497818,
+      "replay_applied_norm": 0.9707325191719075,
+      "replay_grad_norm": 0.9707324920141502,
+      "replay_total": 0.03193596750497818,
+      "step": 1
+    },
+    {
+      "before_reload": true,
+      "episode_hash_equal": true,
+      "reference_applied_norm": 0.5941130389228684,
+      "reference_grad_norm": 0.5941130576227209,
+      "reference_total": 0.021572493016719818,
+      "replay_applied_norm": 0.5941122959045283,
+      "replay_grad_norm": 0.5941123310416856,
+      "replay_total": 0.02157249115407467,
+      "step": 2
+    },
+    {
+      "before_reload": false,
+      "episode_hash_equal": true,
+      "reference_applied_norm": 1.000000101728603,
+      "reference_grad_norm": 3.703731568000876,
+      "reference_total": 0.21083807945251465,
+      "replay_applied_norm": 1.0000000165384533,
+      "replay_grad_norm": 3.703737491805441,
+      "replay_total": 0.21083810925483704,
+      "step": 3
+    },
+    {
+      "before_reload": false,
+      "episode_hash_equal": true,
+      "reference_applied_norm": 0.9919763262803388,
+      "reference_grad_norm": 0.9919764149587991,
+      "reference_total": 0.037836238741874695,
+      "replay_applied_norm": 0.9919765240466093,
+      "replay_grad_norm": 0.9919764777031048,
+      "replay_total": 0.037836238741874695,
+      "step": 4
+    }
+  ],
+  "model_failing_tensors": {
+    "encoder.backbone.layer3.7.bn1.bias": {
+      "element_violations": 1,
+      "exact": false,
+      "max_absolute_error": 1.4668330550193787e-07,
+      "passed": false,
+      "reference_norm": 1.0682292635722834,
+      "relative_l2": 1.388274982225781e-07
+    }
+  },
+  "model_max_relative_l2": 1.388274982225781e-07,
+  "model_tensor_count": 644,
+  "momentum_failing_count": 312,
+  "momentum_tensor_count": 313,
+  "momentum_worst_by_relative_l2": [
+    [
+      "140",
+      {
+        "element_violations": 204,
+        "exact": false,
+        "max_absolute_error": 6.984651554375887e-05,
+        "passed": false,
+        "reference_norm": 0.014900873342256909,
+        "relative_l2": 0.004712129767114653
+      }
+    ],
+    [
+      "104",
+      {
+        "element_violations": 180,
+        "exact": false,
+        "max_absolute_error": 2.7897287509404123e-05,
+        "passed": false,
+        "reference_norm": 0.007382305119357429,
+        "relative_l2": 0.0038455618421116807
+      }
+    ],
+    [
+      "138",
+      {
+        "element_violations": 28762,
+        "exact": false,
+        "max_absolute_error": 3.811623901128769e-05,
+        "passed": false,
+        "reference_norm": 0.0855518075381499,
+        "relative_l2": 0.0020155205470260714
+      }
+    ],
+    [
+      "102",
+      {
+        "element_violations": 16623,
+        "exact": false,
+        "max_absolute_error": 1.3568060239776969e-05,
+        "passed": false,
+        "reference_norm": 0.046651017599737936,
+        "relative_l2": 0.0016846242946975305
+      }
+    ],
+    [
+      "87",
+      {
+        "element_violations": 16333,
+        "exact": false,
+        "max_absolute_error": 6.899495929246768e-06,
+        "passed": false,
+        "reference_norm": 0.037358265556945054,
+        "relative_l2": 0.0011501639497010557
+      }
+    ],
+    [
+      "287",
+      {
+        "element_violations": 79,
+        "exact": false,
+        "max_absolute_error": 3.873184323310852e-05,
+        "passed": false,
+        "reference_norm": 0.03692583870199227,
+        "relative_l2": 0.001052477535628784
+      }
+    ],
+    [
+      "96",
+      {
+        "element_violations": 55172,
+        "exact": false,
+        "max_absolute_error": 2.558794221840799e-06,
+        "passed": false,
+        "reference_norm": 0.06394044804402664,
+        "relative_l2": 0.0010337315830655088
+      }
+    ],
+    [
+      "86",
+      {
+        "element_violations": 188,
+        "exact": false,
+        "max_absolute_error": 1.8411956261843443e-06,
+        "passed": false,
+        "reference_norm": 0.006483232988916332,
+        "relative_l2": 0.0009698484894781803
+      }
+    ],
+    [
+      "22",
+      {
+        "element_violations": 134,
+        "exact": false,
+        "max_absolute_error": 7.5018033385276794e-06,
+        "passed": false,
+        "reference_norm": 0.013358978914466623,
+        "relative_l2": 0.0009667959906985298
+      }
+    ],
+    [
+      "89",
+      {
+        "element_violations": 161,
+        "exact": false,
+        "max_absolute_error": 4.1564489947631955e-06,
+        "passed": false,
+        "reference_norm": 0.007694763117000399,
+        "relative_l2": 0.0009516565938487185
+      }
+    ]
+  ],
+  "optimizer_steps": 0,
+  "prior_file_sha256": {
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v3/experimental_report.json": "17580f46ada75fc69d6c8af64a4a671668f6436090536e666136b9e16bef6851",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v3/replay-001-a/checkpoint-00000004.pt": "e7fe156ff32c5d64e4277a66e2b4603ab4386d0efbcd974a42fa8b097f12aa39",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v3/replay-001-a/metrics.jsonl": "e1df183a34377de460b0a095ea292edd3ddaf331f3324bd61db241818d2bc3b1",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v3/replay-001-b/checkpoint-00000002.pt": "cd335ca415cff5681c48601243133507f8ff22d4a131e937bbbb2b1d64864bcf",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v3/replay-001-b/metrics.jsonl": "b9a26426b824d6c838405ab74efbdf065e3a8af8bca252006a6ed71312b37498",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v3/replay-001-resumed/checkpoint-00000004.pt": "3d812a9d2dc9a074b1632ba5de867c7dc7bdb7a3fb957c22fee1728703138fd6",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v3/replay-001-resumed/metrics.jsonl": "0259042b6e1f771d4417a7674b7eefb59d2d398efe2d72307ef4c8c1ced84cc2"
+  },
+  "protected_files_unchanged": true
+}

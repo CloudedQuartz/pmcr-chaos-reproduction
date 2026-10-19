@@ -1,0 +1,148 @@
+{
+  "schema": "pmcr.eval.provenance.sidecar/v1",
+  "sidecar_path": "runs/chaos-alp-f0-g0-pilot-20261002-eval/eval_fold0_group0.provenance.json",
+  "created_utc": "2026-10-03T07:06:35Z",
+  "statement": "This provenance record was created after the evaluation completed, derived from the recorded execution command and from hashes/metadata of the produced artifacts (evaluation JSON, pilot manifest, checkpoint payload, COCO weights, processed-dataset manifest). It is a metadata-derived provenance statement, not a cryptographic runtime attestation of the evaluation process itself.",
+  "authorization": {
+    "scope": "new metadata artifact only (exclusive create, open('x'))",
+    "source_changes": "none",
+    "install_or_gpu": "none",
+    "evaluation_rerun": "none",
+    "checkpoint_load": {
+      "device": "cpu",
+      "weights_only": true,
+      "torch_version": "2.12.0+xpu",
+      "load_error": null
+    }
+  },
+  "execution": {
+    "command": ".venv-xpu212/bin/python -m pmcr.reproduction evaluate --processed data/chaos/processed --checkpoint runs/chaos-alp-f0-g0-pilot-20261002/checkpoint-00000100.pt --output-dir runs/chaos-alp-f0-g0-pilot-20261002-eval --device xpu",
+    "command_source": "recorded execution command for the completed evaluation",
+    "cwd": "/home/ayanp/courseWork/project-1/base",
+    "recorded_device": "xpu",
+    "output_dir": "runs/chaos-alp-f0-g0-pilot-20261002-eval"
+  },
+  "eval_artifact": {
+    "path": "runs/chaos-alp-f0-g0-pilot-20261002-eval/eval_fold0_group0.json",
+    "sha256": "6f9715c6f35a437f39759613c46e08d1b166ad7b0139a10da51da6e7f388b04e"
+  },
+  "eval_result": {
+    "expected_score": 0.27811759591010454,
+    "score_path": "roi_volume_dice_fraction",
+    "score_value": 0.27811759591010454,
+    "score_asserted": true,
+    "metric_like_leaves": [
+      [
+        "cases[0].dice",
+        0.2364451691805952
+      ],
+      [
+        "cases[1].dice",
+        0.2573265241510317
+      ],
+      [
+        "cases[2].dice",
+        0.13829291616604958
+      ],
+      [
+        "cases[3].dice",
+        0.4403003317618299
+      ],
+      [
+        "cases[4].dice",
+        0.3049797671153687
+      ],
+      [
+        "cases[5].dice",
+        0.2810628063169359
+      ],
+      [
+        "cases[6].dice",
+        0.2614878177123487
+      ],
+      [
+        "cases[7].dice",
+        0.3050454348766768
+      ],
+      [
+        "organ_scores.2",
+        0.26809123531487655
+      ],
+      [
+        "organ_scores.3",
+        0.28814395650533253
+      ],
+      [
+        "roi_volume_dice_fraction",
+        0.27811759591010454
+      ]
+    ]
+  },
+  "original_pilot_manifest": {
+    "path": "runs/chaos-alp-f0-g0-pilot-20261002/manifest.json",
+    "sha256": "e9fe0502209aa5d498fd87bcb8817c57320279eaf0efaa4cb4583fee5f8af0f3"
+  },
+  "original_checkpoint": {
+    "path": "runs/chaos-alp-f0-g0-pilot-20261002/checkpoint-00000100.pt",
+    "sha256": "3efe4f6d35dcd13c0309bdcbeb398cbd7db8c8ec4039b4bd9ff95e7df59d1115",
+    "global_step": 100,
+    "global_step_source": "checkpoint:global_step",
+    "known_sha256": "3efe4f6d35dcd13c0309bdcbeb398cbd7db8c8ec4039b4bd9ff95e7df59d1115",
+    "matches_known_sha256": true
+  },
+  "training_config": {
+    "seed": 1234,
+    "seed_source": "checkpoint:seed",
+    "fold": 0,
+    "fold_source": "checkpoint:config.fold",
+    "group": 0,
+    "group_source": "checkpoint:config.group",
+    "setting": 1,
+    "setting_source": "checkpoint:config.setting",
+    "config_source": "pilot_manifest:None"
+  },
+  "coco_weights": {
+    "path": "data/weights/deeplabv3_resnet101_coco-586e9e4e.pth",
+    "sha256": "586e9e4e203fcbf17e1ad45533d8d33ab133fc762bf03101c5dd743995c08c0d",
+    "payload_coco_sha": "586e9e4e203fcbf17e1ad45533d8d33ab133fc762bf03101c5dd743995c08c0d",
+    "payload_coco_sha_source": "checkpoint:coco_sha256",
+    "matches_payload_coco_sha": true,
+    "provenance_path": "data/weights/coco-backbone-provenance.json",
+    "provenance_sha256": "ce75c00db7352fa2e2bc3497255fede34f1d6e4da6dd35f3c829bee412842dca"
+  },
+  "processed_dataset_manifest": {
+    "path": "data/chaos/processed/manifest.json",
+    "sha256": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4",
+    "payload_dataset_manifest_sha": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4",
+    "payload_dataset_manifest_sha_source": "checkpoint:dataset_manifest_sha256",
+    "matches_payload_dataset_manifest_sha": true
+  },
+  "source_recipe": {
+    "origin": "pmcr.reproduction.preprocess.SOURCE_RECIPE",
+    "recipe": {
+      "repository": "cheng-01037/Self-supervised-Fewshot-Medical-Image-Segmentation",
+      "commit": "a3029d82768678982a57b3b09158f3ce3ded6b51",
+      "image_recipe": "data/CHAOST2/image_normalize.ipynb",
+      "pseudolabel_recipe": "data/pseudolabel_gen.ipynb"
+    },
+    "dataset_manifest_source": "https://github.com/pytorch/vision/tree/main/references/segmentation#fcn_resnet101",
+    "dataset_manifest_source_path": "coco_provenance:enum_recipe_meta.recipe"
+  },
+  "eval_reporting_gap": {
+    "observed_eval_fields": {
+      "coco_sha256": null,
+      "weights_path": null
+    },
+    "explanation": "The evaluation JSON reports coco_sha256=null and weights_path=null because the model was reconstructed architecture-only and then strictly state-restored from the checkpoint; this side record explains that reporting gap. It is not evidence of a scratch/random model: the checkpoint, COCO weights and processed-dataset hashes above are recorded and matched."
+  },
+  "preserved_untouched": [
+    "runs/chaos-alp-f0-g0-pilot-20261002-eval/eval_fold0_group0.json",
+    "runs/chaos-alp-f0-g0-pilot-20261002/manifest.json",
+    "runs/chaos-alp-f0-g0-pilot-20261002/checkpoint-00000100.pt",
+    "runs/chaos-alp-f0-g0-pilot-20261002/benchmark.json",
+    "runs/chaos-alp-f0-g0-pilot-20261002/metrics.jsonl",
+    "runs/chaos-alp-f0-g0-pilot-20261002-resume/manifest.json",
+    "runs/chaos-alp-f0-g0-pilot-20261002-resume/ (all resumed files)"
+  ],
+  "derivation_method": "Computed at sidecar creation time with .venv-xpu212/bin/python on CPU (checkpoint loaded map_location='cpu', weights_only=True); hashes computed directly from artifact bytes; no source files modified."
+}

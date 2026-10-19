@@ -1,0 +1,23 @@
+{
+  "status": "aborted_before_audited_candidate_forward",
+  "task_id": "bash-xs71j7iw",
+  "exit_code": 1,
+  "log": "/tmp/pi-bg-tasks/bash-xs71j7iw.log",
+  "runner_sha256": "030b247ee361c99b44ab26d4ecd00ab826e340ac182418b36c0783836ba99f8c",
+  "candidate_spec_sha256": "6a9d10d41680f48c58383d58707dcddb257b3cca174385ad4c0a48fe6a725db4",
+  "error": "ValueError: requires the unfrozen PCM-only control",
+  "audited_candidate_forwards": 0,
+  "optimizer_steps": 0,
+  "bank_updates": 0,
+  "checkpoint_writes": 0,
+  "ephemeral_candidate_initialization_applied_before_abort": true,
+  "candidate_numerical_verdict": null,
+  "diagnosis": "The harness incorrectly required every stored parameter to be trainable. PMCRALPNet constructs both heads and intentionally freezes the disabled CRR head in the PCM-only control. This is a false-positive precondition, not a measured conditioning failure.",
+  "source_evidence": [
+    "pmcr/reproduction/ablation_model.py:56-73",
+    "tests/test_ablation_model.py:68-70"
+  ],
+  "cpu_reproduction": "Actual PMCRALPNet with a tiny encoder reproduced the assertion failure: all eight frozen parameter tensors had the crr. prefix; encoder and all nine PCM matrices were trainable.",
+  "integrity_note": "The runner raised before its post-audit checks, so no successful episode-invariant report is claimed. Failed runner and specification are preserved unchanged.",
+  "recovery_boundary": "Only a corrected train-target assertion in a separate fresh artifact is being prepared. No requires_grad flag, normalizer, initializer, numerical gate, loss, seed or training budget may change. A repeat requires the fresh code and no-retry-policy gate; none was automatically launched."
+}

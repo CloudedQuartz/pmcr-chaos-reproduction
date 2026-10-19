@@ -1,0 +1,2727 @@
+{
+  "checkpoints": {
+    "baseline_001": {
+      "path": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/cell-001/checkpoint-00002000.pt",
+      "sha256": "50f08cd2206ad55bf29a61d9ce9ae836eb214d117be9812b821acea7f67e704e"
+    },
+    "full_111": {
+      "path": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/cell-111/checkpoint-00002000.pt",
+      "sha256": "c392b56b14c96b29f80bc8107d6c3293e567dfbbf6739fb45599cf0b885d5e23"
+    },
+    "initial_ssl": {
+      "path": "runs/chaos-alp-f0-g0-10k-20261003-main-recovery/checkpoint-00010000.pt",
+      "sha256": "77d2612913ae4d2bfcba6b5dbe379d0c35b471feea8265e57b210f5765d0e779"
+    }
+  },
+  "checks": {
+    "bn_buffers_restored_after_every_forward": true,
+    "checkpoint_sha256_unchanged": true,
+    "core_source_sha256_unchanged": true,
+    "dataset_manifest_sha256_unchanged": true,
+    "experiment_spec_sha256_unchanged": true,
+    "frozen_episode_tensors_unchanged": true,
+    "held_volume_get_absent": true,
+    "original_report_sha256_unchanged": true,
+    "output_dir_was_fresh": true,
+    "paired_original_inputs_match": true
+  },
+  "claim": "diagnostic-only; no training, no checkpoint selection, no recipe change",
+  "common_config": {
+    "dataset_manifest_sha256": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4",
+    "device": "xpu",
+    "evaluation": "fixed-final-step partition-matched-one-shot P=3 ROI-volume Dice, frozen semantic bank",
+    "fold": 0,
+    "log_every": 100,
+    "novel_class": 2,
+    "optimizer": "fresh SGD lr=0.001 momentum=0.9 weight_decay=0.0005",
+    "processed": "data/chaos/processed",
+    "scheduler": "StepLR step_size=1000 gamma=0.95",
+    "seed": 1234,
+    "setting": 1,
+    "shots": 1,
+    "snapshot_every": 100,
+    "ssl_init": "runs/chaos-alp-f0-g0-10k-20261003-main-recovery/checkpoint-00010000.pt",
+    "ssl_init_sha256": "77d2612913ae4d2bfcba6b5dbe379d0c35b471feea8265e57b210f5765d0e779",
+    "steps": 2000
+  },
+  "completion_reference": {
+    "path": "runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-base-training-20261015-attempt1/pmcr_diagnose.json",
+    "sha256": "2fe3fa609974ba16c03eb3dd775616239ae310db51e05928f296228d3e474d9b"
+  },
+  "core_source_sha256": {
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/__main__.py": "0f1ee59a7192dc2e219d64549beaba75e7502f5aab768a5489a73f68dcd2b0a6",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/ablation_model.py": "e3cb916834049e2c88b68064c6d0e94de40f7db833f5526762a037dd7cd3bafe",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/augment.py": "380a9bc5cca7be6b67b88a3424eab40045d57f7118abd9d3a27892b2f5291447",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/crr.py": "411ebd32f313f38f32668e843ec7f70cb247180d07ffd77bb0e3d6e2b6c7601e",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/data.py": "046da8ce64033338cff37ca2b4de71ae28e3e95198f33d97b88ce2912691cade",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/diagnose.py": "8f6ebbde898412bf5198619bfc33cd46a0bb043a8c8627f2b58ef02a34e35d9a",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/episodes.py": "c938cfc7c9338b989d5a3e87d3f8ddbf0e0cb3e2745c1c8af0bd741b987a7bc7",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/fit.py": "f48c09b0e486b9f54453aca1290369527c9375cb816972e1f1f8b65ef2482cd3",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/losses.py": "758da4c25bacf1fa7e1a76742f4937070b21ee173ea228631b76e53a3fcabcad",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/model.py": "46123dc74326eac017a6cee8473676c7bf9ba5ef395099f0f136de38a1e74100",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/pcm.py": "3b8cbede919217d640d38f4196e893b2ec4629677cba02bcce8b18d355f97f03",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/protocol.py": "f7c0a0a730d0ec19e7a54689b848b7e253dfd1ba55164b091ad66d478f3ee714",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/train.py": "0ea0593164ba25ebd4592290202a012b818505338670803b0089f063cac8573c"
+  },
+  "dataset_manifest": {
+    "path": "data/chaos/processed/manifest.json",
+    "sha256": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4"
+  },
+  "experiment_spec": "runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experiment_spec.json",
+  "experiment_spec_sha256": "c63773121c27a3e4c8c20b151102e3a599c9eb4b535b87dff2f91dfd72ba9a77",
+  "kind": "pmcr-frozen-readonly-xpu-diagnostic",
+  "known_counterexample": "the constant-feature near-zero PCM-loss counterexample is a known degeneracy probe result, not asserted here as the cause of the factorial regression",
+  "method": {
+    "path": "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/diagnose.py",
+    "sha256": "8f6ebbde898412bf5198619bfc33cd46a0bb043a8c8627f2b58ef02a34e35d9a"
+  },
+  "mode_factorial_comparison": {
+    "baseline_001": {
+      "episodes": [
+        {
+          "class_id": 4,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.9560975609756097,
+            "bn_batch_stats": 0.9607609988109393,
+            "bn_batch_stats_alp_train_pooling": 0.9627690517742874,
+            "eval_bn_stored": 0.9606625258799172
+          },
+          "fingerprint": "70aff99ad8d2866550ce40ebf2f108a93501b330433e992d4f1ab912392d5355",
+          "interaction_dice": 0.006573017867655517
+        },
+        {
+          "class_id": 3,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.927127409496944,
+            "bn_batch_stats": 0.9214685144663263,
+            "bn_batch_stats_alp_train_pooling": 0.9354915496310402,
+            "eval_bn_stored": 0.9100194552529183
+          },
+          "fingerprint": "31c3384b01ae5a6ca15d5ac443a2e1fe42e46d0509aaf3697eb83557db7033dd",
+          "interaction_dice": -0.003084919079311854
+        },
+        {
+          "class_id": 1,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.8909710391822828,
+            "bn_batch_stats": 0.8710676446617767,
+            "bn_batch_stats_alp_train_pooling": 0.872057936028968,
+            "eval_bn_stored": 0.7272727272727273
+          },
+          "fingerprint": "2c4d40028335a3e4abeba8eabcc7dd5a91d2df1e14635110562f03033f2dc3d6",
+          "interaction_dice": -0.16270802054236422
+        },
+        {
+          "class_id": 3,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.8817264573991032,
+            "bn_batch_stats": 0.8575766778013969,
+            "bn_batch_stats_alp_train_pooling": 0.8672768878718535,
+            "eval_bn_stored": 0.8800952097590004
+          },
+          "fingerprint": "dbe9593f84208628dd939f2f6102c984d0fc02a8bbc4de6e9fd63cc7985a7fae",
+          "interaction_dice": 0.008068962430353821
+        },
+        {
+          "class_id": 1,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.952172857489682,
+            "bn_batch_stats": 0.9464150943396227,
+            "bn_batch_stats_alp_train_pooling": 0.950778816199377,
+            "eval_bn_stored": 0.9532595325953259
+          },
+          "fingerprint": "35615534cddec60c46430318513f5342f4ee3e8f91ca32ec4110199664b44eae",
+          "interaction_dice": 0.005450396965398285
+        },
+        {
+          "class_id": 4,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.9377289377289377,
+            "bn_batch_stats": 0.9232497192062897,
+            "bn_batch_stats_alp_train_pooling": 0.9292628443782577,
+            "eval_bn_stored": 0.9271719038817006
+          },
+          "fingerprint": "ed3f4e002626e77139c4393a78f61ac0bf78f622faa547c7bcf2ac60db05401e",
+          "interaction_dice": -0.004543908675269215
+        }
+      ],
+      "mean_dice_by_mode": {
+        "alp_train_pooling": 0.9243040437120933,
+        "bn_batch_stats": 0.913423108214392,
+        "bn_batch_stats_alp_train_pooling": 0.9196061809806307,
+        "eval_bn_stored": 0.8930802257735982
+      },
+      "mean_interaction_dice": -0.02504074517225628
+    },
+    "full_111": {
+      "episodes": [
+        {
+          "class_id": 4,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.8350456621004566,
+            "bn_batch_stats": 0.8373794479547721,
+            "bn_batch_stats_alp_train_pooling": 0.866822429906542,
+            "eval_bn_stored": 0.7330648114243866
+          },
+          "fingerprint": "70aff99ad8d2866550ce40ebf2f108a93501b330433e992d4f1ab912392d5355",
+          "interaction_dice": -0.07253786872430013
+        },
+        {
+          "class_id": 3,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.0,
+            "bn_batch_stats": 0.5475357710651828,
+            "bn_batch_stats_alp_train_pooling": 0.5625782227784731,
+            "eval_bn_stored": 0.0
+          },
+          "fingerprint": "31c3384b01ae5a6ca15d5ac443a2e1fe42e46d0509aaf3697eb83557db7033dd",
+          "interaction_dice": 0.015042451713290328
+        },
+        {
+          "class_id": 1,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.0,
+            "bn_batch_stats": 0.6087832393231265,
+            "bn_batch_stats_alp_train_pooling": 0.5904722106142917,
+            "eval_bn_stored": 0.0
+          },
+          "fingerprint": "2c4d40028335a3e4abeba8eabcc7dd5a91d2df1e14635110562f03033f2dc3d6",
+          "interaction_dice": -0.01831102870883483
+        },
+        {
+          "class_id": 3,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.40293712712253327,
+            "bn_batch_stats": 0.6223277909738717,
+            "bn_batch_stats_alp_train_pooling": 0.6040914560770156,
+            "eval_bn_stored": 0.4080512351326624
+          },
+          "fingerprint": "dbe9593f84208628dd939f2f6102c984d0fc02a8bbc4de6e9fd63cc7985a7fae",
+          "interaction_dice": -0.013122226886726929
+        },
+        {
+          "class_id": 1,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.0,
+            "bn_batch_stats": 0.28937048503611973,
+            "bn_batch_stats_alp_train_pooling": 0.2455546147332769,
+            "eval_bn_stored": 0.0
+          },
+          "fingerprint": "35615534cddec60c46430318513f5342f4ee3e8f91ca32ec4110199664b44eae",
+          "interaction_dice": -0.04381587030284284
+        },
+        {
+          "class_id": 4,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.7697368421052632,
+            "bn_batch_stats": 0.7092069279854147,
+            "bn_batch_stats_alp_train_pooling": 0.7487858719646799,
+            "eval_bn_stored": 0.8033843674456084
+          },
+          "fingerprint": "ed3f4e002626e77139c4393a78f61ac0bf78f622faa547c7bcf2ac60db05401e",
+          "interaction_dice": 0.07322646931961041
+        }
+      ],
+      "mean_dice_by_mode": {
+        "alp_train_pooling": 0.33461993855470884,
+        "bn_batch_stats": 0.6024339437230813,
+        "bn_batch_stats_alp_train_pooling": 0.60305080101238,
+        "eval_bn_stored": 0.32408340233377625
+      },
+      "mean_interaction_dice": -0.009919678931633999
+    },
+    "initial_ssl": {
+      "episodes": [
+        {
+          "class_id": 4,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.7827490774907749,
+            "bn_batch_stats": 0.9151712887438825,
+            "bn_batch_stats_alp_train_pooling": 0.8436490181456624,
+            "eval_bn_stored": 0.8820298195134711
+          },
+          "fingerprint": "70aff99ad8d2866550ce40ebf2f108a93501b330433e992d4f1ab912392d5355",
+          "interaction_dice": 0.027758471424476072
+        },
+        {
+          "class_id": 3,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.9324196597353497,
+            "bn_batch_stats": 0.9292879862980181,
+            "bn_batch_stats_alp_train_pooling": 0.9433160132262636,
+            "eval_bn_stored": 0.9197728955813379
+          },
+          "fingerprint": "31c3384b01ae5a6ca15d5ac443a2e1fe42e46d0509aaf3697eb83557db7033dd",
+          "interaction_dice": 0.0013812627742336714
+        },
+        {
+          "class_id": 1,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.21068780363078496,
+            "bn_batch_stats": 0.16346466948876587,
+            "bn_batch_stats_alp_train_pooling": 0.2361275088547816,
+            "eval_bn_stored": 0.16211953950480998
+          },
+          "fingerprint": "2c4d40028335a3e4abeba8eabcc7dd5a91d2df1e14635110562f03033f2dc3d6",
+          "interaction_dice": 0.024094575240040744
+        },
+        {
+          "class_id": 3,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.7972451790633609,
+            "bn_batch_stats": 0.8054906542056075,
+            "bn_batch_stats_alp_train_pooling": 0.77088948787062,
+            "eval_bn_stored": 0.8172934557299378
+          },
+          "fingerprint": "dbe9593f84208628dd939f2f6102c984d0fc02a8bbc4de6e9fd63cc7985a7fae",
+          "interaction_dice": -0.014552889668410618
+        },
+        {
+          "class_id": 1,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.8424581005586592,
+            "bn_batch_stats": 0.7777613921250554,
+            "bn_batch_stats_alp_train_pooling": 0.8825191764230924,
+            "eval_bn_stored": 0.6884000633011552
+          },
+          "fingerprint": "35615534cddec60c46430318513f5342f4ee3e8f91ca32ec4110199664b44eae",
+          "interaction_dice": -0.04930025295946694
+        },
+        {
+          "class_id": 4,
+          "dice_by_mode": {
+            "alp_train_pooling": 0.7205973864343497,
+            "bn_batch_stats": 0.6940553999377529,
+            "bn_batch_stats_alp_train_pooling": 0.761744966442953,
+            "eval_bn_stored": 0.6818319684561723
+          },
+          "fingerprint": "ed3f4e002626e77139c4393a78f61ac0bf78f622faa547c7bcf2ac60db05401e",
+          "interaction_dice": 0.02892414852702274
+        }
+      ],
+      "mean_dice_by_mode": {
+        "alp_train_pooling": 0.7143595344855466,
+        "bn_batch_stats": 0.7142052317998471,
+        "bn_batch_stats_alp_train_pooling": 0.7397076951605621,
+        "eval_bn_stored": 0.6919079570144807
+      },
+      "mean_interaction_dice": 0.003050885889649279
+    }
+  },
+  "models": {
+    "baseline_001": {
+      "crr_state_hash": "79d7cfd62c1a8089d7ed008837ba9fa89902c5d7de66732744390de71d4ff65e",
+      "crr_state_unchanged": true,
+      "provenance": {
+        "arm": "baseline",
+        "global_step": 2000,
+        "kind": "pmcr-checkpoint",
+        "path": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/cell-001/checkpoint-00002000.pt",
+        "seed": 1234
+      },
+      "result": {
+        "episodes": [
+          {
+            "class_id": 4,
+            "fingerprint": "70aff99ad8d2866550ce40ebf2f108a93501b330433e992d4f1ab912392d5355",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.0023320592008531094,
+                  "dice": 0.9627690517742874,
+                  "fn": 55,
+                  "fp": 73,
+                  "global_soft_dice": 0.002702951431274414,
+                  "mean_p_fg_background": 0.0015439613489434123,
+                  "mean_p_fg_foreground": 0.9540370106697083,
+                  "precision": 0.9577546296296297,
+                  "predicted_fg_fraction": 0.0263671875,
+                  "recall": 0.9678362573099415,
+                  "target_fg_fraction": 0.026092529296875,
+                  "tp": 1655
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 5.513075828552246,
+                    "marginal_residual": 2.7194619178771973e-07,
+                    "n_foreground": 64,
+                    "n_query": 1024,
+                    "rank": 64,
+                    "rank_diagnostic": 64,
+                    "reference_frobenius": 2.3605480194091797,
+                    "reference_l1": 19.419448852539062,
+                    "singular_values": [
+                      64.270782,
+                      34.9548,
+                      13.581804,
+                      10.590702,
+                      4.859836,
+                      2.942272,
+                      2.335963,
+                      1.524471,
+                      1.354263,
+                      1.295117,
+                      0.917914,
+                      0.745336,
+                      0.704782,
+                      0.639732,
+                      0.524832,
+                      0.46163
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.7250967370270089,
+                    "weighted_be": 5.513075828552246,
+                    "weighted_diagonal_energy": 0.0003334303619340062,
+                    "weighted_frobenius": 0.06766718626022339,
+                    "weighted_l1": 0.9999416470527649,
+                    "weighted_offdiagonal_energy": 0.0042454180074855685,
+                    "weighted_total_mass": 0.9999416470527649
+                  },
+                  "query_norms": {
+                    "max": 6.033958435058594,
+                    "mean": 3.2604312896728516,
+                    "min": 1.7135945558547974,
+                    "spatial_variation_energy_fraction": 0.6474815011024475,
+                    "std": 0.772830069065094,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 984,
+                    "bg_norm_mean": 3.253664970397949,
+                    "cosine_separation": 0.6882822215557098,
+                    "fg_count": 40,
+                    "fg_norm_mean": 3.426882266998291,
+                    "mean_vector_cosine": 0.31171777844429016
+                  },
+                  "refined_query_norms": {
+                    "max": 6.033958435058594,
+                    "mean": 3.2604312896728516,
+                    "min": 1.7135945558547974,
+                    "spatial_variation_energy_fraction": 0.6474815011024475,
+                    "std": 0.772830069065094,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 984,
+                    "bg_norm_mean": 3.253664970397949,
+                    "cosine_separation": 0.6882822215557098,
+                    "fg_count": 40,
+                    "fg_norm_mean": 3.426882266998291,
+                    "mean_vector_cosine": 0.31171777844429016
+                  },
+                  "support_norms": {
+                    "max": 5.328200340270996,
+                    "mean": 3.1416773796081543,
+                    "min": 1.7462728023529053,
+                    "spatial_variation_energy_fraction": 0.6972360610961914,
+                    "std": 0.7151877284049988,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 960,
+                    "bg_norm_mean": 3.152256488800049,
+                    "cosine_separation": 0.7729533314704895,
+                    "fg_count": 64,
+                    "fg_norm_mean": 2.982991933822632,
+                    "mean_vector_cosine": 0.2270466685295105
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 4,
+              "query_area": 1710,
+              "query_patient_id": "33",
+              "query_slice": 19,
+              "support_area": 2902,
+              "support_areas": [
+                2902
+              ],
+              "support_patient_id": "21",
+              "support_patient_ids": [
+                "21"
+              ],
+              "support_slice": 22,
+              "support_slices": [
+                22
+              ]
+            }
+          },
+          {
+            "class_id": 3,
+            "fingerprint": "31c3384b01ae5a6ca15d5ac443a2e1fe42e46d0509aaf3697eb83557db7033dd",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.005245130509138107,
+                  "dice": 0.9354915496310402,
+                  "fn": 223,
+                  "fp": 48,
+                  "global_soft_dice": 0.004664421081542969,
+                  "mean_p_fg_background": 0.0010174049530178308,
+                  "mean_p_fg_foreground": 0.889746904373169,
+                  "precision": 0.9761549925484352,
+                  "predicted_fg_fraction": 0.0307159423828125,
+                  "recall": 0.8980804387568556,
+                  "target_fg_fraction": 0.03338623046875,
+                  "tp": 1965
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 5.106253623962402,
+                    "marginal_residual": 2.644956111907959e-07,
+                    "n_foreground": 37,
+                    "n_query": 1024,
+                    "rank": 37,
+                    "rank_diagnostic": 37,
+                    "reference_frobenius": 2.272233009338379,
+                    "reference_l1": 16.35698890686035,
+                    "singular_values": [
+                      45.139313,
+                      28.426178,
+                      9.38611,
+                      5.236415,
+                      4.842095,
+                      2.779948,
+                      2.333189,
+                      1.413643,
+                      1.18206,
+                      0.730229,
+                      0.623728,
+                      0.555049,
+                      0.492769,
+                      0.432472,
+                      0.418381,
+                      0.365321
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.6783182573533072,
+                    "weighted_be": 5.106253623962402,
+                    "weighted_diagonal_energy": 0.0003141349006909877,
+                    "weighted_frobenius": 0.06649712473154068,
+                    "weighted_l1": 0.9985483884811401,
+                    "weighted_offdiagonal_energy": 0.004107732995180413,
+                    "weighted_total_mass": 0.9985483884811401
+                  },
+                  "query_norms": {
+                    "max": 5.430617809295654,
+                    "mean": 3.1584460735321045,
+                    "min": 1.8722814321517944,
+                    "spatial_variation_energy_fraction": 0.6313503980636597,
+                    "std": 0.6558519005775452,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 976,
+                    "bg_norm_mean": 3.164367914199829,
+                    "cosine_separation": 0.7004939913749695,
+                    "fg_count": 48,
+                    "fg_norm_mean": 3.0380351543426514,
+                    "mean_vector_cosine": 0.2995060086250305
+                  },
+                  "refined_query_norms": {
+                    "max": 5.430617809295654,
+                    "mean": 3.1584460735321045,
+                    "min": 1.8722814321517944,
+                    "spatial_variation_energy_fraction": 0.6313503980636597,
+                    "std": 0.6558519005775452,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 976,
+                    "bg_norm_mean": 3.164367914199829,
+                    "cosine_separation": 0.7004939913749695,
+                    "fg_count": 48,
+                    "fg_norm_mean": 3.0380351543426514,
+                    "mean_vector_cosine": 0.2995060086250305
+                  },
+                  "support_norms": {
+                    "max": 5.5212554931640625,
+                    "mean": 3.0293872356414795,
+                    "min": 1.784064769744873,
+                    "spatial_variation_energy_fraction": 0.6640672087669373,
+                    "std": 0.6334046125411987,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 987,
+                    "bg_norm_mean": 3.0411458015441895,
+                    "cosine_separation": 0.707209587097168,
+                    "fg_count": 37,
+                    "fg_norm_mean": 2.7157180309295654,
+                    "mean_vector_cosine": 0.29279041290283203
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 3,
+              "query_area": 2188,
+              "query_patient_id": "15",
+              "query_slice": 14,
+              "support_area": 1662,
+              "support_areas": [
+                1662
+              ],
+              "support_patient_id": "32",
+              "support_patient_ids": [
+                "32"
+              ],
+              "support_slice": 22,
+              "support_slices": [
+                22
+              ]
+            }
+          },
+          {
+            "class_id": 1,
+            "fingerprint": "2c4d40028335a3e4abeba8eabcc7dd5a91d2df1e14635110562f03033f2dc3d6",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.01915099285542965,
+                  "dice": 0.872057936028968,
+                  "fn": 337,
+                  "fp": 511,
+                  "global_soft_dice": 0.01905667781829834,
+                  "mean_p_fg_background": 0.013770991936326027,
+                  "mean_p_fg_foreground": 0.878883957862854,
+                  "precision": 0.8497500735077919,
+                  "predicted_fg_fraction": 0.0518951416015625,
+                  "recall": 0.8955686396033468,
+                  "target_fg_fraction": 0.0492401123046875,
+                  "tp": 2890
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 15,
+                    "effective_s_diagnostic": 15,
+                    "loss_be_actual": 3.0287997722625732,
+                    "marginal_residual": 3.3155083656311035e-07,
+                    "n_foreground": 15,
+                    "n_query": 1024,
+                    "rank": 15,
+                    "rank_diagnostic": 15,
+                    "reference_frobenius": 1.7609858512878418,
+                    "reference_l1": 12.99605941772461,
+                    "singular_values": [
+                      42.192745,
+                      9.408703,
+                      3.11035,
+                      1.10063,
+                      0.917783,
+                      0.8892,
+                      0.456691,
+                      0.43065,
+                      0.32153,
+                      0.266213,
+                      0.211062,
+                      0.167647,
+                      0.142321,
+                      0.108175,
+                      0.105034
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.9459464616929572,
+                    "weighted_be": 3.0287997722625732,
+                    "weighted_diagonal_energy": 0.00045726707321591675,
+                    "weighted_frobenius": 0.07269729673862457,
+                    "weighted_l1": 0.9998477697372437,
+                    "weighted_offdiagonal_energy": 0.004827629978535697,
+                    "weighted_total_mass": 0.9998477697372437
+                  },
+                  "query_norms": {
+                    "max": 5.74077844619751,
+                    "mean": 3.3484950065612793,
+                    "min": 1.694526195526123,
+                    "spatial_variation_energy_fraction": 0.6358904242515564,
+                    "std": 0.7868415117263794,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 958,
+                    "bg_norm_mean": 3.322108268737793,
+                    "cosine_separation": 0.6253331899642944,
+                    "fg_count": 66,
+                    "fg_norm_mean": 3.731505870819092,
+                    "mean_vector_cosine": 0.37466681003570557
+                  },
+                  "refined_query_norms": {
+                    "max": 5.74077844619751,
+                    "mean": 3.3484950065612793,
+                    "min": 1.694526195526123,
+                    "spatial_variation_energy_fraction": 0.6358904242515564,
+                    "std": 0.7868415117263794,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 958,
+                    "bg_norm_mean": 3.322108268737793,
+                    "cosine_separation": 0.6253331899642944,
+                    "fg_count": 66,
+                    "fg_norm_mean": 3.731505870819092,
+                    "mean_vector_cosine": 0.37466681003570557
+                  },
+                  "support_norms": {
+                    "max": 4.961933135986328,
+                    "mean": 2.6624536514282227,
+                    "min": 1.5361698865890503,
+                    "spatial_variation_energy_fraction": 0.6230024695396423,
+                    "std": 0.665280818939209,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 1009,
+                    "bg_norm_mean": 2.6612935066223145,
+                    "cosine_separation": 0.7029430866241455,
+                    "fg_count": 15,
+                    "fg_norm_mean": 2.7405214309692383,
+                    "mean_vector_cosine": 0.2970569133758545
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 1,
+              "query_area": 3227,
+              "query_patient_id": "33",
+              "query_slice": 10,
+              "support_area": 507,
+              "support_areas": [
+                507
+              ],
+              "support_patient_id": "21",
+              "support_patient_ids": [
+                "21"
+              ],
+              "support_slice": 28,
+              "support_slices": [
+                28
+              ]
+            }
+          },
+          {
+            "class_id": 3,
+            "fingerprint": "dbe9593f84208628dd939f2f6102c984d0fc02a8bbc4de6e9fd63cc7985a7fae",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.00977499969303608,
+                  "dice": 0.8672768878718535,
+                  "fn": 224,
+                  "fp": 240,
+                  "global_soft_dice": 0.0073146820068359375,
+                  "mean_p_fg_background": 0.0038832828868180513,
+                  "mean_p_fg_foreground": 0.8668736219406128,
+                  "precision": 0.8633257403189066,
+                  "predicted_fg_fraction": 0.02679443359375,
+                  "recall": 0.871264367816092,
+                  "target_fg_fraction": 0.02655029296875,
+                  "tp": 1516
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 4.43084716796875,
+                    "marginal_residual": 2.868473529815674e-07,
+                    "n_foreground": 31,
+                    "n_query": 1024,
+                    "rank": 31,
+                    "rank_diagnostic": 31,
+                    "reference_frobenius": 2.1179049015045166,
+                    "reference_l1": 16.2650146484375,
+                    "singular_values": [
+                      37.950356,
+                      26.14249,
+                      7.702031,
+                      5.327915,
+                      3.377787,
+                      2.546324,
+                      1.769226,
+                      1.251508,
+                      0.860856,
+                      0.749464,
+                      0.698256,
+                      0.485325,
+                      0.450566,
+                      0.391095,
+                      0.370303,
+                      0.310446
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.6438340786633272,
+                    "weighted_be": 4.43084716796875,
+                    "weighted_diagonal_energy": 0.0003297038492746651,
+                    "weighted_frobenius": 0.06800632923841476,
+                    "weighted_l1": 0.9995720982551575,
+                    "weighted_offdiagonal_energy": 0.004295157443266362,
+                    "weighted_total_mass": 0.9995720982551575
+                  },
+                  "query_norms": {
+                    "max": 5.794964790344238,
+                    "mean": 3.124499797821045,
+                    "min": 1.6725032329559326,
+                    "spatial_variation_energy_fraction": 0.6379919052124023,
+                    "std": 0.9131269454956055,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 986,
+                    "bg_norm_mean": 3.1449406147003174,
+                    "cosine_separation": 0.7686486840248108,
+                    "fg_count": 38,
+                    "fg_norm_mean": 2.5941102504730225,
+                    "mean_vector_cosine": 0.2313513159751892
+                  },
+                  "refined_query_norms": {
+                    "max": 5.794964790344238,
+                    "mean": 3.124499797821045,
+                    "min": 1.6725032329559326,
+                    "spatial_variation_energy_fraction": 0.6379919052124023,
+                    "std": 0.9131269454956055,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 986,
+                    "bg_norm_mean": 3.1449406147003174,
+                    "cosine_separation": 0.7686486840248108,
+                    "fg_count": 38,
+                    "fg_norm_mean": 2.5941102504730225,
+                    "mean_vector_cosine": 0.2313513159751892
+                  },
+                  "support_norms": {
+                    "max": 5.296292781829834,
+                    "mean": 3.061537742614746,
+                    "min": 1.837756872177124,
+                    "spatial_variation_energy_fraction": 0.685686469078064,
+                    "std": 0.5175851583480835,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 993,
+                    "bg_norm_mean": 3.0706253051757812,
+                    "cosine_separation": 0.7755283415317535,
+                    "fg_count": 31,
+                    "fg_norm_mean": 2.7704410552978516,
+                    "mean_vector_cosine": 0.22447165846824646
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 3,
+              "query_area": 1740,
+              "query_patient_id": "37",
+              "query_slice": 13,
+              "support_area": 1389,
+              "support_areas": [
+                1389
+              ],
+              "support_patient_id": "32",
+              "support_patient_ids": [
+                "32"
+              ],
+              "support_slice": 22,
+              "support_slices": [
+                22
+              ]
+            }
+          },
+          {
+            "class_id": 1,
+            "fingerprint": "35615534cddec60c46430318513f5342f4ee3e8f91ca32ec4110199664b44eae",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.007786101661622524,
+                  "dice": 0.950778816199377,
+                  "fn": 329,
+                  "fp": 66,
+                  "global_soft_dice": 0.007728695869445801,
+                  "mean_p_fg_background": 0.0020900729577988386,
+                  "mean_p_fg_foreground": 0.9087370038032532,
+                  "precision": 0.9829940736923474,
+                  "predicted_fg_fraction": 0.0592193603515625,
+                  "recall": 0.9206081081081081,
+                  "target_fg_fraction": 0.063232421875,
+                  "tp": 3815
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 4.882147789001465,
+                    "marginal_residual": 2.2724270820617676e-07,
+                    "n_foreground": 28,
+                    "n_query": 1024,
+                    "rank": 28,
+                    "rank_diagnostic": 28,
+                    "reference_frobenius": 2.2270257472991943,
+                    "reference_l1": 17.882585525512695,
+                    "singular_values": [
+                      58.802383,
+                      20.607832,
+                      5.978643,
+                      3.958323,
+                      1.489946,
+                      1.143539,
+                      0.92623,
+                      0.83386,
+                      0.581585,
+                      0.53252,
+                      0.422534,
+                      0.355585,
+                      0.311487,
+                      0.281749,
+                      0.243134,
+                      0.219722
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.8775316953963275,
+                    "weighted_be": 4.882147789001465,
+                    "weighted_diagonal_energy": 0.00037132675061002374,
+                    "weighted_frobenius": 0.06790348887443542,
+                    "weighted_l1": 0.9999904036521912,
+                    "weighted_offdiagonal_energy": 0.004239557252731174,
+                    "weighted_total_mass": 0.9999904036521912
+                  },
+                  "query_norms": {
+                    "max": 5.600761890411377,
+                    "mean": 3.152834415435791,
+                    "min": 1.4226136207580566,
+                    "spatial_variation_energy_fraction": 0.6731024980545044,
+                    "std": 0.7895143628120422,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 941,
+                    "bg_norm_mean": 3.107210159301758,
+                    "cosine_separation": 0.7944112420082092,
+                    "fg_count": 83,
+                    "fg_norm_mean": 3.6700937747955322,
+                    "mean_vector_cosine": 0.20558875799179077
+                  },
+                  "refined_query_norms": {
+                    "max": 5.600761890411377,
+                    "mean": 3.152834415435791,
+                    "min": 1.4226136207580566,
+                    "spatial_variation_energy_fraction": 0.6731024980545044,
+                    "std": 0.7895143628120422,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 941,
+                    "bg_norm_mean": 3.107210159301758,
+                    "cosine_separation": 0.7944112420082092,
+                    "fg_count": 83,
+                    "fg_norm_mean": 3.6700937747955322,
+                    "mean_vector_cosine": 0.20558875799179077
+                  },
+                  "support_norms": {
+                    "max": 6.32381534576416,
+                    "mean": 2.948678970336914,
+                    "min": 1.275965690612793,
+                    "spatial_variation_energy_fraction": 0.6634900569915771,
+                    "std": 0.9523749351501465,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 996,
+                    "bg_norm_mean": 2.9429166316986084,
+                    "cosine_separation": 0.5729479789733887,
+                    "fg_count": 28,
+                    "fg_norm_mean": 3.1536500453948975,
+                    "mean_vector_cosine": 0.42705202102661133
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 1,
+              "query_area": 4144,
+              "query_patient_id": "37",
+              "query_slice": 32,
+              "support_area": 1118,
+              "support_areas": [
+                1118
+              ],
+              "support_patient_id": "10",
+              "support_patient_ids": [
+                "10"
+              ],
+              "support_slice": 32,
+              "support_slices": [
+                32
+              ]
+            }
+          },
+          {
+            "class_id": 4,
+            "fingerprint": "ed3f4e002626e77139c4393a78f61ac0bf78f622faa547c7bcf2ac60db05401e",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.003559309523552656,
+                  "dice": 0.9292628443782577,
+                  "fn": 168,
+                  "fp": 22,
+                  "global_soft_dice": 0.004023432731628418,
+                  "mean_p_fg_background": 0.0009724822593852878,
+                  "mean_p_fg_foreground": 0.8578203320503235,
+                  "precision": 0.9826771653543307,
+                  "predicted_fg_fraction": 0.019378662109375,
+                  "recall": 0.8813559322033898,
+                  "target_fg_fraction": 0.0216064453125,
+                  "tp": 1248
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 11,
+                    "effective_s_diagnostic": 11,
+                    "loss_be_actual": 2.8819539546966553,
+                    "marginal_residual": 2.7194619178771973e-07,
+                    "n_foreground": 11,
+                    "n_query": 1024,
+                    "rank": 11,
+                    "rank_diagnostic": 11,
+                    "reference_frobenius": 1.7172313928604126,
+                    "reference_l1": 11.21943473815918,
+                    "singular_values": [
+                      34.984135,
+                      8.097255,
+                      4.846885,
+                      2.197685,
+                      0.879695,
+                      0.646482,
+                      0.603636,
+                      0.560901,
+                      0.3154,
+                      0.27944,
+                      0.13817
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.9272981958468033,
+                    "weighted_be": 2.8819539546966553,
+                    "weighted_diagonal_energy": 0.0014131339266896248,
+                    "weighted_frobenius": 0.1038779467344284,
+                    "weighted_l1": 0.997880220413208,
+                    "weighted_offdiagonal_energy": 0.009377493523061275,
+                    "weighted_total_mass": 0.997880220413208
+                  },
+                  "query_norms": {
+                    "max": 6.249382495880127,
+                    "mean": 3.265451431274414,
+                    "min": 1.669999361038208,
+                    "spatial_variation_energy_fraction": 0.6532422304153442,
+                    "std": 0.9314068555831909,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 990,
+                    "bg_norm_mean": 3.2506227493286133,
+                    "cosine_separation": 0.6727460324764252,
+                    "fg_count": 34,
+                    "fg_norm_mean": 3.6972246170043945,
+                    "mean_vector_cosine": 0.32725396752357483
+                  },
+                  "refined_query_norms": {
+                    "max": 6.249382495880127,
+                    "mean": 3.265451431274414,
+                    "min": 1.669999361038208,
+                    "spatial_variation_energy_fraction": 0.6532422304153442,
+                    "std": 0.9314068555831909,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 990,
+                    "bg_norm_mean": 3.2506227493286133,
+                    "cosine_separation": 0.6727460324764252,
+                    "fg_count": 34,
+                    "fg_norm_mean": 3.6972246170043945,
+                    "mean_vector_cosine": 0.32725396752357483
+                  },
+                  "support_norms": {
+                    "max": 5.080132007598877,
+                    "mean": 2.9910972118377686,
+                    "min": 1.6520947217941284,
+                    "spatial_variation_energy_fraction": 0.6773771643638611,
+                    "std": 0.6580852270126343,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 1013,
+                    "bg_norm_mean": 2.9951770305633545,
+                    "cosine_separation": 0.5041788220405579,
+                    "fg_count": 11,
+                    "fg_norm_mean": 2.615377426147461,
+                    "mean_vector_cosine": 0.49582117795944214
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 4,
+              "query_area": 1416,
+              "query_patient_id": "33",
+              "query_slice": 15,
+              "support_area": 310,
+              "support_areas": [
+                310
+              ],
+              "support_patient_id": "38",
+              "support_patient_ids": [
+                "38"
+              ],
+              "support_slice": 32,
+              "support_slices": [
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "full_111": {
+      "crr_state_hash": "94d21a7a82850f0ad8dc61a5fa7bb285de114b4e782a83105eb71a1c15922f85",
+      "crr_state_unchanged": true,
+      "provenance": {
+        "arm": "both",
+        "global_step": 2000,
+        "kind": "pmcr-checkpoint",
+        "path": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/cell-111/checkpoint-00002000.pt",
+        "seed": 1234
+      },
+      "result": {
+        "episodes": [
+          {
+            "class_id": 4,
+            "fingerprint": "70aff99ad8d2866550ce40ebf2f108a93501b330433e992d4f1ab912392d5355",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.009171808138489723,
+                  "dice": 0.866822429906542,
+                  "fn": 226,
+                  "fp": 230,
+                  "global_soft_dice": 0.007689535617828369,
+                  "mean_p_fg_background": 0.004083810839802027,
+                  "mean_p_fg_foreground": 0.8577256202697754,
+                  "precision": 0.8658109684947491,
+                  "predicted_fg_fraction": 0.026153564453125,
+                  "recall": 0.8678362573099415,
+                  "target_fg_fraction": 0.026092529296875,
+                  "tp": 1484
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 0.40924403071403503,
+                    "marginal_residual": 2.3096799850463867e-07,
+                    "n_foreground": 64,
+                    "n_query": 1024,
+                    "rank": 64,
+                    "rank_diagnostic": 64,
+                    "reference_frobenius": 0.6476963758468628,
+                    "reference_l1": 4.427130222320557,
+                    "singular_values": [
+                      24.033827,
+                      7.363645,
+                      6.674081,
+                      5.798571,
+                      3.710375,
+                      2.796457,
+                      2.239921,
+                      1.795559,
+                      1.565148,
+                      1.035985,
+                      0.828802,
+                      0.791986,
+                      0.679225,
+                      0.580497,
+                      0.532188,
+                      0.446279
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.7734529085862437,
+                    "weighted_be": 0.40924403071403503,
+                    "weighted_diagonal_energy": 0.00021111305977683514,
+                    "weighted_frobenius": 0.05611097067594528,
+                    "weighted_l1": 0.8286604881286621,
+                    "weighted_offdiagonal_energy": 0.002937327910331078,
+                    "weighted_total_mass": 0.8286604881286621
+                  },
+                  "query_norms": {
+                    "max": 29.105058670043945,
+                    "mean": 7.577281951904297,
+                    "min": 0.9171095490455627,
+                    "spatial_variation_energy_fraction": 0.7254406809806824,
+                    "std": 8.022805213928223,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 984,
+                    "bg_norm_mean": 7.83941125869751,
+                    "cosine_separation": 0.9653815925121307,
+                    "fg_count": 40,
+                    "fg_norm_mean": 1.1289024353027344,
+                    "mean_vector_cosine": 0.03461840748786926
+                  },
+                  "refined_query_norms": {
+                    "max": 3.254577875137329,
+                    "mean": 0.8834937810897827,
+                    "min": 0.10978004336357117,
+                    "spatial_variation_energy_fraction": 0.6749994158744812,
+                    "std": 0.8695986270904541,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 984,
+                    "bg_norm_mean": 0.9142196178436279,
+                    "cosine_separation": 0.8348736613988876,
+                    "fg_count": 40,
+                    "fg_norm_mean": 0.12763746082782745,
+                    "mean_vector_cosine": 0.16512633860111237
+                  },
+                  "support_norms": {
+                    "max": 30.598604202270508,
+                    "mean": 8.655668258666992,
+                    "min": 0.8243541717529297,
+                    "spatial_variation_energy_fraction": 0.7187783122062683,
+                    "std": 9.537118911743164,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 960,
+                    "bg_norm_mean": 9.155367851257324,
+                    "cosine_separation": 0.9689743183553219,
+                    "fg_count": 64,
+                    "fg_norm_mean": 1.1601929664611816,
+                    "mean_vector_cosine": 0.031025681644678116
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 4,
+              "query_area": 1710,
+              "query_patient_id": "33",
+              "query_slice": 19,
+              "support_area": 2902,
+              "support_areas": [
+                2902
+              ],
+              "support_patient_id": "21",
+              "support_patient_ids": [
+                "21"
+              ],
+              "support_slice": 22,
+              "support_slices": [
+                22
+              ]
+            }
+          },
+          {
+            "class_id": 3,
+            "fingerprint": "31c3384b01ae5a6ca15d5ac443a2e1fe42e46d0509aaf3697eb83557db7033dd",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.025205904617905617,
+                  "dice": 0.5625782227784731,
+                  "fn": 1289,
+                  "fp": 109,
+                  "global_soft_dice": 0.02253878116607666,
+                  "mean_p_fg_background": 0.003124748356640339,
+                  "mean_p_fg_foreground": 0.41537725925445557,
+                  "precision": 0.8918650793650794,
+                  "predicted_fg_fraction": 0.015380859375,
+                  "recall": 0.4108775137111517,
+                  "target_fg_fraction": 0.03338623046875,
+                  "tp": 899
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 0.158390611410141,
+                    "marginal_residual": 1.6391277313232422e-07,
+                    "n_foreground": 37,
+                    "n_query": 1024,
+                    "rank": 37,
+                    "rank_diagnostic": 37,
+                    "reference_frobenius": 0.40506434440612793,
+                    "reference_l1": 3.403980016708374,
+                    "singular_values": [
+                      7.787572,
+                      2.037207,
+                      1.672081,
+                      1.070237,
+                      0.553789,
+                      0.520876,
+                      0.336951,
+                      0.221647,
+                      0.173715,
+                      0.129863,
+                      0.116364,
+                      0.10705,
+                      0.099022,
+                      0.079583,
+                      0.071683,
+                      0.062797
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.8714600754025443,
+                    "weighted_be": 0.158390611410141,
+                    "weighted_diagonal_energy": 0.00019517532200552523,
+                    "weighted_frobenius": 0.05139130353927612,
+                    "weighted_l1": 0.7425716519355774,
+                    "weighted_offdiagonal_energy": 0.002445890655508265,
+                    "weighted_total_mass": 0.7425716519355774
+                  },
+                  "query_norms": {
+                    "max": 31.411788940429688,
+                    "mean": 9.005510330200195,
+                    "min": 1.4209561347961426,
+                    "spatial_variation_energy_fraction": 0.7115461230278015,
+                    "std": 9.73777961730957,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 976,
+                    "bg_norm_mean": 9.339251518249512,
+                    "cosine_separation": 0.9624584466218948,
+                    "fg_count": 48,
+                    "fg_norm_mean": 2.2194201946258545,
+                    "mean_vector_cosine": 0.037541553378105164
+                  },
+                  "refined_query_norms": {
+                    "max": 3.4833710193634033,
+                    "mean": 1.033097267150879,
+                    "min": 0.18555746972560883,
+                    "spatial_variation_energy_fraction": 0.6805675625801086,
+                    "std": 1.0523834228515625,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 976,
+                    "bg_norm_mean": 1.0718061923980713,
+                    "cosine_separation": 0.807298481464386,
+                    "fg_count": 48,
+                    "fg_norm_mean": 0.2460135668516159,
+                    "mean_vector_cosine": 0.192701518535614
+                  },
+                  "support_norms": {
+                    "max": 27.020587921142578,
+                    "mean": 7.474164962768555,
+                    "min": 1.6855833530426025,
+                    "spatial_variation_energy_fraction": 0.7465271353721619,
+                    "std": 7.827701091766357,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 987,
+                    "bg_norm_mean": 7.654627799987793,
+                    "cosine_separation": 0.9644150584936142,
+                    "fg_count": 37,
+                    "fg_norm_mean": 2.6602156162261963,
+                    "mean_vector_cosine": 0.0355849415063858
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 3,
+              "query_area": 2188,
+              "query_patient_id": "15",
+              "query_slice": 14,
+              "support_area": 1662,
+              "support_areas": [
+                1662
+              ],
+              "support_patient_id": "32",
+              "support_patient_ids": [
+                "32"
+              ],
+              "support_slice": 22,
+              "support_slices": [
+                22
+              ]
+            }
+          },
+          {
+            "class_id": 1,
+            "fingerprint": "2c4d40028335a3e4abeba8eabcc7dd5a91d2df1e14635110562f03033f2dc3d6",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.044838495552539825,
+                  "dice": 0.5904722106142917,
+                  "fn": 1814,
+                  "fp": 146,
+                  "global_soft_dice": 0.04626059532165527,
+                  "mean_p_fg_background": 0.01712730899453163,
+                  "mean_p_fg_foreground": 0.3912146985530853,
+                  "precision": 0.9063502245028865,
+                  "predicted_fg_fraction": 0.0237884521484375,
+                  "recall": 0.4378679888441277,
+                  "target_fg_fraction": 0.0492401123046875,
+                  "tp": 1413
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 15,
+                    "effective_s_diagnostic": 15,
+                    "loss_be_actual": 0.22798091173171997,
+                    "marginal_residual": 2.868473529815674e-07,
+                    "n_foreground": 15,
+                    "n_query": 1024,
+                    "rank": 15,
+                    "rank_diagnostic": 15,
+                    "reference_frobenius": 0.481766939163208,
+                    "reference_l1": 4.458085060119629,
+                    "singular_values": [
+                      8.290499,
+                      1.485597,
+                      1.231239,
+                      0.341633,
+                      0.231164,
+                      0.150224,
+                      0.102834,
+                      0.076909,
+                      0.04394,
+                      0.039276,
+                      0.031724,
+                      0.022849,
+                      0.019211,
+                      0.015385,
+                      0.013012
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.9458109569109774,
+                    "weighted_be": 0.22798091173171997,
+                    "weighted_diagonal_energy": 0.0003096702857874334,
+                    "weighted_frobenius": 0.07635362446308136,
+                    "weighted_l1": 0.9996414184570312,
+                    "weighted_offdiagonal_energy": 0.005520206002984196,
+                    "weighted_total_mass": 0.9996414184570312
+                  },
+                  "query_norms": {
+                    "max": 30.345800399780273,
+                    "mean": 5.055027961730957,
+                    "min": 1.0764334201812744,
+                    "spatial_variation_energy_fraction": 0.8261237740516663,
+                    "std": 6.317936420440674,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 958,
+                    "bg_norm_mean": 5.203024387359619,
+                    "cosine_separation": 0.8300839960575104,
+                    "fg_count": 66,
+                    "fg_norm_mean": 2.9068379402160645,
+                    "mean_vector_cosine": 0.16991600394248962
+                  },
+                  "refined_query_norms": {
+                    "max": 3.3099687099456787,
+                    "mean": 0.6100209951400757,
+                    "min": 0.13701656460762024,
+                    "spatial_variation_energy_fraction": 0.7731356620788574,
+                    "std": 0.6974694728851318,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 958,
+                    "bg_norm_mean": 0.6276490092277527,
+                    "cosine_separation": 0.7198518514633179,
+                    "fg_count": 66,
+                    "fg_norm_mean": 0.35414737462997437,
+                    "mean_vector_cosine": 0.28014814853668213
+                  },
+                  "support_norms": {
+                    "max": 30.76363182067871,
+                    "mean": 11.193025588989258,
+                    "min": 1.5990307331085205,
+                    "spatial_variation_energy_fraction": 0.5641187429428101,
+                    "std": 8.858890533447266,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 1009,
+                    "bg_norm_mean": 11.30855941772461,
+                    "cosine_separation": 0.9905550964176655,
+                    "fg_count": 15,
+                    "fg_norm_mean": 3.421440839767456,
+                    "mean_vector_cosine": 0.009444903582334518
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 1,
+              "query_area": 3227,
+              "query_patient_id": "33",
+              "query_slice": 10,
+              "support_area": 507,
+              "support_areas": [
+                507
+              ],
+              "support_patient_id": "21",
+              "support_patient_ids": [
+                "21"
+              ],
+              "support_slice": 28,
+              "support_slices": [
+                28
+              ]
+            }
+          },
+          {
+            "class_id": 3,
+            "fingerprint": "dbe9593f84208628dd939f2f6102c984d0fc02a8bbc4de6e9fd63cc7985a7fae",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.017041580751538277,
+                  "dice": 0.6040914560770156,
+                  "fn": 987,
+                  "fp": 0,
+                  "global_soft_dice": 0.01699042320251465,
+                  "mean_p_fg_background": 0.0014738600002601743,
+                  "mean_p_fg_foreground": 0.41410428285598755,
+                  "precision": 1.0,
+                  "predicted_fg_fraction": 0.0114898681640625,
+                  "recall": 0.43275862068965515,
+                  "target_fg_fraction": 0.02655029296875,
+                  "tp": 753
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 0.027349108830094337,
+                    "marginal_residual": 3.203749656677246e-07,
+                    "n_foreground": 31,
+                    "n_query": 1024,
+                    "rank": 31,
+                    "rank_diagnostic": 31,
+                    "reference_frobenius": 0.16653546690940857,
+                    "reference_l1": 1.5639727115631104,
+                    "singular_values": [
+                      2.756433,
+                      0.892874,
+                      0.855826,
+                      0.515625,
+                      0.357298,
+                      0.257554,
+                      0.195772,
+                      0.126582,
+                      0.114559,
+                      0.091813,
+                      0.076528,
+                      0.075537,
+                      0.062808,
+                      0.054857,
+                      0.050117,
+                      0.042036
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.7839942425181754,
+                    "weighted_be": 0.027349108830094337,
+                    "weighted_diagonal_energy": 0.00018661594367586076,
+                    "weighted_frobenius": 0.05099767446517944,
+                    "weighted_l1": 0.7184181809425354,
+                    "weighted_offdiagonal_energy": 0.002414146816590801,
+                    "weighted_total_mass": 0.7184181809425354
+                  },
+                  "query_norms": {
+                    "max": 29.995880126953125,
+                    "mean": 10.253273963928223,
+                    "min": 1.4375240802764893,
+                    "spatial_variation_energy_fraction": 0.6385443210601807,
+                    "std": 9.51170825958252,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 986,
+                    "bg_norm_mean": 10.557209014892578,
+                    "cosine_separation": 0.9720414541661739,
+                    "fg_count": 38,
+                    "fg_norm_mean": 2.3669850826263428,
+                    "mean_vector_cosine": 0.027958545833826065
+                  },
+                  "refined_query_norms": {
+                    "max": 3.33266544342041,
+                    "mean": 1.1668851375579834,
+                    "min": 0.1969684362411499,
+                    "spatial_variation_energy_fraction": 0.6082282066345215,
+                    "std": 1.0251479148864746,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 986,
+                    "bg_norm_mean": 1.201906442642212,
+                    "cosine_separation": 0.8290137350559235,
+                    "fg_count": 38,
+                    "fg_norm_mean": 0.2581692337989807,
+                    "mean_vector_cosine": 0.17098626494407654
+                  },
+                  "support_norms": {
+                    "max": 25.400588989257812,
+                    "mean": 6.150689125061035,
+                    "min": 1.4921692609786987,
+                    "spatial_variation_energy_fraction": 0.7815346121788025,
+                    "std": 6.738829135894775,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 993,
+                    "bg_norm_mean": 6.255074501037598,
+                    "cosine_separation": 0.9466234929859638,
+                    "fg_count": 31,
+                    "fg_norm_mean": 2.8069820404052734,
+                    "mean_vector_cosine": 0.05337650701403618
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 3,
+              "query_area": 1740,
+              "query_patient_id": "37",
+              "query_slice": 13,
+              "support_area": 1389,
+              "support_areas": [
+                1389
+              ],
+              "support_patient_id": "32",
+              "support_patient_ids": [
+                "32"
+              ],
+              "support_slice": 22,
+              "support_slices": [
+                22
+              ]
+            }
+          },
+          {
+            "class_id": 1,
+            "fingerprint": "35615534cddec60c46430318513f5342f4ee3e8f91ca32ec4110199664b44eae",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.06370097398757935,
+                  "dice": 0.2455546147332769,
+                  "fn": 3564,
+                  "fp": 0,
+                  "global_soft_dice": 0.04962337017059326,
+                  "mean_p_fg_background": 0.0009909181389957666,
+                  "mean_p_fg_foreground": 0.22990216314792633,
+                  "precision": 1.0,
+                  "predicted_fg_fraction": 0.00885009765625,
+                  "recall": 0.13996138996138996,
+                  "target_fg_fraction": 0.063232421875,
+                  "tp": 580
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 0.15216746926307678,
+                    "marginal_residual": 3.296881914138794e-07,
+                    "n_foreground": 28,
+                    "n_query": 1024,
+                    "rank": 28,
+                    "rank_diagnostic": 28,
+                    "reference_frobenius": 0.39441734552383423,
+                    "reference_l1": 4.608097553253174,
+                    "singular_values": [
+                      7.984785,
+                      3.025362,
+                      1.350865,
+                      0.591743,
+                      0.432465,
+                      0.294762,
+                      0.240277,
+                      0.172071,
+                      0.133145,
+                      0.118464,
+                      0.090914,
+                      0.083739,
+                      0.069262,
+                      0.058698,
+                      0.052972,
+                      0.041339
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.8443374101282477,
+                    "weighted_be": 0.15216746926307678,
+                    "weighted_diagonal_energy": 0.00030013686046004295,
+                    "weighted_frobenius": 0.06893430650234222,
+                    "weighted_l1": 0.9985288381576538,
+                    "weighted_offdiagonal_energy": 0.004451801534742117,
+                    "weighted_total_mass": 0.9985288381576538
+                  },
+                  "query_norms": {
+                    "max": 29.08034896850586,
+                    "mean": 7.695388317108154,
+                    "min": 1.0783209800720215,
+                    "spatial_variation_energy_fraction": 0.719438374042511,
+                    "std": 7.968937873840332,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 941,
+                    "bg_norm_mean": 8.093000411987305,
+                    "cosine_separation": 0.8916244655847549,
+                    "fg_count": 83,
+                    "fg_norm_mean": 3.1875240802764893,
+                    "mean_vector_cosine": 0.10837553441524506
+                  },
+                  "refined_query_norms": {
+                    "max": 3.2391891479492188,
+                    "mean": 0.8862552642822266,
+                    "min": 0.12870576977729797,
+                    "spatial_variation_energy_fraction": 0.6835992932319641,
+                    "std": 0.865547239780426,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 941,
+                    "bg_norm_mean": 0.9313483238220215,
+                    "cosine_separation": 0.7122703492641449,
+                    "fg_count": 83,
+                    "fg_norm_mean": 0.37501955032348633,
+                    "mean_vector_cosine": 0.2877296507358551
+                  },
+                  "support_norms": {
+                    "max": 27.757680892944336,
+                    "mean": 8.54625129699707,
+                    "min": 1.1585508584976196,
+                    "spatial_variation_energy_fraction": 0.615465521812439,
+                    "std": 7.288180828094482,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 996,
+                    "bg_norm_mean": 8.702653884887695,
+                    "cosine_separation": 0.9716916456818581,
+                    "fg_count": 28,
+                    "fg_norm_mean": 2.982785940170288,
+                    "mean_vector_cosine": 0.028308354318141937
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 1,
+              "query_area": 4144,
+              "query_patient_id": "37",
+              "query_slice": 32,
+              "support_area": 1118,
+              "support_areas": [
+                1118
+              ],
+              "support_patient_id": "10",
+              "support_patient_ids": [
+                "10"
+              ],
+              "support_slice": 32,
+              "support_slices": [
+                32
+              ]
+            }
+          },
+          {
+            "class_id": 4,
+            "fingerprint": "ed3f4e002626e77139c4393a78f61ac0bf78f622faa547c7bcf2ac60db05401e",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.011123999953269958,
+                  "dice": 0.7487858719646799,
+                  "fn": 568,
+                  "fp": 1,
+                  "global_soft_dice": 0.011696457862854004,
+                  "mean_p_fg_background": 0.0017099027754738927,
+                  "mean_p_fg_foreground": 0.5360855460166931,
+                  "precision": 0.9988221436984688,
+                  "predicted_fg_fraction": 0.0129547119140625,
+                  "recall": 0.5988700564971752,
+                  "target_fg_fraction": 0.0216064453125,
+                  "tp": 848
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 11,
+                    "effective_s_diagnostic": 11,
+                    "loss_be_actual": 0.04533306509256363,
+                    "marginal_residual": 2.7194619178771973e-07,
+                    "n_foreground": 11,
+                    "n_query": 1024,
+                    "rank": 11,
+                    "rank_diagnostic": 11,
+                    "reference_frobenius": 0.20333760976791382,
+                    "reference_l1": 1.4959542751312256,
+                    "singular_values": [
+                      3.439473,
+                      1.2797,
+                      0.308959,
+                      0.22529,
+                      0.21642,
+                      0.123684,
+                      0.10906,
+                      0.075946,
+                      0.058097,
+                      0.051297,
+                      0.029067
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.8634723995459446,
+                    "weighted_be": 0.04533306509256363,
+                    "weighted_diagonal_energy": 0.0009943004697561264,
+                    "weighted_frobenius": 0.0983567088842392,
+                    "weighted_l1": 0.9808107614517212,
+                    "weighted_offdiagonal_energy": 0.008679741993546486,
+                    "weighted_total_mass": 0.9808107614517212
+                  },
+                  "query_norms": {
+                    "max": 26.257043838500977,
+                    "mean": 7.557253837585449,
+                    "min": 1.1433048248291016,
+                    "spatial_variation_energy_fraction": 0.7048144936561584,
+                    "std": 7.314890384674072,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 990,
+                    "bg_norm_mean": 7.764683246612549,
+                    "cosine_separation": 0.9712393265217543,
+                    "fg_count": 34,
+                    "fg_norm_mean": 1.517399787902832,
+                    "mean_vector_cosine": 0.028760673478245735
+                  },
+                  "refined_query_norms": {
+                    "max": 2.9496891498565674,
+                    "mean": 0.8784656524658203,
+                    "min": 0.13606835901737213,
+                    "spatial_variation_energy_fraction": 0.6497181057929993,
+                    "std": 0.7932108640670776,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 990,
+                    "bg_norm_mean": 0.903012216091156,
+                    "cosine_separation": 0.8984626084566116,
+                    "fg_count": 34,
+                    "fg_norm_mean": 0.16372640430927277,
+                    "mean_vector_cosine": 0.10153739154338837
+                  },
+                  "support_norms": {
+                    "max": 29.185588836669922,
+                    "mean": 8.844833374023438,
+                    "min": 1.2739551067352295,
+                    "spatial_variation_energy_fraction": 0.6948089599609375,
+                    "std": 9.087275505065918,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 1013,
+                    "bg_norm_mean": 8.924452781677246,
+                    "cosine_separation": 0.9568861834704876,
+                    "fg_count": 11,
+                    "fg_norm_mean": 1.5126816034317017,
+                    "mean_vector_cosine": 0.043113816529512405
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 4,
+              "query_area": 1416,
+              "query_patient_id": "33",
+              "query_slice": 15,
+              "support_area": 310,
+              "support_areas": [
+                310
+              ],
+              "support_patient_id": "38",
+              "support_patient_ids": [
+                "38"
+              ],
+              "support_slice": 32,
+              "support_slices": [
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "initial_ssl": {
+      "crr_state_hash": "79d7cfd62c1a8089d7ed008837ba9fa89902c5d7de66732744390de71d4ff65e",
+      "crr_state_unchanged": true,
+      "provenance": {
+        "format": "pmcr-reproduction-ssl-alp-v1",
+        "global_step": 10000,
+        "kind": "ssl-init",
+        "path": "runs/chaos-alp-f0-g0-10k-20261003-main-recovery/checkpoint-00010000.pt"
+      },
+      "result": {
+        "episodes": [
+          {
+            "class_id": 4,
+            "fingerprint": "70aff99ad8d2866550ce40ebf2f108a93501b330433e992d4f1ab912392d5355",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.013192452490329742,
+                  "dice": 0.8436490181456624,
+                  "fn": 13,
+                  "fp": 616,
+                  "global_soft_dice": 0.018743515014648438,
+                  "mean_p_fg_background": 0.018320564180612564,
+                  "mean_p_fg_foreground": 0.965471088886261,
+                  "precision": 0.7336792044963251,
+                  "predicted_fg_fraction": 0.0352935791015625,
+                  "recall": 0.9923976608187135,
+                  "target_fg_fraction": 0.026092529296875,
+                  "tp": 1697
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 6.1176533699035645,
+                    "marginal_residual": 2.942979335784912e-07,
+                    "n_foreground": 64,
+                    "n_query": 1024,
+                    "rank": 64,
+                    "rank_diagnostic": 64,
+                    "reference_frobenius": 2.489915370941162,
+                    "reference_l1": 20.269065856933594,
+                    "singular_values": [
+                      100.176704,
+                      14.627214,
+                      11.558409,
+                      7.846914,
+                      3.323907,
+                      2.642296,
+                      1.793671,
+                      1.307342,
+                      1.171689,
+                      0.940218,
+                      0.68583,
+                      0.536597,
+                      0.501183,
+                      0.434031,
+                      0.393141,
+                      0.371029
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.9583270920513072,
+                    "weighted_be": 6.1176533699035645,
+                    "weighted_diagonal_energy": 0.00038551443140022457,
+                    "weighted_frobenius": 0.06796011328697205,
+                    "weighted_l1": 0.9960726499557495,
+                    "weighted_offdiagonal_energy": 0.0042330627620685846,
+                    "weighted_total_mass": 0.9960726499557495
+                  },
+                  "query_norms": {
+                    "max": 5.9309258460998535,
+                    "mean": 3.3894968032836914,
+                    "min": 1.7426707744598389,
+                    "spatial_variation_energy_fraction": 0.6396476626396179,
+                    "std": 0.8607506155967712,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 984,
+                    "bg_norm_mean": 3.3367884159088135,
+                    "cosine_separation": 0.3951946496963501,
+                    "fg_count": 40,
+                    "fg_norm_mean": 4.686123847961426,
+                    "mean_vector_cosine": 0.6048053503036499
+                  },
+                  "refined_query_norms": {
+                    "max": 5.9309258460998535,
+                    "mean": 3.3894968032836914,
+                    "min": 1.7426707744598389,
+                    "spatial_variation_energy_fraction": 0.6396476626396179,
+                    "std": 0.8607506155967712,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 984,
+                    "bg_norm_mean": 3.3367884159088135,
+                    "cosine_separation": 0.3951946496963501,
+                    "fg_count": 40,
+                    "fg_norm_mean": 4.686123847961426,
+                    "mean_vector_cosine": 0.6048053503036499
+                  },
+                  "support_norms": {
+                    "max": 5.547665596008301,
+                    "mean": 3.4665870666503906,
+                    "min": 1.750875473022461,
+                    "spatial_variation_energy_fraction": 0.6398303508758545,
+                    "std": 0.8282151222229004,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 960,
+                    "bg_norm_mean": 3.4106462001800537,
+                    "cosine_separation": 0.3381516933441162,
+                    "fg_count": 64,
+                    "fg_norm_mean": 4.305699825286865,
+                    "mean_vector_cosine": 0.6618483066558838
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 4,
+              "query_area": 1710,
+              "query_patient_id": "33",
+              "query_slice": 19,
+              "support_area": 2902,
+              "support_areas": [
+                2902
+              ],
+              "support_patient_id": "21",
+              "support_patient_ids": [
+                "21"
+              ],
+              "support_slice": 22,
+              "support_slices": [
+                22
+              ]
+            }
+          },
+          {
+            "class_id": 3,
+            "fingerprint": "31c3384b01ae5a6ca15d5ac443a2e1fe42e46d0509aaf3697eb83557db7033dd",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.008221745491027832,
+                  "dice": 0.9433160132262636,
+                  "fn": 191,
+                  "fp": 49,
+                  "global_soft_dice": 0.013507843017578125,
+                  "mean_p_fg_background": 0.009108258411288261,
+                  "mean_p_fg_foreground": 0.8591136336326599,
+                  "precision": 0.9760508308895406,
+                  "predicted_fg_fraction": 0.031219482421875,
+                  "recall": 0.9127056672760512,
+                  "target_fg_fraction": 0.03338623046875,
+                  "tp": 1997
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 5.182831764221191,
+                    "marginal_residual": 2.4586915969848633e-07,
+                    "n_foreground": 37,
+                    "n_query": 1024,
+                    "rank": 37,
+                    "rank_diagnostic": 37,
+                    "reference_frobenius": 2.294576644897461,
+                    "reference_l1": 17.411712646484375,
+                    "singular_values": [
+                      77.640724,
+                      13.760778,
+                      5.260443,
+                      4.23404,
+                      3.360275,
+                      2.42566,
+                      1.193284,
+                      0.853777,
+                      0.581867,
+                      0.483991,
+                      0.447257,
+                      0.374114,
+                      0.314711,
+                      0.292326,
+                      0.255285,
+                      0.221123
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.9592989024874753,
+                    "weighted_be": 5.182831764221191,
+                    "weighted_diagonal_energy": 0.00041096893255598843,
+                    "weighted_frobenius": 0.06857524812221527,
+                    "weighted_l1": 0.9968271851539612,
+                    "weighted_offdiagonal_energy": 0.004291595862014219,
+                    "weighted_total_mass": 0.9968271851539612
+                  },
+                  "query_norms": {
+                    "max": 5.502357006072998,
+                    "mean": 3.4814393520355225,
+                    "min": 1.9803272485733032,
+                    "spatial_variation_energy_fraction": 0.6203502416610718,
+                    "std": 0.7062065005302429,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 976,
+                    "bg_norm_mean": 3.429478406906128,
+                    "cosine_separation": 0.3466787338256836,
+                    "fg_count": 48,
+                    "fg_norm_mean": 4.537972450256348,
+                    "mean_vector_cosine": 0.6533212661743164
+                  },
+                  "refined_query_norms": {
+                    "max": 5.502357006072998,
+                    "mean": 3.4814393520355225,
+                    "min": 1.9803272485733032,
+                    "spatial_variation_energy_fraction": 0.6203502416610718,
+                    "std": 0.7062065005302429,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 976,
+                    "bg_norm_mean": 3.429478406906128,
+                    "cosine_separation": 0.3466787338256836,
+                    "fg_count": 48,
+                    "fg_norm_mean": 4.537972450256348,
+                    "mean_vector_cosine": 0.6533212661743164
+                  },
+                  "support_norms": {
+                    "max": 5.686769485473633,
+                    "mean": 3.3002734184265137,
+                    "min": 1.9152735471725464,
+                    "spatial_variation_energy_fraction": 0.618746280670166,
+                    "std": 0.6826189756393433,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 987,
+                    "bg_norm_mean": 3.2678282260894775,
+                    "cosine_separation": 0.3416329026222229,
+                    "fg_count": 37,
+                    "fg_norm_mean": 4.16578483581543,
+                    "mean_vector_cosine": 0.6583670973777771
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 3,
+              "query_area": 2188,
+              "query_patient_id": "15",
+              "query_slice": 14,
+              "support_area": 1662,
+              "support_areas": [
+                1662
+              ],
+              "support_patient_id": "32",
+              "support_patient_ids": [
+                "32"
+              ],
+              "support_slice": 22,
+              "support_slices": [
+                22
+              ]
+            }
+          },
+          {
+            "class_id": 1,
+            "fingerprint": "2c4d40028335a3e4abeba8eabcc7dd5a91d2df1e14635110562f03033f2dc3d6",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.11033687740564346,
+                  "dice": 0.2361275088547816,
+                  "fn": 2327,
+                  "fp": 3496,
+                  "global_soft_dice": 0.10038965940475464,
+                  "mean_p_fg_background": 0.07185183465480804,
+                  "mean_p_fg_foreground": 0.34858378767967224,
+                  "precision": 0.20473157415832574,
+                  "predicted_fg_fraction": 0.06707763671875,
+                  "recall": 0.27889680818097307,
+                  "target_fg_fraction": 0.0492401123046875,
+                  "tp": 900
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 15,
+                    "effective_s_diagnostic": 15,
+                    "loss_be_actual": 3.75461483001709,
+                    "marginal_residual": 2.868473529815674e-07,
+                    "n_foreground": 15,
+                    "n_query": 1024,
+                    "rank": 15,
+                    "rank_diagnostic": 15,
+                    "reference_frobenius": 1.9553158283233643,
+                    "reference_l1": 14.582254409790039,
+                    "singular_values": [
+                      59.219296,
+                      3.482809,
+                      2.873902,
+                      1.975797,
+                      0.6655,
+                      0.511832,
+                      0.454222,
+                      0.320075,
+                      0.269682,
+                      0.183679,
+                      0.169222,
+                      0.125613,
+                      0.097692,
+                      0.077105,
+                      0.068182
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.9927874328244836,
+                    "weighted_be": 3.75461483001709,
+                    "weighted_diagonal_energy": 0.0005713761202059686,
+                    "weighted_frobenius": 0.07458428293466568,
+                    "weighted_l1": 0.9993928670883179,
+                    "weighted_offdiagonal_energy": 0.004991439695004374,
+                    "weighted_total_mass": 0.9993928670883179
+                  },
+                  "query_norms": {
+                    "max": 6.373505115509033,
+                    "mean": 3.7312707901000977,
+                    "min": 1.7886395454406738,
+                    "spatial_variation_energy_fraction": 0.5757755637168884,
+                    "std": 0.886118471622467,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 958,
+                    "bg_norm_mean": 3.71933650970459,
+                    "cosine_separation": 0.2891514301300049,
+                    "fg_count": 66,
+                    "fg_norm_mean": 3.904501438140869,
+                    "mean_vector_cosine": 0.7108485698699951
+                  },
+                  "refined_query_norms": {
+                    "max": 6.373505115509033,
+                    "mean": 3.7312707901000977,
+                    "min": 1.7886395454406738,
+                    "spatial_variation_energy_fraction": 0.5757755637168884,
+                    "std": 0.886118471622467,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 958,
+                    "bg_norm_mean": 3.71933650970459,
+                    "cosine_separation": 0.2891514301300049,
+                    "fg_count": 66,
+                    "fg_norm_mean": 3.904501438140869,
+                    "mean_vector_cosine": 0.7108485698699951
+                  },
+                  "support_norms": {
+                    "max": 5.167891025543213,
+                    "mean": 2.910106897354126,
+                    "min": 1.686492919921875,
+                    "spatial_variation_energy_fraction": 0.6482564210891724,
+                    "std": 0.6972938179969788,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 1009,
+                    "bg_norm_mean": 2.9116194248199463,
+                    "cosine_separation": 0.5408933758735657,
+                    "fg_count": 15,
+                    "fg_norm_mean": 2.8083853721618652,
+                    "mean_vector_cosine": 0.4591066241264343
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 1,
+              "query_area": 3227,
+              "query_patient_id": "33",
+              "query_slice": 10,
+              "support_area": 507,
+              "support_areas": [
+                507
+              ],
+              "support_patient_id": "21",
+              "support_patient_ids": [
+                "21"
+              ],
+              "support_slice": 28,
+              "support_slices": [
+                28
+              ]
+            }
+          },
+          {
+            "class_id": 3,
+            "fingerprint": "dbe9593f84208628dd939f2f6102c984d0fc02a8bbc4de6e9fd63cc7985a7fae",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.016734251752495766,
+                  "dice": 0.77088948787062,
+                  "fn": 310,
+                  "fp": 540,
+                  "global_soft_dice": 0.021468937397003174,
+                  "mean_p_fg_background": 0.0158276055008173,
+                  "mean_p_fg_foreground": 0.7716944813728333,
+                  "precision": 0.7258883248730964,
+                  "predicted_fg_fraction": 0.030059814453125,
+                  "recall": 0.8218390804597702,
+                  "target_fg_fraction": 0.02655029296875,
+                  "tp": 1430
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 4.2220258712768555,
+                    "marginal_residual": 2.60770320892334e-07,
+                    "n_foreground": 31,
+                    "n_query": 1024,
+                    "rank": 31,
+                    "rank_diagnostic": 31,
+                    "reference_frobenius": 2.071903705596924,
+                    "reference_l1": 15.43321418762207,
+                    "singular_values": [
+                      68.423416,
+                      12.223591,
+                      4.662386,
+                      3.261347,
+                      2.223636,
+                      1.692966,
+                      0.878963,
+                      0.703252,
+                      0.463103,
+                      0.380018,
+                      0.336543,
+                      0.30643,
+                      0.266694,
+                      0.21345,
+                      0.195087,
+                      0.156946
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.9606592049092817,
+                    "weighted_be": 4.2220258712768555,
+                    "weighted_diagonal_energy": 0.00037284448626451194,
+                    "weighted_frobenius": 0.06833966076374054,
+                    "weighted_l1": 0.9966090321540833,
+                    "weighted_offdiagonal_energy": 0.004297464882256463,
+                    "weighted_total_mass": 0.9966090321540833
+                  },
+                  "query_norms": {
+                    "max": 5.995950698852539,
+                    "mean": 3.387789249420166,
+                    "min": 1.6443809270858765,
+                    "spatial_variation_energy_fraction": 0.638070821762085,
+                    "std": 0.9254468083381653,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 986,
+                    "bg_norm_mean": 3.3477892875671387,
+                    "cosine_separation": 0.3515995740890503,
+                    "fg_count": 38,
+                    "fg_norm_mean": 4.425685405731201,
+                    "mean_vector_cosine": 0.6484004259109497
+                  },
+                  "refined_query_norms": {
+                    "max": 5.995950698852539,
+                    "mean": 3.387789249420166,
+                    "min": 1.6443809270858765,
+                    "spatial_variation_energy_fraction": 0.638070821762085,
+                    "std": 0.9254468083381653,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 986,
+                    "bg_norm_mean": 3.3477892875671387,
+                    "cosine_separation": 0.3515995740890503,
+                    "fg_count": 38,
+                    "fg_norm_mean": 4.425685405731201,
+                    "mean_vector_cosine": 0.6484004259109497
+                  },
+                  "support_norms": {
+                    "max": 5.573037624359131,
+                    "mean": 3.3909084796905518,
+                    "min": 2.0436980724334717,
+                    "spatial_variation_energy_fraction": 0.6290296316146851,
+                    "std": 0.6316919922828674,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 993,
+                    "bg_norm_mean": 3.357980728149414,
+                    "cosine_separation": 0.3545650243759155,
+                    "fg_count": 31,
+                    "fg_norm_mean": 4.445650577545166,
+                    "mean_vector_cosine": 0.6454349756240845
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 3,
+              "query_area": 1740,
+              "query_patient_id": "37",
+              "query_slice": 13,
+              "support_area": 1389,
+              "support_areas": [
+                1389
+              ],
+              "support_patient_id": "32",
+              "support_patient_ids": [
+                "32"
+              ],
+              "support_slice": 22,
+              "support_slices": [
+                22
+              ]
+            }
+          },
+          {
+            "class_id": 1,
+            "fingerprint": "35615534cddec60c46430318513f5342f4ee3e8f91ca32ec4110199664b44eae",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.016041375696659088,
+                  "dice": 0.8825191764230924,
+                  "fn": 865,
+                  "fp": 8,
+                  "global_soft_dice": 0.01916491985321045,
+                  "mean_p_fg_background": 0.004707896616309881,
+                  "mean_p_fg_foreground": 0.7666586637496948,
+                  "precision": 0.9975661697596593,
+                  "predicted_fg_fraction": 0.0501556396484375,
+                  "recall": 0.7912644787644788,
+                  "target_fg_fraction": 0.063232421875,
+                  "tp": 3279
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 16,
+                    "effective_s_diagnostic": 16,
+                    "loss_be_actual": 4.505436897277832,
+                    "marginal_residual": 2.644956111907959e-07,
+                    "n_foreground": 28,
+                    "n_query": 1024,
+                    "rank": 28,
+                    "rank_diagnostic": 28,
+                    "reference_frobenius": 2.135073184967041,
+                    "reference_l1": 16.974069595336914,
+                    "singular_values": [
+                      71.657677,
+                      6.963522,
+                      5.308709,
+                      2.81528,
+                      1.483032,
+                      1.206926,
+                      0.634389,
+                      0.451053,
+                      0.389411,
+                      0.325365,
+                      0.283741,
+                      0.223267,
+                      0.186337,
+                      0.159492,
+                      0.137068,
+                      0.112199
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.9828895243114605,
+                    "weighted_be": 4.505436897277832,
+                    "weighted_diagonal_energy": 0.00047229367191903293,
+                    "weighted_frobenius": 0.07024288922548294,
+                    "weighted_l1": 0.9999890327453613,
+                    "weighted_offdiagonal_energy": 0.004461769509362057,
+                    "weighted_total_mass": 0.9999890327453613
+                  },
+                  "query_norms": {
+                    "max": 5.12970495223999,
+                    "mean": 3.382699489593506,
+                    "min": 1.380068302154541,
+                    "spatial_variation_energy_fraction": 0.6319974660873413,
+                    "std": 0.8770798444747925,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 941,
+                    "bg_norm_mean": 3.3206989765167236,
+                    "cosine_separation": 0.3844335079193115,
+                    "fg_count": 83,
+                    "fg_norm_mean": 4.085616111755371,
+                    "mean_vector_cosine": 0.6155664920806885
+                  },
+                  "refined_query_norms": {
+                    "max": 5.12970495223999,
+                    "mean": 3.382699489593506,
+                    "min": 1.380068302154541,
+                    "spatial_variation_energy_fraction": 0.6319974660873413,
+                    "std": 0.8770798444747925,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 941,
+                    "bg_norm_mean": 3.3206989765167236,
+                    "cosine_separation": 0.3844335079193115,
+                    "fg_count": 83,
+                    "fg_norm_mean": 4.085616111755371,
+                    "mean_vector_cosine": 0.6155664920806885
+                  },
+                  "support_norms": {
+                    "max": 6.765501022338867,
+                    "mean": 3.2502219676971436,
+                    "min": 1.3005025386810303,
+                    "spatial_variation_energy_fraction": 0.6679224371910095,
+                    "std": 1.1473275423049927,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 996,
+                    "bg_norm_mean": 3.220540761947632,
+                    "cosine_separation": 0.4079306721687317,
+                    "fg_count": 28,
+                    "fg_norm_mean": 4.306029319763184,
+                    "mean_vector_cosine": 0.5920693278312683
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 1,
+              "query_area": 4144,
+              "query_patient_id": "37",
+              "query_slice": 32,
+              "support_area": 1118,
+              "support_areas": [
+                1118
+              ],
+              "support_patient_id": "10",
+              "support_patient_ids": [
+                "10"
+              ],
+              "support_slice": 32,
+              "support_slices": [
+                32
+              ]
+            }
+          },
+          {
+            "class_id": 4,
+            "fingerprint": "ed3f4e002626e77139c4393a78f61ac0bf78f622faa547c7bcf2ac60db05401e",
+            "modes": {
+              "bn_batch_stats_alp_train_pooling": {
+                "metrics": {
+                  "cross_entropy_over_classes": 0.016174599528312683,
+                  "dice": 0.761744966442953,
+                  "fn": 281,
+                  "fp": 429,
+                  "global_soft_dice": 0.023979783058166504,
+                  "mean_p_fg_background": 0.018234271556138992,
+                  "mean_p_fg_foreground": 0.7158487439155579,
+                  "precision": 0.7257033248081841,
+                  "predicted_fg_fraction": 0.02386474609375,
+                  "recall": 0.8015536723163842,
+                  "target_fg_fraction": 0.0216064453125,
+                  "tp": 1135
+                },
+                "representation": {
+                  "pcm_geometry": {
+                    "bases_calls": 1,
+                    "be_match_abs_diff": 0.0,
+                    "effective_s": 11,
+                    "effective_s_diagnostic": 11,
+                    "loss_be_actual": 3.511608362197876,
+                    "marginal_residual": 1.8998980522155762e-07,
+                    "n_foreground": 11,
+                    "n_query": 1024,
+                    "rank": 11,
+                    "rank_diagnostic": 11,
+                    "reference_frobenius": 1.909269094467163,
+                    "reference_l1": 12.118783950805664,
+                    "singular_values": [
+                      43.286388,
+                      3.770725,
+                      3.049559,
+                      1.484255,
+                      0.797176,
+                      0.661632,
+                      0.417638,
+                      0.311357,
+                      0.243442,
+                      0.159268,
+                      0.099441
+                    ],
+                    "sinkhorn_calls": 1,
+                    "top_singular_energy": 0.9857116518574595,
+                    "weighted_be": 3.511608362197876,
+                    "weighted_diagonal_energy": 0.0013210371835157275,
+                    "weighted_frobenius": 0.10134203732013702,
+                    "weighted_l1": 0.9984672665596008,
+                    "weighted_offdiagonal_energy": 0.008949170936830342,
+                    "weighted_total_mass": 0.9984672665596008
+                  },
+                  "query_norms": {
+                    "max": 6.741373062133789,
+                    "mean": 3.401827812194824,
+                    "min": 1.7436259984970093,
+                    "spatial_variation_energy_fraction": 0.644644021987915,
+                    "std": 1.0213854312896729,
+                    "tokens": 1024
+                  },
+                  "query_separation": {
+                    "bg_count": 990,
+                    "bg_norm_mean": 3.352943181991577,
+                    "cosine_separation": 0.35337191820144653,
+                    "fg_count": 34,
+                    "fg_norm_mean": 4.825240135192871,
+                    "mean_vector_cosine": 0.6466280817985535
+                  },
+                  "refined_query_norms": {
+                    "max": 6.741373062133789,
+                    "mean": 3.401827812194824,
+                    "min": 1.7436259984970093,
+                    "spatial_variation_energy_fraction": 0.644644021987915,
+                    "std": 1.0213854312896729,
+                    "tokens": 1024
+                  },
+                  "refined_query_separation": {
+                    "bg_count": 990,
+                    "bg_norm_mean": 3.352943181991577,
+                    "cosine_separation": 0.35337191820144653,
+                    "fg_count": 34,
+                    "fg_norm_mean": 4.825240135192871,
+                    "mean_vector_cosine": 0.6466280817985535
+                  },
+                  "support_norms": {
+                    "max": 5.875951290130615,
+                    "mean": 3.3662335872650146,
+                    "min": 1.708534598350525,
+                    "spatial_variation_energy_fraction": 0.6381427049636841,
+                    "std": 0.7797425985336304,
+                    "tokens": 1024
+                  },
+                  "support_separation": {
+                    "bg_count": 1013,
+                    "bg_norm_mean": 3.3651602268218994,
+                    "cosine_separation": 0.39406877756118774,
+                    "fg_count": 11,
+                    "fg_norm_mean": 3.465078353881836,
+                    "mean_vector_cosine": 0.6059312224388123
+                  }
+                }
+              }
+            },
+            "provenance": {
+              "class_id": 4,
+              "query_area": 1416,
+              "query_patient_id": "33",
+              "query_slice": 15,
+              "support_area": 310,
+              "support_areas": [
+                310
+              ],
+              "support_patient_id": "38",
+              "support_patient_ids": [
+                "38"
+              ],
+              "support_slice": 32,
+              "support_slices": [
+                32
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "resolved_device": "xpu",
+  "sampler": {
+    "classes": [
+      1,
+      3,
+      4
+    ],
+    "episodes_per_class": 2,
+    "fingerprints": [
+      "70aff99ad8d2866550ce40ebf2f108a93501b330433e992d4f1ab912392d5355",
+      "31c3384b01ae5a6ca15d5ac443a2e1fe42e46d0509aaf3697eb83557db7033dd",
+      "2c4d40028335a3e4abeba8eabcc7dd5a91d2df1e14635110562f03033f2dc3d6",
+      "dbe9593f84208628dd939f2f6102c984d0fc02a8bbc4de6e9fd63cc7985a7fae",
+      "35615534cddec60c46430318513f5342f4ee3e8f91ca32ec4110199664b44eae",
+      "ed3f4e002626e77139c4393a78f61ac0bf78f622faa547c7bcf2ac60db05401e"
+    ],
+    "max_attempts": 128,
+    "seed": 1234,
+    "tensors_sha256": "b22551cf3087a9dbca92740533f2006377f3eb37ba8c9381d26a6a89b1924d84",
+    "training_patient_get_ids": [
+      "10",
+      "13",
+      "15",
+      "19",
+      "20",
+      "21",
+      "22",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "37",
+      "38",
+      "39"
+    ]
+  },
+  "scope": {
+    "bank_updates": 0,
+    "checkpoint_writes": 0,
+    "declared": "diagnostic inputs, not a patient-disjoint validation set; not usable for held-query hyperparameter selection",
+    "episode_source": "fold training patients only (2 per base class 1/3/4)",
+    "forwards": [
+      "bn_batch_stats_alp_train_pooling"
+    ],
+    "held_query_access": false,
+    "optimizer_steps": 0
+  }
+}

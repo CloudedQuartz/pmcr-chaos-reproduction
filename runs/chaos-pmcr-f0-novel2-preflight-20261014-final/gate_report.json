@@ -1,0 +1,662 @@
+{
+  "checkpoints": {
+    "resume": "runs/chaos-pmcr-f0-novel2-preflight-20261014-final/resume/checkpoint-00000005.pt",
+    "stage1": "runs/chaos-pmcr-f0-novel2-preflight-20261014-final/stage1/checkpoint-00000003.pt"
+  },
+  "completed_steps": 5,
+  "device_name": "Intel(R) Graphics [0x64a0]",
+  "device_requested": "xpu",
+  "device_resolved": "xpu",
+  "elapsed_seconds": 41.83486294999602,
+  "error": null,
+  "fold": 0,
+  "kind": "pmcr-five-step-xpu-catastrophe-gate",
+  "meaning": "five_step_xpu_gate",
+  "novel_class": 2,
+  "output_dir": "runs/chaos-pmcr-f0-novel2-preflight-20261014-final",
+  "peak_xpu_allocated_bytes": 1886599680,
+  "per_step": [
+    {
+      "bank_class_id": 3,
+      "bank_valid_rows": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crr_diagnostics": {
+        "num_classes": 4,
+        "num_query_nodes": 16,
+        "num_shots": 1,
+        "num_support_centroids": 10,
+        "num_valid_memory": 0,
+        "num_valid_nodes": 26
+      },
+      "encoder_aggregate": {
+        "grad_norm": 32.5424967056926,
+        "relative_update": 0.0005411666660388263
+      },
+      "feature_grad_norms": {
+        "query": 0.16019436717033386,
+        "support": 0.945469856262207
+      },
+      "flags_review_worthy": [],
+      "gate_diagnostics": {
+        "gate_entropy_mean": 3.196965217590332,
+        "gate_one_hot_column_fraction": 0.0,
+        "max_abs_message": 1.9901496171951294,
+        "num_memory_valid": 0,
+        "num_nodes": 46,
+        "num_support_valid": 10,
+        "num_valid_nodes": 26
+      },
+      "grad_failures": [],
+      "hard_stop": [],
+      "head_grad_norms": {
+        "crr.base_kernel": 0.5622713565826416,
+        "crr.channel_transform.weight": 0.00038158369716256857,
+        "crr.channel_weight": 0.006907873321324587,
+        "crr.graph_key.weight": 1.0317184205632657e-05,
+        "crr.graph_query.weight": 1.0313838174624834e-05,
+        "crr.graph_transform.weight": 1.3946393664809875e-05,
+        "crr.query_linear.weight": 0.0003508200461510569,
+        "crr.spatial_weight": 0.006907873321324587,
+        "pcm.k_joint.weight": 0.013875260949134827,
+        "pcm.k_query.weight": 0.00016535948088858277,
+        "pcm.k_support.weight": 0.00011310299305478111,
+        "pcm.q_joint.weight": 0.013567740097641945,
+        "pcm.q_query.weight": 0.00015492150851059705,
+        "pcm.q_support.weight": 0.0001139827654697001,
+        "pcm.v_joint.weight": 0.0007399111636914313,
+        "pcm.v_query.weight": 0.012602301314473152,
+        "pcm.v_support.weight": 0.013191892765462399
+      },
+      "head_relative_updates": {
+        "crr.base_kernel": 3.514551743865013e-05,
+        "crr.channel_transform.weight": 5.005710991099477e-07,
+        "crr.channel_weight": 0.00034120345440475893,
+        "crr.graph_key.weight": 5.000045187505723e-07,
+        "crr.graph_query.weight": 5.000045059776608e-07,
+        "crr.graph_transform.weight": 5.000055505844661e-07,
+        "crr.query_linear.weight": 5.226655621348522e-07,
+        "crr.spatial_weight": 0.0003313358541888696,
+        "pcm.k_joint.weight": 1.5841591734666347e-06,
+        "pcm.k_query.weight": 5.003447986519253e-07,
+        "pcm.k_support.weight": 5.000673597497194e-07,
+        "pcm.q_joint.weight": 1.55467087614021e-06,
+        "pcm.q_query.weight": 5.003078810271654e-07,
+        "pcm.q_support.weight": 5.000696262453217e-07,
+        "pcm.v_joint.weight": 5.063700761048322e-07,
+        "pcm.v_query.weight": 1.4580338111402608e-06,
+        "pcm.v_support.weight": 1.5116966838818674e-06
+      },
+      "kernel_diagnostics": {
+        "channel_branch_norm": 0.059198539704084396,
+        "kernel_entropy_mean": 2.19722318649292,
+        "kernel_one_hot_fraction": 0.0,
+        "spatial_branch_norm": 0.05562548339366913
+      },
+      "lr": 0.001,
+      "momentum": 0.9,
+      "pcm_diagnostics": {
+        "attention_raw_norm_joint": [
+          594.603515625
+        ],
+        "attention_raw_norm_query": [
+          11745.8466796875
+        ],
+        "attention_raw_norm_support": [
+          1111.7415771484375
+        ],
+        "effective_s": [
+          16
+        ],
+        "fg_count": [
+          64
+        ],
+        "loss_be": 6.117654323577881,
+        "mb_max": [
+          0.9974184632301331
+        ],
+        "mb_min": [
+          0.9945865273475647
+        ],
+        "num_shots": 1,
+        "numerics": "rms_cosine",
+        "rank": [
+          64
+        ],
+        "residual": [
+          2.2724270820617676e-07
+        ],
+        "svd_bases_requires_grad": [
+          false
+        ]
+      },
+      "step": 1,
+      "weight_decay": 0.0005
+    },
+    {
+      "bank_class_id": 2,
+      "bank_valid_rows": [
+        0,
+        0,
+        0,
+        5
+      ],
+      "crr_diagnostics": {
+        "num_classes": 4,
+        "num_query_nodes": 16,
+        "num_shots": 1,
+        "num_support_centroids": 10,
+        "num_valid_memory": 5,
+        "num_valid_nodes": 31
+      },
+      "encoder_aggregate": {
+        "grad_norm": 35.752242710042104,
+        "relative_update": 0.0007938406133324327
+      },
+      "feature_grad_norms": {
+        "query": 0.1400955617427826,
+        "support": 1.1031949520111084
+      },
+      "flags_review_worthy": [],
+      "gate_diagnostics": {
+        "gate_entropy_mean": 3.3568592071533203,
+        "gate_one_hot_column_fraction": 0.0,
+        "max_abs_message": 2.679287910461426,
+        "num_memory_valid": 5,
+        "num_nodes": 46,
+        "num_support_valid": 10,
+        "num_valid_nodes": 31
+      },
+      "grad_failures": [],
+      "hard_stop": [],
+      "head_grad_norms": {
+        "crr.base_kernel": 0.22716331481933594,
+        "crr.channel_transform.weight": 0.00017871933232527226,
+        "crr.channel_weight": 0.006023277062922716,
+        "crr.graph_key.weight": 2.7851972390635638e-06,
+        "crr.graph_query.weight": 2.906682766479207e-06,
+        "crr.graph_transform.weight": 4.204318884148961e-06,
+        "crr.query_linear.weight": 0.0002411955501884222,
+        "crr.spatial_weight": 0.006023361813277006,
+        "pcm.k_joint.weight": 0.009893659502267838,
+        "pcm.k_query.weight": 0.00019325852917972952,
+        "pcm.k_support.weight": 5.1074126531602815e-05,
+        "pcm.q_joint.weight": 0.01013699546456337,
+        "pcm.q_query.weight": 0.00017822315567173064,
+        "pcm.q_support.weight": 5.413130929809995e-05,
+        "pcm.v_joint.weight": 0.0004413153219502419,
+        "pcm.v_query.weight": 0.00898552592843771,
+        "pcm.v_support.weight": 0.010422961786389351
+      },
+      "head_relative_updates": {
+        "crr.base_kernel": 4.205082005008343e-05,
+        "crr.channel_transform.weight": 9.504684006234828e-07,
+        "crr.channel_weight": 0.0005080854910681839,
+        "crr.graph_key.weight": 9.500036908050607e-07,
+        "crr.graph_query.weight": 9.500037641408335e-07,
+        "crr.graph_transform.weight": 9.500044702770802e-07,
+        "crr.query_linear.weight": 9.685378700564654e-07,
+        "crr.spatial_weight": 0.0004933855533154432,
+        "pcm.k_joint.weight": 2.534634873165007e-06,
+        "pcm.k_query.weight": 9.50691539769537e-07,
+        "pcm.k_support.weight": 9.500062778571741e-07,
+        "pcm.q_joint.weight": 2.541426487756328e-06,
+        "pcm.q_query.weight": 9.506010156195626e-07,
+        "pcm.q_support.weight": 9.500120675555264e-07,
+        "pcm.v_joint.weight": 9.571707947339319e-07,
+        "pcm.v_query.weight": 2.3635248151843116e-06,
+        "pcm.v_support.weight": 2.4964459805872914e-06
+      },
+      "kernel_diagnostics": {
+        "channel_branch_norm": 0.07180847227573395,
+        "kernel_entropy_mean": 2.1972227096557617,
+        "kernel_one_hot_fraction": 0.0,
+        "spatial_branch_norm": 0.06625151634216309
+      },
+      "lr": 0.001,
+      "momentum": 0.9,
+      "pcm_diagnostics": {
+        "attention_raw_norm_joint": [
+          570.8224487304688
+        ],
+        "attention_raw_norm_query": [
+          12331.3115234375
+        ],
+        "attention_raw_norm_support": [
+          618.61376953125
+        ],
+        "effective_s": [
+          16
+        ],
+        "fg_count": [
+          37
+        ],
+        "loss_be": 5.038105010986328,
+        "mb_max": [
+          0.9982448816299438
+        ],
+        "mb_min": [
+          0.9962786436080933
+        ],
+        "num_shots": 1,
+        "numerics": "rms_cosine",
+        "rank": [
+          37
+        ],
+        "residual": [
+          3.0547380447387695e-07
+        ],
+        "svd_bases_requires_grad": [
+          false
+        ]
+      },
+      "step": 2,
+      "weight_decay": 0.0005
+    },
+    {
+      "bank_class_id": 0,
+      "bank_valid_rows": [
+        0,
+        0,
+        5,
+        5
+      ],
+      "crr_diagnostics": {
+        "num_classes": 4,
+        "num_query_nodes": 16,
+        "num_shots": 1,
+        "num_support_centroids": 6,
+        "num_valid_memory": 10,
+        "num_valid_nodes": 32
+      },
+      "encoder_aggregate": {
+        "grad_norm": 63.284812393523445,
+        "relative_update": 0.0012709655488127385
+      },
+      "feature_grad_norms": {
+        "query": 0.10868598520755768,
+        "support": 3.4348795413970947
+      },
+      "flags_review_worthy": [],
+      "gate_diagnostics": {
+        "gate_entropy_mean": 3.41538667678833,
+        "gate_one_hot_column_fraction": 0.0,
+        "max_abs_message": 2.538957357406616,
+        "num_memory_valid": 10,
+        "num_nodes": 46,
+        "num_support_valid": 6,
+        "num_valid_nodes": 32
+      },
+      "grad_failures": [],
+      "hard_stop": [],
+      "head_grad_norms": {
+        "crr.base_kernel": 1.3413493633270264,
+        "crr.channel_transform.weight": 0.0004960315418429673,
+        "crr.channel_weight": 0.02349739335477352,
+        "crr.graph_key.weight": 9.238668098987546e-06,
+        "crr.graph_query.weight": 9.38989433052484e-06,
+        "crr.graph_transform.weight": 6.337722425087122e-06,
+        "crr.query_linear.weight": 0.0011084991274401546,
+        "crr.spatial_weight": 0.02349761500954628,
+        "pcm.k_joint.weight": 0.002917828503996134,
+        "pcm.k_query.weight": 4.0613882447360083e-05,
+        "pcm.k_support.weight": 5.376194621931063e-06,
+        "pcm.q_joint.weight": 0.0033258870244026184,
+        "pcm.q_query.weight": 3.874935282510705e-05,
+        "pcm.q_support.weight": 5.430992132460233e-06,
+        "pcm.v_joint.weight": 5.7308803661726415e-05,
+        "pcm.v_query.weight": 0.002950597321614623,
+        "pcm.v_support.weight": 0.003008489264175296
+      },
+      "head_relative_updates": {
+        "crr.base_kernel": 9.349302722964768e-05,
+        "crr.channel_transform.weight": 1.355496195184212e-06,
+        "crr.channel_weight": 0.0011495472423612933,
+        "crr.graph_key.weight": 1.35500665461609e-06,
+        "crr.graph_query.weight": 1.3550066598333185e-06,
+        "crr.graph_transform.weight": 1.355006567712369e-06,
+        "crr.query_linear.weight": 1.4179728425791679e-06,
+        "crr.spatial_weight": 0.0011165581153327472,
+        "pcm.k_joint.weight": 2.422731729859063e-06,
+        "pcm.k_query.weight": 1.3553991355096315e-06,
+        "pcm.k_support.weight": 1.3549704128917158e-06,
+        "pcm.q_joint.weight": 2.419649957084061e-06,
+        "pcm.q_query.weight": 1.3553518459033809e-06,
+        "pcm.q_support.weight": 1.3549739208185705e-06,
+        "pcm.v_joint.weight": 1.359292199040745e-06,
+        "pcm.v_query.weight": 2.2375964611258083e-06,
+        "pcm.v_support.weight": 2.4353698649801234e-06
+      },
+      "kernel_diagnostics": {
+        "channel_branch_norm": 0.06873182207345963,
+        "kernel_entropy_mean": 2.197222948074341,
+        "kernel_one_hot_fraction": 0.0,
+        "spatial_branch_norm": 0.056947048753499985
+      },
+      "lr": 0.001,
+      "momentum": 0.9,
+      "pcm_diagnostics": {
+        "attention_raw_norm_joint": [
+          567.5206909179688
+        ],
+        "attention_raw_norm_query": [
+          12724.1689453125
+        ],
+        "attention_raw_norm_support": [
+          261.45721435546875
+        ],
+        "effective_s": [
+          15
+        ],
+        "fg_count": [
+          15
+        ],
+        "loss_be": 3.754058599472046,
+        "mb_max": [
+          0.9997662305831909
+        ],
+        "mb_min": [
+          0.9993388652801514
+        ],
+        "num_shots": 1,
+        "numerics": "rms_cosine",
+        "rank": [
+          15
+        ],
+        "residual": [
+          4.470348358154297e-07
+        ],
+        "svd_bases_requires_grad": [
+          false
+        ]
+      },
+      "step": 3,
+      "weight_decay": 0.0005
+    },
+    {
+      "bank_class_id": 2,
+      "bank_valid_rows": [
+        5,
+        0,
+        5,
+        5
+      ],
+      "crr_diagnostics": {
+        "num_classes": 4,
+        "num_query_nodes": 16,
+        "num_shots": 1,
+        "num_support_centroids": 10,
+        "num_valid_memory": 10,
+        "num_valid_nodes": 36
+      },
+      "encoder_aggregate": {
+        "grad_norm": 34.46828892397065,
+        "relative_update": 0.0012961064812073563
+      },
+      "feature_grad_norms": {
+        "query": 0.10424532741308212,
+        "support": 1.1422258615493774
+      },
+      "flags_review_worthy": [],
+      "gate_diagnostics": {
+        "gate_entropy_mean": 3.4991588592529297,
+        "gate_one_hot_column_fraction": 0.0,
+        "max_abs_message": 2.9261183738708496,
+        "num_memory_valid": 10,
+        "num_nodes": 46,
+        "num_support_valid": 10,
+        "num_valid_nodes": 36
+      },
+      "grad_failures": [],
+      "hard_stop": [],
+      "head_grad_norms": {
+        "crr.base_kernel": 0.2765367329120636,
+        "crr.channel_transform.weight": 0.00020609878993127495,
+        "crr.channel_weight": 0.009442174807190895,
+        "crr.graph_key.weight": 3.3301630537607707e-06,
+        "crr.graph_query.weight": 3.6352530514704995e-06,
+        "crr.graph_transform.weight": 3.148249788864632e-06,
+        "crr.query_linear.weight": 0.00023032678291201591,
+        "crr.spatial_weight": 0.009442390874028206,
+        "pcm.k_joint.weight": 0.009514996781945229,
+        "pcm.k_query.weight": 0.00016434800636488944,
+        "pcm.k_support.weight": 4.3114592699566856e-05,
+        "pcm.q_joint.weight": 0.009828928858041763,
+        "pcm.q_query.weight": 0.00015799600805621594,
+        "pcm.q_support.weight": 4.490163701120764e-05,
+        "pcm.v_joint.weight": 0.00039978083805181086,
+        "pcm.v_query.weight": 0.008841044269502163,
+        "pcm.v_support.weight": 0.01008389238268137
+      },
+      "head_relative_updates": {
+        "crr.base_kernel": 8.675236716039518e-05,
+        "crr.channel_transform.weight": 1.7200091842446721e-06,
+        "crr.channel_weight": 0.001097862246021144,
+        "crr.graph_key.weight": 1.719504524907604e-06,
+        "crr.graph_query.weight": 1.7195045539617213e-06,
+        "crr.graph_transform.weight": 1.719504559348168e-06,
+        "crr.query_linear.weight": 1.7539301030037283e-06,
+        "crr.spatial_weight": 0.0010665596214279908,
+        "pcm.k_joint.weight": 3.2804510797011183e-06,
+        "pcm.k_query.weight": 1.7199543856012664e-06,
+        "pcm.k_support.weight": 1.7194675309851467e-06,
+        "pcm.q_joint.weight": 3.311413209001885e-06,
+        "pcm.q_query.weight": 1.7198890848145541e-06,
+        "pcm.q_support.weight": 1.7194694957849143e-06,
+        "pcm.v_joint.weight": 1.725095709697826e-06,
+        "pcm.v_query.weight": 3.0664993227650144e-06,
+        "pcm.v_support.weight": 3.3365896159760078e-06
+      },
+      "kernel_diagnostics": {
+        "channel_branch_norm": 0.07362198084592819,
+        "kernel_entropy_mean": 2.1972227096557617,
+        "kernel_one_hot_fraction": 0.0,
+        "spatial_branch_norm": 0.06795404851436615
+      },
+      "lr": 0.001,
+      "momentum": 0.9,
+      "pcm_diagnostics": {
+        "attention_raw_norm_joint": [
+          574.6376342773438
+        ],
+        "attention_raw_norm_query": [
+          12217.990234375
+        ],
+        "attention_raw_norm_support": [
+          514.5816650390625
+        ],
+        "effective_s": [
+          16
+        ],
+        "fg_count": [
+          31
+        ],
+        "loss_be": 3.4559640884399414,
+        "mb_max": [
+          0.9982181787490845
+        ],
+        "mb_min": [
+          0.9959149360656738
+        ],
+        "num_shots": 1,
+        "numerics": "rms_cosine",
+        "rank": [
+          31
+        ],
+        "residual": [
+          2.682209014892578e-07
+        ],
+        "svd_bases_requires_grad": [
+          false
+        ]
+      },
+      "step": 4,
+      "weight_decay": 0.0005
+    },
+    {
+      "bank_class_id": 2,
+      "bank_valid_rows": [
+        5,
+        0,
+        5,
+        5
+      ],
+      "crr_diagnostics": {
+        "num_classes": 4,
+        "num_query_nodes": 16,
+        "num_shots": 1,
+        "num_support_centroids": 2,
+        "num_valid_memory": 10,
+        "num_valid_nodes": 28
+      },
+      "encoder_aggregate": {
+        "grad_norm": 23.042271805538075,
+        "relative_update": 0.001241181325495671
+      },
+      "feature_grad_norms": {
+        "query": 0.04167097806930542,
+        "support": 0.9189060926437378
+      },
+      "flags_review_worthy": [],
+      "gate_diagnostics": {
+        "gate_entropy_mean": 3.287315845489502,
+        "gate_one_hot_column_fraction": 0.0,
+        "max_abs_message": 2.2767300605773926,
+        "num_memory_valid": 10,
+        "num_nodes": 46,
+        "num_support_valid": 2,
+        "num_valid_nodes": 28
+      },
+      "grad_failures": [],
+      "hard_stop": [],
+      "head_grad_norms": {
+        "crr.base_kernel": 0.46357178688049316,
+        "crr.channel_transform.weight": 0.00023802938812877983,
+        "crr.channel_weight": 0.014663618057966232,
+        "crr.graph_key.weight": 3.16430009661417e-06,
+        "crr.graph_query.weight": 3.349611233716132e-06,
+        "crr.graph_transform.weight": 4.667518169299001e-06,
+        "crr.query_linear.weight": 0.00043351008207537234,
+        "crr.spatial_weight": 0.01466384343802929,
+        "pcm.k_joint.weight": 0.013566751964390278,
+        "pcm.k_query.weight": 0.0006366692832671106,
+        "pcm.k_support.weight": 6.939701415831223e-05,
+        "pcm.q_joint.weight": 0.013887072913348675,
+        "pcm.q_query.weight": 0.0006287519936449826,
+        "pcm.q_support.weight": 7.271421054610983e-05,
+        "pcm.v_joint.weight": 0.0005166182527318597,
+        "pcm.v_query.weight": 0.01259821280837059,
+        "pcm.v_support.weight": 0.014019866473972797
+      },
+      "head_relative_updates": {
+        "crr.base_kernel": 9.380868103860372e-05,
+        "crr.channel_transform.weight": 2.048173884225798e-06,
+        "crr.channel_weight": 0.0014535384840132107,
+        "crr.graph_key.weight": 2.0475577097531473e-06,
+        "crr.graph_query.weight": 2.04755760433175e-06,
+        "crr.graph_transform.weight": 2.0475578683844083e-06,
+        "crr.query_linear.weight": 2.0914401025017014e-06,
+        "crr.spatial_weight": 0.0014121770242956405,
+        "pcm.k_joint.weight": 4.339513276556572e-06,
+        "pcm.k_query.weight": 2.0499019427034254e-06,
+        "pcm.k_support.weight": 2.0474435772265784e-06,
+        "pcm.q_joint.weight": 4.40569993910788e-06,
+        "pcm.q_query.weight": 2.0497273004071124e-06,
+        "pcm.q_support.weight": 2.0474465496757657e-06,
+        "pcm.v_joint.weight": 2.0551279288415574e-06,
+        "pcm.v_query.weight": 4.115812575363626e-06,
+        "pcm.v_support.weight": 4.348587575100801e-06
+      },
+      "kernel_diagnostics": {
+        "channel_branch_norm": 0.052108559757471085,
+        "kernel_entropy_mean": 2.197223663330078,
+        "kernel_one_hot_fraction": 0.0,
+        "spatial_branch_norm": 0.047238804399967194
+      },
+      "lr": 0.001,
+      "momentum": 0.9,
+      "pcm_diagnostics": {
+        "attention_raw_norm_joint": [
+          200.65603637695312
+        ],
+        "attention_raw_norm_query": [
+          8883.5361328125
+        ],
+        "attention_raw_norm_support": [
+          98.78726196289062
+        ],
+        "effective_s": [
+          8
+        ],
+        "fg_count": [
+          8
+        ],
+        "loss_be": 1.6313786506652832,
+        "mb_max": [
+          0.9985638856887817
+        ],
+        "mb_min": [
+          0.9960397481918335
+        ],
+        "num_shots": 1,
+        "numerics": "rms_cosine",
+        "rank": [
+          8
+        ],
+        "residual": [
+          2.4586915969848633e-07
+        ],
+        "svd_bases_requires_grad": [
+          false
+        ]
+      },
+      "step": 5,
+      "weight_decay": 0.0005
+    }
+  ],
+  "processed": "data/chaos/processed",
+  "seed": 1234,
+  "setting": 1,
+  "source_sha256_after": "77d2612913ae4d2bfcba6b5dbe379d0c35b471feea8265e57b210f5765d0e779",
+  "source_sha256_before": "77d2612913ae4d2bfcba6b5dbe379d0c35b471feea8265e57b210f5765d0e779",
+  "source_sha256_unchanged": true,
+  "ssl_init": "runs/chaos-alp-f0-g0-10k-20261003-main-recovery/checkpoint-00010000.pt",
+  "state": "passed",
+  "steps_requested": 5,
+  "torch_version": "2.12.0+xpu",
+  "validation": {
+    "all_params_on_xpu": true,
+    "all_params_require_grad": true,
+    "bank_semantic_names": [
+      "liver",
+      "right_kidney",
+      "left_kidney",
+      "spleen"
+    ],
+    "bank_valid_rows": [
+      5,
+      0,
+      5,
+      5
+    ],
+    "channels": 256,
+    "checkpoint_resume": "runs/chaos-pmcr-f0-novel2-preflight-20261014-final/resume/checkpoint-00000005.pt",
+    "checkpoint_stage1": "runs/chaos-pmcr-f0-novel2-preflight-20261014-final/stage1/checkpoint-00000003.pt",
+    "completed_steps": 5,
+    "crr_private_generator": "not evaluated; only restored by production load_state_dict",
+    "encoder": "COCOResNet101Encoder",
+    "head_tensor_count": 17,
+    "novel_bank_row_valid": false,
+    "novel_bank_row_valid_count": 0,
+    "parameter_count": 44483452,
+    "resume_config_resume": "runs/chaos-pmcr-f0-novel2-preflight-20261014-final/stage1/checkpoint-00000003.pt",
+    "resume_global_step": 5,
+    "stage1_config_resume": null,
+    "stage1_global_step": 3,
+    "xpu_available": true
+  },
+  "xpu_available": true
+}

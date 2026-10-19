@@ -1,0 +1,145 @@
+{
+  "cases": {
+    "ssl_weighted_query_no_ignore": {
+      "checks": {
+        "actual_native_logits_and_targets_noncontiguous": true,
+        "actual_tensors_and_gradient_on_xpu_0": true,
+        "gradient_matches_independent_f64_oracle": true,
+        "gradient_relative_l2_within_limit": true,
+        "ignored_gradients_exactly_zero": true,
+        "inputs_target_and_weight_unchanged": true,
+        "no_gradient_accumulation": true,
+        "repeat_gradients_bitwise_exact": true,
+        "repeat_values_bitwise_exact": true,
+        "results_finite": true,
+        "value_matches_independent_f64_oracle": true
+      },
+      "gradient_absolute_max": 4.741606308977797e-10,
+      "gradient_relative_l2": 7.195665624052523e-08,
+      "ignore_index": null,
+      "ignored_pixels": 0,
+      "native_value": 1.7266340255737305,
+      "oracle_value": 1.7266339926561851,
+      "value_absolute_error": 3.291754535617031e-08,
+      "weight": [
+        0.05000000074505806,
+        1.0
+      ],
+      "weighted": true
+    },
+    "unweighted_alignment_ignore_mixed": {
+      "checks": {
+        "actual_native_logits_and_targets_noncontiguous": true,
+        "actual_tensors_and_gradient_on_xpu_0": true,
+        "gradient_matches_independent_f64_oracle": true,
+        "gradient_relative_l2_within_limit": true,
+        "ignored_gradients_exactly_zero": true,
+        "inputs_target_and_weight_unchanged": true,
+        "no_gradient_accumulation": true,
+        "repeat_gradients_bitwise_exact": true,
+        "repeat_values_bitwise_exact": true,
+        "results_finite": true,
+        "value_matches_independent_f64_oracle": true
+      },
+      "gradient_absolute_max": 3.405452671158965e-10,
+      "gradient_relative_l2": 6.828222877884753e-08,
+      "ignore_index": 255,
+      "ignored_pixels": 206,
+      "native_value": 1.743544101715088,
+      "oracle_value": 1.743544119852634,
+      "value_absolute_error": 1.813754613166907e-08,
+      "weight": null,
+      "weighted": false
+    }
+  },
+  "checks": {
+    "both_cases_passed": true,
+    "exactly_four_native_autograd_grad_calls": true,
+    "exactly_four_native_forwards": true,
+    "zero_backward_optimizer_dataset_model_checkpoint": true
+  },
+  "cleanup_errors": [],
+  "cpu_proof_report": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-composite-ce-v1/ssl_composite_ce_report.json",
+  "cpu_proof_validation": {
+    "accelerator_unused": true,
+    "production_hashes_match": true,
+    "proof_source_hashes_match": true,
+    "status_passed": true,
+    "test_errors_zero": true,
+    "test_failures_zero": true
+  },
+  "deadline_enforcement": "cooperative monotonic checks plus SIGALRM; no blocked-native-call preemption guarantee",
+  "device_properties": {
+    "name": "Intel(R) Graphics [0x64a0]",
+    "total_memory": "27173502976"
+  },
+  "elapsed_seconds": 2.4665790039944113,
+  "fixtures": {
+    "generator": "local torch.Generator; global RNG not consumed",
+    "ignored_pixels_case_b": 103,
+    "noncontiguous_logits_and_targets": true,
+    "seed": 20261014,
+    "shape": [
+      2,
+      2,
+      17,
+      19
+    ]
+  },
+  "kind": "strict-XPU-ssl-composite-binary-categorical-CE-operator-validation",
+  "maximum_new_bytes": 10485760,
+  "maximum_seconds": 60,
+  "new_artifact_scope": "native_report.json only; prior CPU proof files are pinned, not re-counted",
+  "new_artifacts": [],
+  "notes": [
+    "strict-mode native XPU operator probe only; gradients come from autograd.grad and no .grad ever accumulated",
+    "no production loss, model, data, optimizer or backward pass was executed"
+  ],
+  "operator_identity": {
+    "callable": "composite_binary_cross_entropy",
+    "contract_version": "ssl-composite-binary-categorical-ce-v1",
+    "ignore_index": 255,
+    "unweighted_denominator": "valid target pixel count",
+    "weighted_case_weight": [
+      0.05,
+      1.0
+    ],
+    "weighted_denominator": "sum of selected target weights over valid targets"
+  },
+  "oracle_gradient_calls": 2,
+  "repeats_per_case": 2,
+  "resource_counts": {
+    "autograd_grad_calls": 4,
+    "backward_calls": 0,
+    "checkpoint_writes": 0,
+    "dataset_reads": 0,
+    "forwards": 4,
+    "optimizer_steps": 0,
+    "real_model_forwards": 0
+  },
+  "restoration": {
+    "device_synchronized": true,
+    "execution_flags": true,
+    "rng": true
+  },
+  "source_sha256": {
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/losses.py": "16d5f9b270980a6ffa489f088bd607a4d85b1c39f46ba07f3e75daff606efd40",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/model.py": "46123dc74326eac017a6cee8473676c7bf9ba5ef395099f0f136de38a1e74100",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/train.py": "0ea0593164ba25ebd4592290202a012b818505338670803b0089f063cac8573c",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-composite-ce-v1/binary_ce.py": "6ad30b62ec4dc6355d00714dafaddf467b423480a076ad8059307e0e8f672410",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-composite-ce-v1/run_xpu.py": "19527aee319dc587ac697a3dd0036d74d754433d96a75d61cdaeb56622a99088",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-composite-ce-v1/ssl_composite_ce_report.json": "ae87efa04939c810caf526f0255c6ef9fd7733663a4e2db113f29142283e5155",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-ssl-composite-ce-v1/test_binary_ce.py": "2482e5117f327b20d1d5be2478b213dc1a07573e920281a1cad4c465f55e683e",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v6-strict/run.py": "1759a90f01af66cd2e452e7ae00d415342eb5152d10d765a5f0b3f17a7d58fb7"
+  },
+  "sources_unchanged": true,
+  "status": "passed_strict_xpu_ssl_composite_ce_operator",
+  "thresholds": {
+    "gradient_relative_l2_max": 1e-06,
+    "repeat_loss_and_gradient": "bitwise exact via .contiguous().view(torch.int32)",
+    "value_gradient_atol": 1e-06,
+    "value_gradient_rtol": 1e-05
+  },
+  "torch_version": "2.12.0+xpu",
+  "torch_xpu_version": "20250302"
+}

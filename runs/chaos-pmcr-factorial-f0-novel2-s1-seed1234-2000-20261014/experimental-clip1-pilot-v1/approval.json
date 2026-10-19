@@ -1,0 +1,25 @@
+{
+  "status": "implementation_and_single_gated_experiment_approved",
+  "proposal": "../continuation-proposal-v1/proposal.md",
+  "proposal_sha256": "dd151c0d300190aab026645679a39d8862fb4b518fb766b3f070f16b4862eb45",
+  "user_instruction": "implement. do not stop or ask for approval again. continue until done. dont send author email. review the existing one thoroughly and youll figure out something i am sure",
+  "scope": {
+    "method_label": "experimental stabilization, not recovered author code",
+    "arms": ["001", "111"],
+    "logical_pilot_steps_per_arm": 100,
+    "physical_replay_steps_per_arm": 8,
+    "maximum_physical_optimizer_updates": 216,
+    "maximum_accelerator_seconds": 1800,
+    "maximum_new_artifact_bytes": 4294967296,
+    "held_query_access": false,
+    "external_email_sending": false
+  },
+  "constraints": [
+    "keep full architecture and the frozen N/init/raw-math/loss/data/seed conventions",
+    "only new optimization intervention is stable global gradient-L2 clipping at 1 before existing SGD decay and momentum",
+    "guard actual proposed momentum/decay-inclusive step; keep all other approved gates",
+    "archive sources before targeted edits; preserve old code modes, checkpoints, data and failed attempts",
+    "main-owned sequential XPU only, no helper GPU jobs or CPU fallback",
+    "stop on any gate failure, interruption, runtime or storage limit; no automatic resume, advancement or alternative numerical sweep"
+  ]
+}

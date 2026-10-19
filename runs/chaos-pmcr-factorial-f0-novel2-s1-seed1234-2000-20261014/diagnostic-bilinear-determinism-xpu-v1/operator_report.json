@@ -1,0 +1,81 @@
+{
+  "autograd_grad_calls": 6,
+  "backward_accumulations": 0,
+  "cleanup_errors": [],
+  "dataset_reads": 0,
+  "detached_reference_or_other_method_variant": false,
+  "deterministic": {
+    "enabled": true,
+    "repeat_comparisons": [
+      {
+        "absolute_l2": 0.0,
+        "exact": true,
+        "max_absolute": 0.0,
+        "old_elementwise_bound_pass": true,
+        "relative_l2": 0.0
+      },
+      {
+        "absolute_l2": 0.0,
+        "exact": true,
+        "max_absolute": 0.0,
+        "old_elementwise_bound_pass": true,
+        "relative_l2": 0.0
+      }
+    ],
+    "warn_only": false
+  },
+  "elapsed_seconds": 2.2296441759990557,
+  "error": "RuntimeError: mode probe changed fixed forward/input values",
+  "forward_bitwise_unchanged": false,
+  "forwards": 2,
+  "gradient_cross_mode": {
+    "absolute_l2": 7.843367631170168e-05,
+    "exact": false,
+    "max_absolute": 9.5367431640625e-06,
+    "old_elementwise_bound_pass": false,
+    "relative_l2": 3.240499914926751e-07
+  },
+  "input_and_cotangent_unchanged": true,
+  "input_shape": [
+    1,
+    2,
+    32,
+    32
+  ],
+  "kind": "single-synthetic-bilinear-XPU-determinism-probe",
+  "maximum_artifact_bytes": 10485760,
+  "maximum_seconds": 60,
+  "mode_restored": true,
+  "native_default": {
+    "enabled": false,
+    "repeat_comparisons": [
+      {
+        "absolute_l2": 0.0,
+        "exact": true,
+        "max_absolute": 0.0,
+        "old_elementwise_bound_pass": true,
+        "relative_l2": 0.0
+      },
+      {
+        "absolute_l2": 0.0,
+        "exact": true,
+        "max_absolute": 0.0,
+        "old_elementwise_bound_pass": true,
+        "relative_l2": 0.0
+      }
+    ],
+    "warn_only": false
+  },
+  "no_gradient_accumulation": true,
+  "optimizer_steps": 0,
+  "output_shape": [
+    1,
+    2,
+    256,
+    256
+  ],
+  "real_model_forwards": 0,
+  "rng_restored": true,
+  "seed": 12345,
+  "status": "aborted_operator_probe"
+}

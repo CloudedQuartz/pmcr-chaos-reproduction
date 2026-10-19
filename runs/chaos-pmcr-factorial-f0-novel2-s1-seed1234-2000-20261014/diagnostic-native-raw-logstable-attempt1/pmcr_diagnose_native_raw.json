@@ -1,0 +1,241 @@
+{
+  "arithmetic_fix": {
+    "epsilon": 0.1,
+    "global_cost_gauge_only": true,
+    "iterations": 100,
+    "live_log_softmax_marginals": true,
+    "original_unshifted_similarity_in_loss": true,
+    "source_delta": {
+      "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/diagnose.py": {
+        "after": "85ab919e27cac03722c6c58ce764165b1d776d6e4fe05acc605405082fa690cc",
+        "before": "fd3b812ad5470cc6c4a9b4e15f35f6ce364c100e365ad803f95da7c1e5fea5f8"
+      },
+      "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/pcm.py": {
+        "after": "834c5b0a948c578f020986c68dec438719d07d89b99273059520500f483fcdbf",
+        "before": "3b8cbede919217d640d38f4196e893b2ec4629677cba02bcce8b18d355f97f03"
+      }
+    },
+    "tolerance": 0.001
+  },
+  "baseline_raw_report": {
+    "path": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-native-raw-20261015-attempt1/pmcr_diagnose_native_raw.json",
+    "sha256": "b0008848b6a27f48ef0b243e66faee9f42bf1904b7c6ca3c4ea8006274c32938"
+  },
+  "checkpoint": {
+    "path": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/cell-101/checkpoint-00000000.pt",
+    "provenance": {
+      "arm": "pcm",
+      "seed": 1234,
+      "source_sha256": "77d2612913ae4d2bfcba6b5dbe379d0c35b471feea8265e57b210f5765d0e779",
+      "step": 0,
+      "training_episode_stream_sha256": "125bc0114ad366fa90eab4e9efe35f8780f93d6a7e4c41840d78434b297a510d"
+    },
+    "sha256": "7beed460b100eb93ee42364877818dc1bda1b53fcf3af022f00b5006d71ae767"
+  },
+  "checks": {
+    "all_episode_state_invariants": true,
+    "baseline_raw_report_unchanged": true,
+    "checkpoint_sha256_unchanged": true,
+    "episode_tensors_unchanged": true,
+    "exactly_one_forward": true,
+    "held_volume_get_absent": true,
+    "manifest_sha256_unchanged": true,
+    "native_history_unchanged": true,
+    "source_sha256_unchanged": true,
+    "spec_sha256_unchanged": true
+  },
+  "episode_tensors_sha256": "b22551cf3087a9dbca92740533f2006377f3eb37ba8c9381d26a6a89b1924d84",
+  "episodes": [
+    {
+      "checks": {
+        "global_rng_unchanged_and_restored": true,
+        "no_parameter_grad_accumulation": true,
+        "numerics_attribute_restored": true,
+        "parameter_versions_unchanged": true,
+        "persistent_model_state_unchanged": true,
+        "solver_attribute_restored": true,
+        "training_flags_restored": true
+      },
+      "class_id": 4,
+      "fingerprint": "70aff99ad8d2866550ce40ebf2f108a93501b330433e992d4f1ab912392d5355",
+      "gradient_nonfinite_counts": {
+        "encoder": 0,
+        "pcm_heads": 0
+      },
+      "hypothetical_fresh_sgd": {
+        "all": {
+          "gradient_l2": 1.7429298161973138e+16,
+          "hypothetical_update_l2": 17429298161973.139,
+          "parameter_l2": 66.20647263789742,
+          "relative_update": 263256709918.6672,
+          "unsafe": true
+        },
+        "encoder": {
+          "gradient_l2": 1.5817933298314378e+16,
+          "hypothetical_update_l2": 15817933298314.379,
+          "parameter_l2": 60.133982883856525,
+          "relative_update": 263044829890.36862,
+          "unsafe": true
+        },
+        "pcm_heads": {
+          "gradient_l2": 7319385533392147.0,
+          "hypothetical_update_l2": 7319385533392.147,
+          "parameter_l2": 27.698395480091065,
+          "relative_update": 264253051721.1058,
+          "unsafe": true
+        }
+      },
+      "losses": {
+        "dice": 0.018743515014648438,
+        "pcm": 1220316709781504.0,
+        "segmentation": 0.013192452490329742,
+        "total": 610158354890752.0
+      },
+      "metrics": {
+        "cross_entropy_over_classes": 0.013192452490329742,
+        "dice": 0.8436490181456624,
+        "fn": 13,
+        "fp": 616,
+        "global_soft_dice": 0.018743515014648438,
+        "mean_p_fg_background": 0.018320564180612564,
+        "mean_p_fg_foreground": 0.965471088886261,
+        "precision": 0.7336792044963251,
+        "predicted_fg_fraction": 0.0352935791015625,
+        "recall": 0.9923976608187135,
+        "target_fg_fraction": 0.026092529296875,
+        "tp": 1697
+      },
+      "provenance": {
+        "class_id": 4,
+        "query_area": 1710,
+        "query_patient_id": "33",
+        "query_slice": 19,
+        "support_area": 2902,
+        "support_areas": [
+          2902
+        ],
+        "support_patient_id": "21",
+        "support_patient_ids": [
+          "21"
+        ],
+        "support_slice": 22,
+        "support_slices": [
+          22
+        ]
+      },
+      "solver": {
+        "col": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 1.0,
+          "min": 0.0,
+          "requires_grad": true,
+          "shape": [
+            16
+          ],
+          "sum": 1.0,
+          "zero_count": 15
+        },
+        "combined_marginal_l1": 0.0,
+        "cost": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": -34934812.0,
+          "min": -34934964.0,
+          "requires_grad": true,
+          "shape": [
+            16,
+            16
+          ],
+          "sum": -8943336448.0,
+          "zero_count": 0
+        },
+        "log_col": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 0.0,
+          "min": -175.4530029296875,
+          "requires_grad": true,
+          "shape": [
+            16
+          ],
+          "sum": -2076.685791015625,
+          "zero_count": 1
+        },
+        "log_row": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 0.0,
+          "min": -113.70105743408203,
+          "requires_grad": true,
+          "shape": [
+            16
+          ],
+          "sum": -1670.7086181640625,
+          "zero_count": 1
+        },
+        "row": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 1.0,
+          "min": 0.0,
+          "requires_grad": true,
+          "shape": [
+            16
+          ],
+          "sum": 1.0,
+          "zero_count": 14
+        },
+        "transport": {
+          "device": "xpu:0",
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 1.0,
+          "min": 0.0,
+          "requires_grad": true,
+          "shape": [
+            16,
+            16
+          ],
+          "sum": 1.0,
+          "zero_count": 254
+        }
+      },
+      "status": "stopped_unsafe_update"
+    }
+  ],
+  "kind": "native-raw-logstable-zero-update-diagnostic",
+  "limits": "Raw remains diagnostic-only. Same chosen marginal function, detached SVD and initialization; no safe-training or causality claim.",
+  "scope": {
+    "bank_updates": 0,
+    "checkpoint_writes": 0,
+    "forwards": 1,
+    "held_query_access": false,
+    "optimizer_steps": 0
+  },
+  "source_sha256": {
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/__main__.py": "0f1ee59a7192dc2e219d64549beaba75e7502f5aab768a5489a73f68dcd2b0a6",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/ablation_model.py": "e3cb916834049e2c88b68064c6d0e94de40f7db833f5526762a037dd7cd3bafe",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/augment.py": "380a9bc5cca7be6b67b88a3424eab40045d57f7118abd9d3a27892b2f5291447",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/crr.py": "411ebd32f313f38f32668e843ec7f70cb247180d07ffd77bb0e3d6e2b6c7601e",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/data.py": "046da8ce64033338cff37ca2b4de71ae28e3e95198f33d97b88ce2912691cade",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/diagnose.py": "85ab919e27cac03722c6c58ce764165b1d776d6e4fe05acc605405082fa690cc",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/diagnose_history.py": "a00cbcda008b1898f30337f1ca9d11ef30e069312062e340c6ecae0b2ae0c356",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/episodes.py": "c938cfc7c9338b989d5a3e87d3f8ddbf0e0cb3e2745c1c8af0bd741b987a7bc7",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/fit.py": "f48c09b0e486b9f54453aca1290369527c9375cb816972e1f1f8b65ef2482cd3",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/losses.py": "758da4c25bacf1fa7e1a76742f4937070b21ee173ea228631b76e53a3fcabcad",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/model.py": "46123dc74326eac017a6cee8473676c7bf9ba5ef395099f0f136de38a1e74100",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/pcm.py": "834c5b0a948c578f020986c68dec438719d07d89b99273059520500f483fcdbf",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/protocol.py": "f7c0a0a730d0ec19e7a54689b848b7e253dfd1ba55164b091ad66d478f3ee714",
+    "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/train.py": "0ea0593164ba25ebd4592290202a012b818505338670803b0089f063cac8573c",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-native-raw-20261015-attempt1/pmcr_diagnose_native_raw.json": "b0008848b6a27f48ef0b243e66faee9f42bf1904b7c6ca3c4ea8006274c32938",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-native-raw-20261015-attempt1/run.py": "de8f496aa4000be915bd35c724936dced0efdb8b4412a15eb901d1d6a3cd6ecb",
+    "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-native-raw-logstable-attempt1/run.py": "52eb8abe4005b1c2569b3cf034cbe826a072e5226e8fc772e4cf66497309c4e0"
+  },
+  "status": "stopped_unsafe_update"
+}

@@ -1,0 +1,25 @@
+{
+  "available_memory_before_bytes": 21304979456,
+  "cleanup_errors": [],
+  "cpu_global_rng_restored": true,
+  "device": "cpu",
+  "elapsed_seconds": 48.18656550899959,
+  "episode_fingerprint": "31c3384b01ae5a6ca15d5ac443a2e1fe42e46d0509aaf3697eb83557db7033dd",
+  "episode_tensors_sha256": "b22551cf3087a9dbca92740533f2006377f3eb37ba8c9381d26a6a89b1924d84",
+  "error": "RuntimeError: BE decomposition additivity failed: ['groups[pcm_heads].gradient_additivity']",
+  "exact_initial_state_matched": true,
+  "interpretation": "CPU-local attribution, not a native-XPU reproduction or a method repair",
+  "kind": "failed-case-explicit-cpu-parity-v1",
+  "legacy_initial_checkpoint_sha256_observed": "6cbb7a1d9759ed0353d6e5b221efaf439ad971c68819f7dae338ec08b98bfa1e",
+  "limits": {
+    "deadline": "SIGALRM plus cooperative checks; no C-kernel preemption",
+    "new_artifact_bytes": 1073741824,
+    "seconds": 120
+  },
+  "pid": 35647,
+  "probe_source_sha256": "73762d0f514a82ad02b3ce8df2a311e42747087a27640d78144105a5a12dc7bb",
+  "real_forward_calls": 1,
+  "real_optimizer_calls": 0,
+  "rng_scope": "Python/NumPy/CPU torch plus model private RNG; no accelerator state queried",
+  "status": "aborted_cpu_attribution"
+}

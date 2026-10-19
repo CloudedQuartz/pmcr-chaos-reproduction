@@ -1,0 +1,76 @@
+{
+  "be_decomposition": null,
+  "checks": {
+    "model_state_unchanged": true,
+    "modes_restored": true,
+    "no_grad_accumulation": true,
+    "parameter_versions_unchanged": true,
+    "rng_unchanged_and_restored": true
+  },
+  "class_id": 4,
+  "cleanup_errors": [],
+  "clipping": {
+    "applied_norm": 0.9707325188719156,
+    "clip_factor": 1.0,
+    "clipped": false,
+    "gradient_tensors": 313,
+    "nonzero_gradient_tensors": 313,
+    "raw_norm": 0.9707324920141502
+  },
+  "features": {
+    "query_features": {
+      "mean_l2": 3.3894968032836914,
+      "rms": 0.21856114268302917
+    },
+    "support_features": {
+      "mean_l2": 3.4665870666503906,
+      "rms": 0.22275350987911224
+    }
+  },
+  "fingerprint": "70aff99ad8d2866550ce40ebf2f108a93501b330433e992d4f1ab912392d5355",
+  "foreground_direction": {
+    "policy": "record only; separately authorized v2 experiment",
+    "reversal": false,
+    "segmentation": 9.487981796264648,
+    "total": 9.487981796264648
+  },
+  "losses": {
+    "dice": 0.018743515014648438,
+    "pcm": null,
+    "segmentation": 0.013192452490329742,
+    "total": 0.03193596750497818
+  },
+  "metrics": {
+    "cross_entropy_over_classes": 0.013192452490329742,
+    "dice": 0.8436490181456624,
+    "fn": 13,
+    "fp": 616,
+    "global_soft_dice": 0.018743515014648438,
+    "mean_p_fg_background": 0.018320564180612564,
+    "mean_p_fg_foreground": 0.965471088886261,
+    "precision": 0.7336792044963251,
+    "predicted_fg_fraction": 0.0352935791015625,
+    "recall": 0.9923976608187135,
+    "target_fg_fraction": 0.026092529296875,
+    "tp": 1697
+  },
+  "proposed_sgd": {
+    "groups": {
+      "all": {
+        "parameter_l2": 60.13398276150316,
+        "passed": true,
+        "proposed_update_l2": 0.0009712064661906837,
+        "relative_update": 1.6150709159620722e-05
+      },
+      "encoder": {
+        "parameter_l2": 60.13398276150316,
+        "passed": true,
+        "proposed_update_l2": 0.0009712064661906837,
+        "relative_update": 1.6150709159620722e-05
+      }
+    },
+    "max_relative_update": 0.1,
+    "offenders": [],
+    "passed": true
+  }
+}

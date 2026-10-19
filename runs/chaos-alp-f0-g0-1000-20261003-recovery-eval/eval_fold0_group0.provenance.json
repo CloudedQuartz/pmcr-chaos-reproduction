@@ -1,0 +1,594 @@
+{
+  "validation_status": "invalid: metadata extraction and class-key errors; non-authoritative",
+  "replacement_record": "eval_fold0_group0.verified-provenance.json",
+  "schema_version": "1.0",
+  "kind": "post_hoc_provenance_record",
+  "disclaimer": "Post-hoc artifact + execution record reconstructed offline from manifest, checkpoint payload, and eval artifact. NOT a cryptographic runtime attestation.",
+  "known_reporting_gap": "eval.coco_sha256=null and eval.weights_path=null reflect known architecture-only reconstruction path + strict state-restore reporting gap (no raw COCO digest persisted at eval time; weights_path not serialized into the eval JSON).",
+  "run": {
+    "fold": 0,
+    "group": 0,
+    "setting": 1,
+    "seed": 1234,
+    "source_preprocess_recipe": "preprocess.SOURCE_RECIPE",
+    "source_preprocess_recipe_path": "pmcr/reproduction/preprocess.py",
+    "source_preprocess_recipe_sha256": "f2206a80cbf629450e1a2133824ff5f2ca9e0838f3a5646c70c6d2cef82aee77"
+  },
+  "checkpoint": {
+    "path": "runs/chaos-alp-f0-g0-1000-20261003-recovery/checkpoint-00001000.pt",
+    "absolute_path": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-1000-20261003-recovery/checkpoint-00001000.pt",
+    "sha256": "ce5250014115fd2bf1730e57b2325898d762ff9b46c55db2f74bbaec949334c0",
+    "size_bytes": 344949735,
+    "loader": "torch.load(map_location=cpu, weights_only=True, mmap=True)",
+    "payload_metadata_only": {
+      "type": "dict",
+      "n_keys": 16,
+      "top_level_keys": [
+        "classes",
+        "coco_sha256",
+        "config",
+        "controller_rng",
+        "dataset_manifest_sha256",
+        "device",
+        "format",
+        "global_step",
+        "model",
+        "optimizer",
+        "rng",
+        "scheduler_last_epoch",
+        "scheduler_recipe",
+        "seed",
+        "split",
+        "torch_version"
+      ],
+      "global_step": 1000,
+      "lr": null,
+      "seed": 1234,
+      "fold": null,
+      "group": null,
+      "held_out_classes": null,
+      "train_classes": null,
+      "support_id": null,
+      "query_ids": null,
+      "support_slices": null,
+      "coco_digest": "586e9e4e203fcbf17e1ad45533d8d33ab133fc762bf03101c5dd743995c08c0d",
+      "device": "xpu"
+    }
+  },
+  "dataset": {
+    "coco_dataset_manifest_path": "data/chaos/processed/manifest.json",
+    "coco_dataset_manifest_sha256": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4",
+    "checkpoint_payload_coco_digest": "586e9e4e203fcbf17e1ad45533d8d33ab133fc762bf03101c5dd743995c08c0d",
+    "match": false
+  },
+  "manifests": {
+    "recovery_run_manifest_path": "runs/chaos-alp-f0-g0-1000-20261003-recovery/manifest.json",
+    "recovery_run_manifest_sha256": "760ed21bb1e18d27cd724d6ff7ba1791e20aa6abe528cd77a000647fabfdbb44",
+    "pilot_run_manifest_path": "runs/chaos-alp-f0-g0-pilot-20261002/manifest.json",
+    "pilot_run_manifest_sha256": "e9fe0502209aa5d498fd87bcb8817c57320279eaf0efaa4cb4583fee5f8af0f3"
+  },
+  "evaluation_artifact": {
+    "target_eval_path": "runs/chaos-alp-f0-g0-1000-20261003-recovery-eval/eval_fold0_group0.json",
+    "target_eval_sha256": "e017cde3d2516df817c1b164eef42eb2e542beb8807ccd43fa0061646cf2eb95",
+    "prior_eval_path": "runs/chaos-alp-f0-g0-pilot-20261002-eval/eval_fold0_group0.json",
+    "prior_eval_sha256": "6f9715c6f35a437f39759613c46e08d1b166ad7b0139a10da51da6e7f388b04e"
+  },
+  "execution_record": {
+    "actual_cli_command": ".venv-xpu212/bin/python -m pmcr.reproduction evaluate --processed data/chaos/processed --checkpoint runs/chaos-alp-f0-g0-1000-20261003-recovery/checkpoint-00001000.pt --output-dir runs/chaos-alp-f0-g0-1000-20261003-recovery-eval --device xpu",
+    "log_path": "/tmp/pi-bg-tasks/bash-8nan2trj.log"
+  },
+  "split_validation": {
+    "fold": {
+      "target": 0,
+      "prior": 0,
+      "recovery_man": null,
+      "pilot_man": null,
+      "ckpt": null,
+      "match": false
+    },
+    "group": {
+      "target": 0,
+      "prior": 0,
+      "recovery_man": null,
+      "pilot_man": null,
+      "ckpt": null,
+      "match": false
+    },
+    "held_out_classes": {
+      "target": [
+        2,
+        3
+      ],
+      "prior": [
+        2,
+        3
+      ],
+      "match": true
+    },
+    "query_ids": {
+      "target": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "prior": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "match": true
+    },
+    "support_id_8": {
+      "target": "8",
+      "prior": "8",
+      "match": true
+    },
+    "support_slices_per_class_3": {
+      "target": {
+        "2": [
+          5,
+          11,
+          17
+        ],
+        "3": [
+          6,
+          12,
+          18
+        ]
+      },
+      "prior": {
+        "2": [
+          5,
+          11,
+          17
+        ],
+        "3": [
+          6,
+          12,
+          18
+        ]
+      },
+      "match": true,
+      "counts": {
+        "2": 3,
+        "3": 3
+      }
+    },
+    "train_classes": {
+      "target": [
+        1,
+        4
+      ],
+      "prior": [
+        1,
+        4
+      ],
+      "match": true
+    },
+    "n_cases": {
+      "target": 8,
+      "prior": 8
+    }
+  },
+  "metrics": {
+    "current_run_1000": {
+      "roi_volume_dice_mean": 0.571274528087004,
+      "per_organ": {
+        "2": 0.44878723038974017,
+        "3": 0.6937618257842677
+      },
+      "macro_per_organ": {
+        "null": 0.5712745280870039
+      },
+      "per_case": [
+        {
+          "idx": 0,
+          "class": null,
+          "slices": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "tp": 11972,
+          "fp": 20432,
+          "fn": 6145,
+          "dice": 0.4739415292650581
+        },
+        {
+          "idx": 1,
+          "class": null,
+          "slices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "tp": 8116,
+          "fp": 28668,
+          "fn": 7082,
+          "dice": 0.3122619368242853
+        },
+        {
+          "idx": 2,
+          "class": null,
+          "slices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "tp": 9472,
+          "fp": 21296,
+          "fn": 6641,
+          "dice": 0.4040869435378938
+        },
+        {
+          "idx": 3,
+          "class": null,
+          "slices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "tp": 12686,
+          "fp": 14389,
+          "fn": 2186,
+          "dice": 0.6048585119317234
+        },
+        {
+          "idx": 4,
+          "class": null,
+          "slices": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "tp": 17402,
+          "fp": 14381,
+          "fn": 579,
+          "dice": 0.6993810786914235
+        },
+        {
+          "idx": 5,
+          "class": null,
+          "slices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "tp": 14578,
+          "fp": 15718,
+          "fn": 753,
+          "dice": 0.6390076051460758
+        },
+        {
+          "idx": 6,
+          "class": null,
+          "slices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "tp": 14195,
+          "fp": 10560,
+          "fn": 1881,
+          "dice": 0.695305037838897
+        },
+        {
+          "idx": 7,
+          "class": null,
+          "slices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "tp": 16891,
+          "fp": 10761,
+          "fn": 1025,
+          "dice": 0.7413535814606742
+        }
+      ]
+    },
+    "prior_pilot_100": {
+      "roi_volume_dice_mean": 0.27811759591010454,
+      "per_organ": {
+        "2": 0.26809123531487655,
+        "3": 0.28814395650533253
+      },
+      "macro_per_organ": {
+        "null": 0.27811759591010454
+      },
+      "per_case": [
+        {
+          "idx": 0,
+          "class": null,
+          "slices": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "tp": 8410,
+          "fp": 44610,
+          "fn": 9707,
+          "dice": 0.2364451691805952
+        },
+        {
+          "idx": 1,
+          "class": null,
+          "slices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "tp": 9347,
+          "fp": 48102,
+          "fn": 5851,
+          "dice": 0.2573265241510317
+        },
+        {
+          "idx": 2,
+          "class": null,
+          "slices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "tp": 5640,
+          "fp": 59813,
+          "fn": 10473,
+          "dice": 0.13829291616604958
+        },
+        {
+          "idx": 3,
+          "class": null,
+          "slices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "tp": 12608,
+          "fp": 29790,
+          "fn": 2264,
+          "dice": 0.4403003317618299
+        },
+        {
+          "idx": 4,
+          "class": null,
+          "slices": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "tp": 14772,
+          "fp": 64119,
+          "fn": 3209,
+          "dice": 0.3049797671153687
+        },
+        {
+          "idx": 5,
+          "class": null,
+          "slices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "tp": 12387,
+          "fp": 60426,
+          "fn": 2944,
+          "dice": 0.2810628063169359
+        },
+        {
+          "idx": 6,
+          "class": null,
+          "slices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "tp": 10684,
+          "fp": 54957,
+          "fn": 5392,
+          "dice": 0.2614878177123487
+        },
+        {
+          "idx": 7,
+          "class": null,
+          "slices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "tp": 17624,
+          "fp": 80010,
+          "fn": 292,
+          "dice": 0.3050454348766768
+        }
+      ]
+    },
+    "delta_absolute_pp": {
+      "mean": 29.31569321768994,
+      "per_organ_pp": {
+        "2": 18.069599507486362,
+        "3": 40.561786927893515
+      }
+    }
+  },
+  "perf_record_note": "benchmark.json raw resume `1k/181.29s` reports step-rate as if 1000 steps over 181.29s ~ 5.516 steps/s, but only 250 new steps were actually executed in the recovery phase (250/181.29 ~ 1.379 steps/s). NOT propagated as canonical perf.",
+  "source_modified": false
+}

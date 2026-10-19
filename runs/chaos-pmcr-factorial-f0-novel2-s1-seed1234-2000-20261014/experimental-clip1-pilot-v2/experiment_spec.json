@@ -1,0 +1,30 @@
+{
+  "kind": "matched-clip1-diagnostic-v2",
+  "recipe": "experimental-raw-cos-marginal-fanin-clip1-v1",
+  "method_status": "disclosed reconstruction, not recovered author code",
+  "common": {
+    "fold": 0,
+    "novel_class": 2,
+    "setting": 1,
+    "seed": 1234,
+    "shots": 1,
+    "processed": "data/chaos/processed",
+    "ssl_init": "runs/chaos-alp-f0-g0-10k-20261003-main-recovery/checkpoint-00010000.pt",
+    "ssl_sha256": "77d2612913ae4d2bfcba6b5dbe379d0c35b471feea8265e57b210f5765d0e779",
+    "manifest_sha256": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4",
+    "six_training_episode_tensor_sha256": "b22551cf3087a9dbca92740533f2006377f3eb37ba8c9381d26a6a89b1924d84",
+    "failed_case_fingerprint": "31c3384b01ae5a6ca15d5ac443a2e1fe42e46d0509aaf3697eb83557db7033dd"
+  },
+  "architecture": "full trainable COCO ResNet101, OS8/C256, PCM S16/H1/nine projections, full CRR semantic bank/reasoning/adaptive kernels; baseline disables heads by existing arm contract",
+  "loss": {"segmentation": "cross entropy divided by 2", "pcm_weight": 0.5, "dice_weight": 1.0},
+  "optimizer": {"name": "SGD", "lr": 0.001, "momentum": 0.9, "weight_decay": 0.0005, "clip_global_l2": 1.0, "proposed_relative_update_max": 0.1, "step_size": 1000, "gamma": 0.95},
+  "phases": [
+    "native zero-update failed-case decomposition investigation; stop unless any additivity rejection is resolved or rigorously adjudicated at unchanged thresholds",
+    "six frozen training-only read-only gates per arm; foreground conflict logged, all other guards retained",
+    "per-arm four uninterrupted updates versus two plus checkpoint/reload plus two: eight physical updates per arm",
+    "only after both replays pass, fresh matched 100-update pilots for 001 and 111 with fixed step0/100 training-only probes"
+  ],
+  "replay_tolerances": {"immediate_reload": "exact", "floating_continuation_rtol": 0.000001, "floating_continuation_atol": 0.0000001, "per_tensor_relative_l2_max": 0.000001, "zero_reference": "replay must be exactly zero", "discrete_rng_hashes": "exact"},
+  "limits": {"physical_optimizer_updates": 216, "xpu_wall_seconds": 1800, "new_artifact_bytes": 4294967296},
+  "invariants": ["main-owned sequential XPU only; no fallback except disclosed detached CPU SVD", "no held-query reads or evaluation", "no optimizer updates before numerical adjudication and zero-update gates", "no source/data/SSL/input mutation", "no automatic resume, new candidate, or tolerance relaxation", "no author email", "all prior failed experiments remain preserved and failed"]
+}

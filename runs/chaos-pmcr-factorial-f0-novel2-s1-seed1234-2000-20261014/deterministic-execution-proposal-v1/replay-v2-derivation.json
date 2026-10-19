@@ -1,0 +1,13 @@
+{
+  "floating_point_execution_changed": true,
+  "kind": "same-eight-update-replay-with-explicit-verified-CE-execution-policy",
+  "limits": {
+    "artifact_bytes": 1288490188,
+    "cooperative_seconds": 120,
+    "physical_updates": 8
+  },
+  "model_objective_architecture_optimizer_and_tolerances_changed": false,
+  "new_driver_sha256": "d69447af6a5e956b9415d209dffa9595f5ca6845eed158bdf587a6260bd6db34",
+  "old_driver_sha256": "bf15fbf204fc6034d3fd96860f7e1537a1fa3131ada237d421907fc62961d02a",
+  "old_source_bytes": 11202
+}

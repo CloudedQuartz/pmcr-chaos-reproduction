@@ -1,0 +1,32 @@
+{
+  "certificate": {
+    "checkpoint": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-deterministic-replay-xpu-v2/a/checkpoint-00000004.pt",
+    "report": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-deterministic-replay-xpu-v2/deterministic_replay_report.json",
+    "report_sha256": "9fb547af4fba4326ab1af3a5cb857cf8a01464bb8a2fd41732c083a3c25fb7f8",
+    "source_pins": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/deterministic-execution-proposal-v1/source-after.json",
+    "source_pins_sha256": "cd25deed032668557666ef45fac46a9809298a078b9625b428aef1c11be8bcd6"
+  },
+  "experiment_root": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v5-strict",
+  "kind": "clip1-pilot-v5-strict-launch-contract-v1",
+  "ledger": {
+    "path": "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/resource-ledger-v5.json",
+    "sha256": "3dacfbd194c2af5d900bb127c399dc4d3d28f1a6f1d4e6b057731d989e959aa7"
+  },
+  "limits": {
+    "future_checkpoints": 5,
+    "log_headroom_bytes": 8388608,
+    "maximum_aggregate_artifact_bytes": 4294967296,
+    "maximum_new_phase_updates": 200,
+    "maximum_physical_optimizer_updates": 216,
+    "maximum_total_seconds": 1800,
+    "new_phase_seconds": 1400,
+    "prior_updates": 16,
+    "report_reserve_bytes": 16777216,
+    "snapshot_reserve_bytes": 419430400
+  },
+  "sources": {
+    "run.py": "ed2e2e8bf1ab80b90b750da61fcb8e46696fd25e3eb4cd96df3ede7352d99e80",
+    "test_driver.py": "b47d415de7897c264b6592e54a2ed49119c0d70ea22e3608edb72e12c25eb8ce",
+    "test_logging.py": "bf6e4595644d9e086ece6c8c17af96db1f75488ad7c9e60d304820eed19ec881"
+  }
+}

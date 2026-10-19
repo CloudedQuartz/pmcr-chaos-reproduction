@@ -1,0 +1,442 @@
+{
+  "be_decomposition": {
+    "cancellation": {
+      "component_norm_sum": 32627346.73628562,
+      "max_component_norm": 29553440.171010617,
+      "residual_native_norm": 29564128.991142765,
+      "residual_over_component_sum": 0.906115021552268,
+      "residual_over_max_component": 1.0003616776953985
+    },
+    "checks": {
+      "directional_additivity": {
+        "background": {
+          "absolute_error": 41.5703125,
+          "bound": 201767.36496703126,
+          "ok": true
+        },
+        "foreground": {
+          "absolute_error": 33.59375,
+          "bound": 105008.41435062501,
+          "ok": true
+        }
+      },
+      "gradient_additivity": {
+        "absolute_error": 132.288857417679,
+        "ok": true,
+        "relative_error": 4.47464078706029e-06,
+        "tolerance": 2956.4129091142768
+      },
+      "scalar_additivity": {
+        "absolute_error": 0.0894622802734375,
+        "ok": true,
+        "tolerance": 163.6807225
+      }
+    },
+    "components": {
+      "coupled": {
+        "cosine_with_native": -0.08175047907779011,
+        "direction": {
+          "background": 104301.5703125,
+          "foreground": 38534.90625
+        },
+        "norm": 150789.82671254716,
+        "signed_projection_fraction": -0.00041696275163394193,
+        "value": 217.21934509277344
+      },
+      "cross": {
+        "cosine_with_native": 0.05235133908640667,
+        "direction": {
+          "background": -5422340.0,
+          "foreground": -1913992.5
+        },
+        "norm": 2923116.7385624545,
+        "signed_projection_fraction": 0.005176173991646458,
+        "value": -8218.3798828125
+      },
+      "reference": {
+        "cosine_with_native": 0.9956008841444052,
+        "direction": {
+          "background": 1008732544.0,
+          "foreground": 525003520.0
+        },
+        "norm": 29553440.171010617,
+        "signed_projection_fraction": 0.9952409276993086,
+        "value": 1644808.375
+      }
+    },
+    "groups": {
+      "encoder": {
+        "cancellation": {
+          "component_norm_sum": 29799812.38492092,
+          "max_component_norm": 29553440.171010617,
+          "residual_native_norm": 29434705.283600446,
+          "residual_over_component_sum": 0.9877480067121086,
+          "residual_over_max_component": 0.995982366630649
+        },
+        "checks": {
+          "directional_additivity": {
+            "background": {
+              "absolute_error": 41.5703125,
+              "bound": 201767.36496703126,
+              "ok": true
+            },
+            "foreground": {
+              "absolute_error": 33.59375,
+              "bound": 105008.41435062501,
+              "ok": true
+            }
+          },
+          "gradient_additivity": {
+            "absolute_error": 18.548384620270422,
+            "ok": true,
+            "relative_error": 6.301535701328955e-07,
+            "tolerance": 2943.470538360045
+          }
+        },
+        "components": {
+          "coupled": {
+            "cosine_with_native": 0.16922935500171263,
+            "direction": {
+              "background": 104301.5703125,
+              "foreground": 38534.90625
+            },
+            "norm": 10159.268083872972,
+            "signed_projection_fraction": 5.840881940411975e-05,
+            "value": 217.21934509277344
+          },
+          "cross": {
+            "cosine_with_native": -0.507254593680007,
+            "direction": {
+              "background": -5422340.0,
+              "foreground": -1913992.5
+            },
+            "norm": 236212.9458264301,
+            "signed_projection_fraction": -0.004070708393465761,
+            "value": -8218.3798828125
+          },
+          "reference": {
+            "cosine_with_native": 0.9999785178396259,
+            "direction": {
+              "background": 1008732544.0,
+              "foreground": 525003520.0
+            },
+            "norm": 29553440.171010617,
+            "signed_projection_fraction": 1.0040122710430062,
+            "value": 1644808.375
+          }
+        },
+        "n_parameters": 313,
+        "native": {
+          "direction": {
+            "background": 1003414464.0,
+            "foreground": 523128096.0
+          },
+          "norm": 29434705.283600446
+        }
+      },
+      "pcm_heads": {
+        "cancellation": {
+          "component_norm_sum": 3064004.245520129,
+          "max_component_norm": 2913557.0427146265,
+          "residual_native_norm": 2763314.6113578887,
+          "residual_over_component_sum": 0.9018638324010557,
+          "residual_over_max_component": 0.9484333310952603
+        },
+        "checks": {
+          "directional_additivity": {
+            "background": {
+              "absolute_error": 0.0,
+              "bound": 1e-05,
+              "ok": true
+            },
+            "foreground": {
+              "absolute_error": 0.0,
+              "bound": 1e-05,
+              "ok": true
+            }
+          },
+          "gradient_additivity": {
+            "absolute_error": 130.98205536685168,
+            "ok": true,
+            "relative_error": 4.740034118029264e-05,
+            "tolerance": 276.33147113578883
+          }
+        },
+        "components": {
+          "coupled": {
+            "cosine_with_native": -0.9983491269571554,
+            "direction": {
+              "background": -0.0,
+              "foreground": -0.0
+            },
+            "norm": 150447.20280550251,
+            "signed_projection_fraction": -0.05435459030132369,
+            "value": 217.21934509277344
+          },
+          "cross": {
+            "cosine_with_native": 0.9999956752559005,
+            "direction": {
+              "background": -0.0,
+              "foreground": -0.0
+            },
+            "norm": 2913557.0427146265,
+            "signed_projection_fraction": 1.0543658077696358,
+            "value": -8218.3798828125
+          },
+          "reference": {
+            "cosine_with_native": null,
+            "direction": {
+              "background": -0.0,
+              "foreground": -0.0
+            },
+            "norm": 0.0,
+            "signed_projection_fraction": 0.0,
+            "value": 1644808.375
+          }
+        },
+        "n_parameters": 9,
+        "native": {
+          "direction": {
+            "background": -0.0,
+            "foreground": -0.0
+          },
+          "norm": 2763314.6113578887
+        }
+      }
+    },
+    "native": {
+      "direction": {
+        "background": 1003414464.0,
+        "foreground": 523128096.0
+      },
+      "norm": 29564128.991142765,
+      "value": 1636807.125
+    },
+    "native_be": 1636807.125
+  },
+  "checks": {
+    "model_state_unchanged": true,
+    "modes_restored": true,
+    "no_grad_accumulation": true,
+    "parameter_versions_unchanged": true,
+    "rng_unchanged_and_restored": true
+  },
+  "class_id": 4,
+  "clipping": {
+    "applied_norm": 0.9999998971064132,
+    "clip_factor": 3.382477196072667e-08,
+    "clipped": true,
+    "gradient_tensors": 330,
+    "nonzero_gradient_tensors": 330,
+    "raw_norm": 29564131.316571236
+  },
+  "features": {
+    "query_features": {
+      "mean_l2": 3.3894968032836914,
+      "rms": 0.21856114268302917
+    },
+    "support_features": {
+      "mean_l2": 3.4665870666503906,
+      "rms": 0.22275350987911224
+    }
+  },
+  "fingerprint": "70aff99ad8d2866550ce40ebf2f108a93501b330433e992d4f1ab912392d5355",
+  "foreground_direction": {
+    "segmentation": -1.4684659242630005,
+    "total": 523128096.0
+  },
+  "losses": {
+    "dice": 0.018740534782409668,
+    "pcm": 3273614.25,
+    "segmentation": 0.013188326731324196,
+    "total": 1636807.125
+  },
+  "metrics": {
+    "cross_entropy_over_classes": 0.013188326731324196,
+    "dice": 0.843858776727996,
+    "fn": 13,
+    "fp": 615,
+    "global_soft_dice": 0.018740534782409668,
+    "mean_p_fg_background": 0.018315766006708145,
+    "mean_p_fg_foreground": 0.9654043912887573,
+    "precision": 0.7339965397923875,
+    "predicted_fg_fraction": 0.0352783203125,
+    "recall": 0.9923976608187135,
+    "target_fg_fraction": 0.026092529296875,
+    "tp": 1697
+  },
+  "pcm_diagnostics": {
+    "attention_raw_norm_joint": [
+      99.94082641601562
+    ],
+    "attention_raw_norm_query": [
+      79.44243621826172
+    ],
+    "attention_raw_norm_support": [
+      8.918448448181152
+    ],
+    "effective_s": [
+      16
+    ],
+    "fg_count": [
+      64
+    ],
+    "loss_be": 3273614.25,
+    "mb_max": [
+      314.91845703125
+    ],
+    "mb_min": [
+      308.5264892578125
+    ],
+    "num_shots": 1,
+    "numerics": "raw_cosine_marginals",
+    "rank": [
+      64
+    ],
+    "residual": [
+      1.560896635055542e-06
+    ],
+    "svd_bases_requires_grad": [
+      false
+    ]
+  },
+  "proposed_sgd": {
+    "groups": {
+      "all": {
+        "parameter_l2": 70.0309059328751,
+        "passed": true,
+        "proposed_update_l2": 0.0010008524440657863,
+        "relative_update": 1.429158213410958e-05
+      },
+      "crr.base_kernel": {
+        "parameter_l2": 16.0,
+        "passed": true,
+        "proposed_update_l2": 8.000001277773961e-06,
+        "relative_update": 5.000000798608726e-07
+      },
+      "crr.channel_transform.weight": {
+        "parameter_l2": 16.0,
+        "passed": true,
+        "proposed_update_l2": 8.000000889296643e-06,
+        "relative_update": 5.000000555810402e-07
+      },
+      "crr.channel_weight": {
+        "parameter_l2": 0.020245774528954014,
+        "passed": true,
+        "proposed_update_l2": 1.0122890653217853e-08,
+        "relative_update": 5.000001673801534e-07
+      },
+      "crr.graph_key.weight": {
+        "parameter_l2": 9.239131821902957,
+        "passed": true,
+        "proposed_update_l2": 4.61956606291076e-06,
+        "relative_update": 5.000000164473551e-07
+      },
+      "crr.graph_query.weight": {
+        "parameter_l2": 9.247958974696985,
+        "passed": true,
+        "proposed_update_l2": 4.6239800735625105e-06,
+        "relative_update": 5.000000633884751e-07
+      },
+      "crr.graph_transform.weight": {
+        "parameter_l2": 9.248485649118624,
+        "passed": true,
+        "proposed_update_l2": 4.624243199450634e-06,
+        "relative_update": 5.000000405354278e-07
+      },
+      "crr.query_linear.weight": {
+        "parameter_l2": 2.3120508575769736,
+        "passed": true,
+        "proposed_update_l2": 1.1560255449652698e-06,
+        "relative_update": 5.000000502483683e-07
+      },
+      "crr.spatial_weight": {
+        "parameter_l2": 0.020847156355615,
+        "passed": true,
+        "proposed_update_l2": 1.0423568572070484e-08,
+        "relative_update": 4.999995392303462e-07
+      },
+      "crr_heads": {
+        "parameter_l2": 27.816671484659487,
+        "passed": true,
+        "proposed_update_l2": 1.3908337368478185e-05,
+        "relative_update": 5.000000584594905e-07
+      },
+      "encoder": {
+        "parameter_l2": 60.13398276150316,
+        "passed": true,
+        "proposed_update_l2": 0.0009963174402833129,
+        "relative_update": 1.6568292910762263e-05
+      },
+      "pcm.k_joint.weight": {
+        "parameter_l2": 9.236776348431613,
+        "passed": true,
+        "proposed_update_l2": 4.9552197993649365e-06,
+        "relative_update": 5.364663614710475e-07
+      },
+      "pcm.k_query.weight": {
+        "parameter_l2": 9.253666274140947,
+        "passed": true,
+        "proposed_update_l2": 4.628443997427886e-06,
+        "relative_update": 5.00174078069134e-07
+      },
+      "pcm.k_support.weight": {
+        "parameter_l2": 9.230247983349772,
+        "passed": true,
+        "proposed_update_l2": 4.626082594749485e-06,
+        "relative_update": 5.011872490418857e-07
+      },
+      "pcm.q_joint.weight": {
+        "parameter_l2": 9.223218472924117,
+        "passed": true,
+        "proposed_update_l2": 4.942045283468369e-06,
+        "relative_update": 5.358265444948904e-07
+      },
+      "pcm.q_query.weight": {
+        "parameter_l2": 9.221902443120833,
+        "passed": true,
+        "proposed_update_l2": 4.612344884823822e-06,
+        "relative_update": 5.001511253531472e-07
+      },
+      "pcm.q_support.weight": {
+        "parameter_l2": 9.239731952320996,
+        "passed": true,
+        "proposed_update_l2": 4.631900481467707e-06,
+        "relative_update": 5.013024734233969e-07
+      },
+      "pcm.v_joint.weight": {
+        "parameter_l2": 1.6336349347717236,
+        "passed": true,
+        "proposed_update_l2": 5.25770462789449e-06,
+        "relative_update": 3.2184085415810336e-06
+      },
+      "pcm.v_query.weight": {
+        "parameter_l2": 0.2875407356816783,
+        "passed": true,
+        "proposed_update_l2": 9.268231427867827e-05,
+        "relative_update": 0.00032232759667583983
+      },
+      "pcm.v_support.weight": {
+        "parameter_l2": 0.28896864790295707,
+        "passed": true,
+        "proposed_update_l2": 1.056157739841837e-05,
+        "relative_update": 3.654921554661256e-05
+      },
+      "pcm_heads": {
+        "parameter_l2": 22.681814092637605,
+        "passed": true,
+        "proposed_update_l2": 9.414739046521724e-05,
+        "relative_update": 4.150787502300223e-06
+      }
+    },
+    "max_relative_update": 0.1,
+    "offenders": [],
+    "passed": true
+  },
+  "transport": {
+    "device": "xpu:0",
+    "maximum": 0.013524645008146763,
+    "minimum": 0.0021012837532907724,
+    "requires_grad": true
+  }
+}

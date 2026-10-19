@@ -1,0 +1,3169 @@
+{
+  "be_decomposition": {
+    "cancellation": {
+      "component_norm_sum": 17639850.55086126,
+      "max_component_norm": 15265883.766829092,
+      "residual_native_norm": 15322626.31817405,
+      "residual_over_component_sum": 0.8686369691168344,
+      "residual_over_max_component": 1.0037169516165354
+    },
+    "checks": {
+      "directional_additivity": {
+        "background": {
+          "absolute_error": 174.984375,
+          "bound": 118014.7294584375,
+          "ok": true
+        },
+        "foreground": {
+          "absolute_error": 8.8994140625,
+          "bound": 7041.356987441406,
+          "ok": true
+        }
+      },
+      "gradient_additivity": {
+        "absolute_error": 320.66660305136236,
+        "ok": true,
+        "relative_error": 2.0927652766094163e-05,
+        "tolerance": 1532.262641817405
+      },
+      "scalar_additivity": {
+        "absolute_error": 0.101806640625,
+        "ok": true,
+        "tolerance": 74.860685
+      }
+    },
+    "components": {
+      "coupled": {
+        "cosine_with_native": -0.12417994199650889,
+        "direction": {
+          "background": 104006.734375,
+          "foreground": 9561.3369140625
+        },
+        "norm": 156606.56149727572,
+        "signed_projection_fraction": -0.0012691945440148204,
+        "value": 225.309814453125
+      },
+      "cross": {
+        "cosine_with_native": 0.09682216020934478,
+        "direction": {
+          "background": -2689303.75,
+          "foreground": -108552.4375
+        },
+        "norm": 2217360.2225348954,
+        "signed_projection_fraction": 0.01401127993661637,
+        "value": -6228.72412109375
+      },
+      "reference": {
+        "cosine_with_native": 0.9909251128205452,
+        "direction": {
+          "background": 589969728.0,
+          "foreground": 35197228.0
+        },
+        "norm": 15265883.766829092,
+        "signed_projection_fraction": 0.9872555317757776,
+        "value": 754610.0625
+      }
+    },
+    "groups": {
+      "encoder": {
+        "cancellation": {
+          "component_norm_sum": 15453829.403864047,
+          "max_component_norm": 15265883.766829092,
+          "residual_native_norm": 15184285.240667472,
+          "residual_over_component_sum": 0.9825580989570664,
+          "residual_over_max_component": 0.994654844265294
+        },
+        "checks": {
+          "directional_additivity": {
+            "background": {
+              "absolute_error": 174.984375,
+              "bound": 118014.7294584375,
+              "ok": true
+            },
+            "foreground": {
+              "absolute_error": 8.8994140625,
+              "bound": 7041.356987441406,
+              "ok": true
+            }
+          },
+          "gradient_additivity": {
+            "absolute_error": 22.92892753212495,
+            "ok": true,
+            "relative_error": 1.5100432564790936e-06,
+            "tolerance": 1518.4285340667473
+          }
+        },
+        "components": {
+          "coupled": {
+            "cosine_with_native": 0.14522932951907552,
+            "direction": {
+              "background": 104006.734375,
+              "foreground": 9561.3369140625
+            },
+            "norm": 10372.02313919517,
+            "signed_projection_fraction": 9.920269162405675e-05,
+            "value": 225.309814453125
+          },
+          "cross": {
+            "cosine_with_native": -0.4639584919067912,
+            "direction": {
+              "background": -2689303.75,
+              "foreground": -108552.4375
+            },
+            "norm": 177573.61389575872,
+            "signed_projection_fraction": -0.005425792837772947,
+            "value": -6228.72412109375
+          },
+          "reference": {
+            "cosine_with_native": 0.9999532393120556,
+            "direction": {
+              "background": 589969728.0,
+              "foreground": 35197228.0
+            },
+            "norm": 15265883.766829092,
+            "signed_projection_fraction": 1.0053268679857235,
+            "value": 754610.0625
+          }
+        },
+        "n_parameters": 313,
+        "native": {
+          "direction": {
+            "background": 587384256.0,
+            "foreground": 35098228.0
+          },
+          "norm": 15184285.240667472
+        }
+      },
+      "pcm_heads": {
+        "cancellation": {
+          "component_norm_sum": 2366501.3044078727,
+          "max_component_norm": 2210238.59064672,
+          "residual_native_norm": 2054350.3465650643,
+          "residual_over_component_sum": 0.8680960127672896,
+          "residual_over_max_component": 0.9294699473887827
+        },
+        "checks": {
+          "directional_additivity": {
+            "background": {
+              "absolute_error": 0.0,
+              "bound": 1e-05,
+              "ok": true
+            },
+            "foreground": {
+              "absolute_error": 0.0,
+              "bound": 1e-05,
+              "ok": true
+            }
+          },
+          "gradient_additivity": {
+            "absolute_error": 319.8458124628178,
+            "ok": false,
+            "relative_error": 0.00015569195049793216,
+            "tolerance": 205.43504465650645
+          }
+        },
+        "components": {
+          "coupled": {
+            "cosine_with_native": -0.9994988226021201,
+            "direction": {
+              "background": -0.0,
+              "foreground": -0.0
+            },
+            "norm": 156262.71376115287,
+            "signed_projection_fraction": -0.07602617473793087,
+            "value": 225.309814453125
+          },
+          "cross": {
+            "cosine_with_native": 0.9999975033247707,
+            "direction": {
+              "background": -0.0,
+              "foreground": -0.0
+            },
+            "norm": 2210238.59064672,
+            "signed_projection_fraction": 1.0758793290026485,
+            "value": -6228.72412109375
+          },
+          "reference": {
+            "cosine_with_native": null,
+            "direction": {
+              "background": -0.0,
+              "foreground": -0.0
+            },
+            "norm": 0.0,
+            "signed_projection_fraction": 0.0,
+            "value": 754610.0625
+          }
+        },
+        "n_parameters": 9,
+        "native": {
+          "direction": {
+            "background": -0.0,
+            "foreground": -0.0
+          },
+          "norm": 2054350.3465650643
+        }
+      }
+    },
+    "native": {
+      "direction": {
+        "background": 587384256.0,
+        "foreground": 35098228.0
+      },
+      "norm": 15322626.31817405,
+      "value": 748606.75
+    },
+    "native_be": 748606.75
+  },
+  "checks": {
+    "model_state_unchanged": true,
+    "modes_restored": true,
+    "no_grad_accumulation": true,
+    "parameter_versions_unchanged": true,
+    "rng_unchanged_and_restored": true
+  },
+  "class_id": 1,
+  "cleanup_errors": [],
+  "clipping": {
+    "applied_norm": 1.0000000219473342,
+    "clip_factor": 6.526296369116073e-08,
+    "clipped": true,
+    "gradient_tensors": 330,
+    "nonzero_gradient_tensors": 330,
+    "raw_norm": 15322626.24069953
+  },
+  "exact_node_capture": {
+    "calls": 1,
+    "one_shot_loss_be_equal": true,
+    "profiler_restored": true,
+    "returned_shot_loss_identity": true,
+    "source": {
+      "file": "/home/ayanp/courseWork/project-1/base/pmcr/reproduction/pcm.py",
+      "first_line": 312,
+      "qualname": "RealPCM._forward_shot"
+    }
+  },
+  "expanded_decomposition_status": "rejected_unchanged_additivity_check",
+  "expanded_failed_checks": [
+    "groups[pcm_heads].gradient_additivity"
+  ],
+  "features": {
+    "query_features": {
+      "mean_l2": 3.382699489593506,
+      "rms": 0.21840305626392365
+    },
+    "support_features": {
+      "mean_l2": 3.2502219676971436,
+      "rms": 0.2154121994972229
+    }
+  },
+  "fingerprint": "35615534cddec60c46430318513f5342f4ee3e8f91ca32ec4110199664b44eae",
+  "foreground_direction": {
+    "policy": "record only; separately authorized v2 experiment",
+    "reversal": false,
+    "segmentation": 53.72763442993164,
+    "total": 35098284.0
+  },
+  "losses": {
+    "dice": 0.01920175552368164,
+    "pcm": 1497213.5,
+    "segmentation": 0.0160708948969841,
+    "total": 748606.75
+  },
+  "metrics": {
+    "cross_entropy_over_classes": 0.0160708948969841,
+    "dice": 0.8823687752355316,
+    "fn": 866,
+    "fp": 8,
+    "global_soft_dice": 0.01920175552368164,
+    "mean_p_fg_background": 0.0047207968309521675,
+    "mean_p_fg_foreground": 0.7662668824195862,
+    "precision": 0.9975654290931223,
+    "predicted_fg_fraction": 0.050140380859375,
+    "recall": 0.791023166023166,
+    "target_fg_fraction": 0.063232421875,
+    "tp": 3278
+  },
+  "pcm_diagnostics": {
+    "attention_raw_norm_joint": [
+      100.49916076660156
+    ],
+    "attention_raw_norm_query": [
+      80.85713958740234
+    ],
+    "attention_raw_norm_support": [
+      3.982006072998047
+    ],
+    "effective_s": [
+      16
+    ],
+    "fg_count": [
+      28
+    ],
+    "loss_be": 1497213.5,
+    "mb_max": [
+      318.3363342285156
+    ],
+    "mb_min": [
+      310.7693786621094
+    ],
+    "num_shots": 1,
+    "numerics": "raw_cosine_marginals",
+    "rank": [
+      28
+    ],
+    "residual": [
+      1.5906989574432373e-06
+    ],
+    "svd_bases_requires_grad": [
+      false
+    ]
+  },
+  "proposed_sgd": {
+    "groups": {
+      "all": {
+        "parameter_l2": 70.0309059328751,
+        "passed": true,
+        "proposed_update_l2": 0.0010008243800094828,
+        "relative_update": 1.4291181395950767e-05
+      },
+      "crr.base_kernel": {
+        "parameter_l2": 16.0,
+        "passed": true,
+        "proposed_update_l2": 8.000001277773961e-06,
+        "relative_update": 5.000000798608726e-07
+      },
+      "crr.channel_transform.weight": {
+        "parameter_l2": 16.0,
+        "passed": true,
+        "proposed_update_l2": 8.000000889296643e-06,
+        "relative_update": 5.000000555810402e-07
+      },
+      "crr.channel_weight": {
+        "parameter_l2": 0.020245774528954014,
+        "passed": true,
+        "proposed_update_l2": 1.0123001283811325e-08,
+        "relative_update": 5.000056317595632e-07
+      },
+      "crr.graph_key.weight": {
+        "parameter_l2": 9.239131821902957,
+        "passed": true,
+        "proposed_update_l2": 4.61956606291076e-06,
+        "relative_update": 5.000000164473551e-07
+      },
+      "crr.graph_query.weight": {
+        "parameter_l2": 9.247958974696985,
+        "passed": true,
+        "proposed_update_l2": 4.6239800735625105e-06,
+        "relative_update": 5.000000633884751e-07
+      },
+      "crr.graph_transform.weight": {
+        "parameter_l2": 9.248485649118624,
+        "passed": true,
+        "proposed_update_l2": 4.624243199450634e-06,
+        "relative_update": 5.000000405354278e-07
+      },
+      "crr.query_linear.weight": {
+        "parameter_l2": 2.3120508575769736,
+        "passed": true,
+        "proposed_update_l2": 1.1560255449652698e-06,
+        "relative_update": 5.000000502483683e-07
+      },
+      "crr.spatial_weight": {
+        "parameter_l2": 0.020847156355615,
+        "passed": true,
+        "proposed_update_l2": 1.0423679433718072e-08,
+        "relative_update": 5.000048570610228e-07
+      },
+      "crr_heads": {
+        "parameter_l2": 27.816671484659487,
+        "passed": true,
+        "proposed_update_l2": 1.3908337368641791e-05,
+        "relative_update": 5.000000584653721e-07
+      },
+      "encoder": {
+        "parameter_l2": 60.13398276150316,
+        "passed": true,
+        "proposed_update_l2": 0.0009916418448259327,
+        "relative_update": 1.649053994575537e-05
+      },
+      "pcm.k_joint.weight": {
+        "parameter_l2": 9.236776348431613,
+        "passed": true,
+        "proposed_update_l2": 5.275783376390455e-06,
+        "relative_update": 5.711714972168047e-07
+      },
+      "pcm.k_query.weight": {
+        "parameter_l2": 9.253666274140947,
+        "passed": true,
+        "proposed_update_l2": 4.635376183931445e-06,
+        "relative_update": 5.009232067169792e-07
+      },
+      "pcm.k_support.weight": {
+        "parameter_l2": 9.230247983349772,
+        "passed": true,
+        "proposed_update_l2": 4.615225366044384e-06,
+        "relative_update": 5.000109828435467e-07
+      },
+      "pcm.q_joint.weight": {
+        "parameter_l2": 9.223218472924117,
+        "passed": true,
+        "proposed_update_l2": 5.276288435533168e-06,
+        "relative_update": 5.720658630197643e-07
+      },
+      "pcm.q_query.weight": {
+        "parameter_l2": 9.221902443120833,
+        "passed": true,
+        "proposed_update_l2": 4.61888695346561e-06,
+        "relative_update": 5.008605308887337e-07
+      },
+      "pcm.q_support.weight": {
+        "parameter_l2": 9.239731952320996,
+        "passed": true,
+        "proposed_update_l2": 4.619965552416205e-06,
+        "relative_update": 5.000107769636847e-07
+      },
+      "pcm.v_joint.weight": {
+        "parameter_l2": 1.6336349347717236,
+        "passed": true,
+        "proposed_update_l2": 7.461643876078413e-06,
+        "relative_update": 4.567509984794166e-06
+      },
+      "pcm.v_query.weight": {
+        "parameter_l2": 0.2875407356816783,
+        "passed": true,
+        "proposed_update_l2": 0.00013370745480975371,
+        "relative_update": 0.0004650035219975733
+      },
+      "pcm.v_support.weight": {
+        "parameter_l2": 0.28896864790295707,
+        "passed": true,
+        "proposed_update_l2": 5.286911798097777e-06,
+        "relative_update": 1.8295797265429484e-05
+      },
+      "pcm_heads": {
+        "parameter_l2": 22.681814092637605,
+        "passed": true,
+        "proposed_update_l2": 0.0001345453431495364,
+        "relative_update": 5.931859885634505e-06
+      }
+    },
+    "max_relative_update": 0.1,
+    "offenders": [],
+    "passed": true
+  },
+  "residual_vjp_adjudication": {
+    "checks": {
+      "forward_identity": true,
+      "gradients_finite": true,
+      "residual_vjp_all_scopes": true
+    },
+    "device": "xpu:0",
+    "diagnostic": "residual_vjp_adjudication",
+    "dtypes": {
+      "native_weighted_BE": "torch.float32",
+      "referenceR": "torch.float32",
+      "weightedA": "torch.float32"
+    },
+    "expanded_report": {
+      "failed_checks": [
+        "expanded_report.groups.pcm_heads.checks.gradient_additivity"
+      ],
+      "rejection_preserved": true,
+      "source": "report"
+    },
+    "failures": [],
+    "forward_identity": {
+      "absolute_error": 0.0,
+      "bitwise_equal": true
+    },
+    "groups": {
+      "all": {
+        "absolute_error": 0.18468755283868718,
+        "native_norm": 15322626.28173812,
+        "ok": true,
+        "tolerance": 1532.2626381738119
+      },
+      "encoder": {
+        "absolute_error": 0.18468755283868718,
+        "native_norm": 15184285.320860198,
+        "ok": true,
+        "tolerance": 1518.42854208602
+      },
+      "pcm_heads": {
+        "absolute_error": 0.0,
+        "native_norm": 2054350.3753063183,
+        "ok": true,
+        "tolerance": 205.43504753063183
+      }
+    },
+    "model_gradient_changed": false,
+    "node_connectivity": {
+      "exact_residual_cotangents": true,
+      "native_none": [
+        false,
+        false
+      ]
+    },
+    "offenders": [],
+    "parameter_grads_untouched": true,
+    "parameter_none_masks": {
+      "native": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "vjp": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "parameters": {
+      "crr.base_kernel": {
+        "absolute_error": 0.0,
+        "native_norm": 0.0,
+        "ok": true,
+        "tolerance": 1e-05
+      },
+      "crr.channel_transform.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 0.0,
+        "ok": true,
+        "tolerance": 1e-05
+      },
+      "crr.channel_weight": {
+        "absolute_error": 0.0,
+        "native_norm": 0.0,
+        "ok": true,
+        "tolerance": 1e-05
+      },
+      "crr.graph_key.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 0.0,
+        "ok": true,
+        "tolerance": 1e-05
+      },
+      "crr.graph_query.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 0.0,
+        "ok": true,
+        "tolerance": 1e-05
+      },
+      "crr.graph_transform.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 0.0,
+        "ok": true,
+        "tolerance": 1e-05
+      },
+      "crr.query_linear.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 0.0,
+        "ok": true,
+        "tolerance": 1e-05
+      },
+      "crr.spatial_weight": {
+        "absolute_error": 0.0,
+        "native_norm": 0.0,
+        "ok": true,
+        "tolerance": 1e-05
+      },
+      "encoder.backbone.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 66934.87713405155,
+        "ok": true,
+        "tolerance": 6.693497713405155
+      },
+      "encoder.backbone.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 118395.69324717007,
+        "ok": true,
+        "tolerance": 11.839579324717008
+      },
+      "encoder.backbone.conv1.weight": {
+        "absolute_error": 0.03480775616237086,
+        "native_norm": 311496.2689399518,
+        "ok": true,
+        "tolerance": 31.14963689399518
+      },
+      "encoder.backbone.layer1.0.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 57235.135229066254,
+        "ok": true,
+        "tolerance": 5.723523522906626
+      },
+      "encoder.backbone.layer1.0.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 53189.18576240923,
+        "ok": true,
+        "tolerance": 5.318928576240923
+      },
+      "encoder.backbone.layer1.0.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 32175.192994946745,
+        "ok": true,
+        "tolerance": 3.2175292994946747
+      },
+      "encoder.backbone.layer1.0.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 53211.15852542273,
+        "ok": true,
+        "tolerance": 5.321125852542273
+      },
+      "encoder.backbone.layer1.0.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 68407.93942438911,
+        "ok": true,
+        "tolerance": 6.840803942438911
+      },
+      "encoder.backbone.layer1.0.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 117104.07369538338,
+        "ok": true,
+        "tolerance": 11.71041736953834
+      },
+      "encoder.backbone.layer1.0.conv1.weight": {
+        "absolute_error": 0.07741451534815186,
+        "native_norm": 172835.96678625676,
+        "ok": true,
+        "tolerance": 17.283606678625677
+      },
+      "encoder.backbone.layer1.0.conv2.weight": {
+        "absolute_error": 0.0508795003732133,
+        "native_norm": 177331.03761229073,
+        "ok": true,
+        "tolerance": 17.733113761229074
+      },
+      "encoder.backbone.layer1.0.conv3.weight": {
+        "absolute_error": 0.06322293314006257,
+        "native_norm": 154353.00436119974,
+        "ok": true,
+        "tolerance": 15.435310436119975
+      },
+      "encoder.backbone.layer1.0.downsample.0.weight": {
+        "absolute_error": 0.1123840383252854,
+        "native_norm": 263016.1841075451,
+        "ok": true,
+        "tolerance": 26.301628410754514
+      },
+      "encoder.backbone.layer1.0.downsample.1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 68407.93942438911,
+        "ok": true,
+        "tolerance": 6.840803942438911
+      },
+      "encoder.backbone.layer1.0.downsample.1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 107084.97681146621,
+        "ok": true,
+        "tolerance": 10.70850768114662
+      },
+      "encoder.backbone.layer1.1.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 16641.053565779384,
+        "ok": true,
+        "tolerance": 1.6641153565779385
+      },
+      "encoder.backbone.layer1.1.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 29595.471186583953,
+        "ok": true,
+        "tolerance": 2.9595571186583953
+      },
+      "encoder.backbone.layer1.1.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 28790.76634890865,
+        "ok": true,
+        "tolerance": 2.8790866348908652
+      },
+      "encoder.backbone.layer1.1.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 62146.80793410877,
+        "ok": true,
+        "tolerance": 6.2146907934108775
+      },
+      "encoder.backbone.layer1.1.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 30926.90666382441,
+        "ok": true,
+        "tolerance": 3.0927006663824415
+      },
+      "encoder.backbone.layer1.1.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 57413.801105204795,
+        "ok": true,
+        "tolerance": 5.741390110520479
+      },
+      "encoder.backbone.layer1.1.conv1.weight": {
+        "absolute_error": 0.021577552651766984,
+        "native_norm": 82452.77201303327,
+        "ok": true,
+        "tolerance": 8.245287201303327
+      },
+      "encoder.backbone.layer1.1.conv2.weight": {
+        "absolute_error": 0.026602781551109022,
+        "native_norm": 118636.60196849437,
+        "ok": true,
+        "tolerance": 11.863670196849437
+      },
+      "encoder.backbone.layer1.1.conv3.weight": {
+        "absolute_error": 0.03116782711990853,
+        "native_norm": 96260.24373713287,
+        "ok": true,
+        "tolerance": 9.626034373713287
+      },
+      "encoder.backbone.layer1.2.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 35149.61479559487,
+        "ok": true,
+        "tolerance": 3.5149714795594873
+      },
+      "encoder.backbone.layer1.2.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 39710.503147242154,
+        "ok": true,
+        "tolerance": 3.9710603147242156
+      },
+      "encoder.backbone.layer1.2.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 47254.73317566949,
+        "ok": true,
+        "tolerance": 4.725483317566949
+      },
+      "encoder.backbone.layer1.2.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 64650.368439876154,
+        "ok": true,
+        "tolerance": 6.465046843987615
+      },
+      "encoder.backbone.layer1.2.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 27857.79221381759,
+        "ok": true,
+        "tolerance": 2.785789221381759
+      },
+      "encoder.backbone.layer1.2.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 65699.40506644822,
+        "ok": true,
+        "tolerance": 6.569950506644822
+      },
+      "encoder.backbone.layer1.2.conv1.weight": {
+        "absolute_error": 0.037459280809075964,
+        "native_norm": 120171.61084357498,
+        "ok": true,
+        "tolerance": 12.017171084357498
+      },
+      "encoder.backbone.layer1.2.conv2.weight": {
+        "absolute_error": 0.035796371312698375,
+        "native_norm": 209741.64267046918,
+        "ok": true,
+        "tolerance": 20.97417426704692
+      },
+      "encoder.backbone.layer1.2.conv3.weight": {
+        "absolute_error": 0.029531428167038208,
+        "native_norm": 136061.9880843375,
+        "ok": true,
+        "tolerance": 13.60620880843375
+      },
+      "encoder.backbone.layer2.0.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 53940.78841784858,
+        "ok": true,
+        "tolerance": 5.394088841784858
+      },
+      "encoder.backbone.layer2.0.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 64995.34040841252,
+        "ok": true,
+        "tolerance": 6.499544040841252
+      },
+      "encoder.backbone.layer2.0.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 58273.1581190795,
+        "ok": true,
+        "tolerance": 5.82732581190795
+      },
+      "encoder.backbone.layer2.0.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 87351.75300004886,
+        "ok": true,
+        "tolerance": 8.735185300004886
+      },
+      "encoder.backbone.layer2.0.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 86285.86792112335,
+        "ok": true,
+        "tolerance": 8.628596792112335
+      },
+      "encoder.backbone.layer2.0.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 114306.0176723844,
+        "ok": true,
+        "tolerance": 11.43061176723844
+      },
+      "encoder.backbone.layer2.0.conv1.weight": {
+        "absolute_error": 0.044446301330049745,
+        "native_norm": 203098.90280234857,
+        "ok": true,
+        "tolerance": 20.309900280234856
+      },
+      "encoder.backbone.layer2.0.conv2.weight": {
+        "absolute_error": 0.0021877762740305797,
+        "native_norm": 340296.3857982602,
+        "ok": true,
+        "tolerance": 34.02964857982602
+      },
+      "encoder.backbone.layer2.0.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 315846.5947475615,
+        "ok": true,
+        "tolerance": 31.58466947475615
+      },
+      "encoder.backbone.layer2.0.downsample.0.weight": {
+        "absolute_error": 0.0022337723860303455,
+        "native_norm": 332323.6377812274,
+        "ok": true,
+        "tolerance": 33.23237377812275
+      },
+      "encoder.backbone.layer2.0.downsample.1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 86285.86792112335,
+        "ok": true,
+        "tolerance": 8.628596792112335
+      },
+      "encoder.backbone.layer2.0.downsample.1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 149532.8155548211,
+        "ok": true,
+        "tolerance": 14.95329155548211
+      },
+      "encoder.backbone.layer2.1.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 26043.42865478202,
+        "ok": true,
+        "tolerance": 2.604352865478202
+      },
+      "encoder.backbone.layer2.1.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 52130.846254810414,
+        "ok": true,
+        "tolerance": 5.213094625481041
+      },
+      "encoder.backbone.layer2.1.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 43876.19067852262,
+        "ok": true,
+        "tolerance": 4.387629067852261
+      },
+      "encoder.backbone.layer2.1.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 54795.472028212076,
+        "ok": true,
+        "tolerance": 5.479557202821208
+      },
+      "encoder.backbone.layer2.1.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 77146.24406051924,
+        "ok": true,
+        "tolerance": 7.714634406051924
+      },
+      "encoder.backbone.layer2.1.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 180614.72657381985,
+        "ok": true,
+        "tolerance": 18.061482657381987
+      },
+      "encoder.backbone.layer2.1.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 124810.48640391194,
+        "ok": true,
+        "tolerance": 12.481058640391195
+      },
+      "encoder.backbone.layer2.1.conv2.weight": {
+        "absolute_error": 0.0007305823760233815,
+        "native_norm": 185610.87559200224,
+        "ok": true,
+        "tolerance": 18.561097559200224
+      },
+      "encoder.backbone.layer2.1.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 206259.6615575198,
+        "ok": true,
+        "tolerance": 20.62597615575198
+      },
+      "encoder.backbone.layer2.2.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 46177.49080032588,
+        "ok": true,
+        "tolerance": 4.617759080032588
+      },
+      "encoder.backbone.layer2.2.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 69824.27233036682,
+        "ok": true,
+        "tolerance": 6.9824372330366815
+      },
+      "encoder.backbone.layer2.2.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 45763.120226669525,
+        "ok": true,
+        "tolerance": 4.576322022666952
+      },
+      "encoder.backbone.layer2.2.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 69751.64943572278,
+        "ok": true,
+        "tolerance": 6.975174943572278
+      },
+      "encoder.backbone.layer2.2.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 69215.60336125281,
+        "ok": true,
+        "tolerance": 6.921570336125281
+      },
+      "encoder.backbone.layer2.2.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 113324.79385248493,
+        "ok": true,
+        "tolerance": 11.332489385248493
+      },
+      "encoder.backbone.layer2.2.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 213784.45755375418,
+        "ok": true,
+        "tolerance": 21.37845575537542
+      },
+      "encoder.backbone.layer2.2.conv2.weight": {
+        "absolute_error": 0.000279698223569082,
+        "native_norm": 310482.7624259405,
+        "ok": true,
+        "tolerance": 31.04828624259405
+      },
+      "encoder.backbone.layer2.2.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 266525.2078944744,
+        "ok": true,
+        "tolerance": 26.65253078944744
+      },
+      "encoder.backbone.layer2.3.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 52150.95333954609,
+        "ok": true,
+        "tolerance": 5.215105333954609
+      },
+      "encoder.backbone.layer2.3.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 72591.30700551927,
+        "ok": true,
+        "tolerance": 7.259140700551926
+      },
+      "encoder.backbone.layer2.3.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 59902.38004229256,
+        "ok": true,
+        "tolerance": 5.990248004229256
+      },
+      "encoder.backbone.layer2.3.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 83513.66305109819,
+        "ok": true,
+        "tolerance": 8.351376305109818
+      },
+      "encoder.backbone.layer2.3.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 56458.124377534004,
+        "ok": true,
+        "tolerance": 5.6458224377534005
+      },
+      "encoder.backbone.layer2.3.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 112243.68639126766,
+        "ok": true,
+        "tolerance": 11.224378639126767
+      },
+      "encoder.backbone.layer2.3.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 270245.57276920904,
+        "ok": true,
+        "tolerance": 27.024567276920905
+      },
+      "encoder.backbone.layer2.3.conv2.weight": {
+        "absolute_error": 0.001262151838678602,
+        "native_norm": 374881.4958914206,
+        "ok": true,
+        "tolerance": 37.488159589142064
+      },
+      "encoder.backbone.layer2.3.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 294294.046514654,
+        "ok": true,
+        "tolerance": 29.4294146514654
+      },
+      "encoder.backbone.layer3.0.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 85201.78743396318,
+        "ok": true,
+        "tolerance": 8.520188743396318
+      },
+      "encoder.backbone.layer3.0.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 144292.68220596493,
+        "ok": true,
+        "tolerance": 14.429278220596492
+      },
+      "encoder.backbone.layer3.0.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 73655.1600786169,
+        "ok": true,
+        "tolerance": 7.36552600786169
+      },
+      "encoder.backbone.layer3.0.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 122400.39986971406,
+        "ok": true,
+        "tolerance": 12.240049986971407
+      },
+      "encoder.backbone.layer3.0.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 107191.58048636359,
+        "ok": true,
+        "tolerance": 10.719168048636359
+      },
+      "encoder.backbone.layer3.0.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 171382.24240053783,
+        "ok": true,
+        "tolerance": 17.138234240053784
+      },
+      "encoder.backbone.layer3.0.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 434918.21585266176,
+        "ok": true,
+        "tolerance": 43.49183158526618
+      },
+      "encoder.backbone.layer3.0.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 607987.6360845607,
+        "ok": true,
+        "tolerance": 60.798773608456074
+      },
+      "encoder.backbone.layer3.0.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 566712.912847153,
+        "ok": true,
+        "tolerance": 56.671301284715305
+      },
+      "encoder.backbone.layer3.0.downsample.0.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 631474.5774176758,
+        "ok": true,
+        "tolerance": 63.147467741767585
+      },
+      "encoder.backbone.layer3.0.downsample.1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 107191.58048636359,
+        "ok": true,
+        "tolerance": 10.719168048636359
+      },
+      "encoder.backbone.layer3.0.downsample.1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 166446.0998226013,
+        "ok": true,
+        "tolerance": 16.64461998226013
+      },
+      "encoder.backbone.layer3.1.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 36799.08225993867,
+        "ok": true,
+        "tolerance": 3.679918225993867
+      },
+      "encoder.backbone.layer3.1.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 56395.731715027716,
+        "ok": true,
+        "tolerance": 5.639583171502771
+      },
+      "encoder.backbone.layer3.1.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 40389.44493268775,
+        "ok": true,
+        "tolerance": 4.038954493268775
+      },
+      "encoder.backbone.layer3.1.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 53276.000775674824,
+        "ok": true,
+        "tolerance": 5.327610077567482
+      },
+      "encoder.backbone.layer3.1.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 103238.23958937553,
+        "ok": true,
+        "tolerance": 10.323833958937554
+      },
+      "encoder.backbone.layer3.1.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 85173.4211201932,
+        "ok": true,
+        "tolerance": 8.51735211201932
+      },
+      "encoder.backbone.layer3.1.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 164264.17765110056,
+        "ok": true,
+        "tolerance": 16.426427765110056
+      },
+      "encoder.backbone.layer3.1.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 169249.0211718229,
+        "ok": true,
+        "tolerance": 16.92491211718229
+      },
+      "encoder.backbone.layer3.1.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 181801.97540835597,
+        "ok": true,
+        "tolerance": 18.180207540835596
+      },
+      "encoder.backbone.layer3.10.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 57299.08433088269,
+        "ok": true,
+        "tolerance": 5.729918433088269
+      },
+      "encoder.backbone.layer3.10.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 87083.47975568632,
+        "ok": true,
+        "tolerance": 8.708357975568632
+      },
+      "encoder.backbone.layer3.10.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 67196.38323010312,
+        "ok": true,
+        "tolerance": 6.719648323010312
+      },
+      "encoder.backbone.layer3.10.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 110972.0640968411,
+        "ok": true,
+        "tolerance": 11.09721640968411
+      },
+      "encoder.backbone.layer3.10.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 113968.47724580734,
+        "ok": true,
+        "tolerance": 11.396857724580734
+      },
+      "encoder.backbone.layer3.10.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 226197.59410638464,
+        "ok": true,
+        "tolerance": 22.619769410638465
+      },
+      "encoder.backbone.layer3.10.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 355007.7163830218,
+        "ok": true,
+        "tolerance": 35.500781638302186
+      },
+      "encoder.backbone.layer3.10.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 426784.45118007134,
+        "ok": true,
+        "tolerance": 42.678455118007136
+      },
+      "encoder.backbone.layer3.10.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 451474.2696575943,
+        "ok": true,
+        "tolerance": 45.14743696575944
+      },
+      "encoder.backbone.layer3.11.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 64884.50102553797,
+        "ok": true,
+        "tolerance": 6.4884601025537965
+      },
+      "encoder.backbone.layer3.11.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 110931.01108925014,
+        "ok": true,
+        "tolerance": 11.093111108925013
+      },
+      "encoder.backbone.layer3.11.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 71627.28929442246,
+        "ok": true,
+        "tolerance": 7.162738929442246
+      },
+      "encoder.backbone.layer3.11.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 114816.1040459961,
+        "ok": true,
+        "tolerance": 11.48162040459961
+      },
+      "encoder.backbone.layer3.11.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 121871.02975500518,
+        "ok": true,
+        "tolerance": 12.187112975500519
+      },
+      "encoder.backbone.layer3.11.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 193747.80936048718,
+        "ok": true,
+        "tolerance": 19.37479093604872
+      },
+      "encoder.backbone.layer3.11.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 367595.517199089,
+        "ok": true,
+        "tolerance": 36.7595617199089
+      },
+      "encoder.backbone.layer3.11.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 504973.98817464843,
+        "ok": true,
+        "tolerance": 50.49740881746485
+      },
+      "encoder.backbone.layer3.11.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 496438.235974821,
+        "ok": true,
+        "tolerance": 49.6438335974821
+      },
+      "encoder.backbone.layer3.12.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 78831.34086082525,
+        "ok": true,
+        "tolerance": 7.883144086082525
+      },
+      "encoder.backbone.layer3.12.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 133383.9749771856,
+        "ok": true,
+        "tolerance": 13.33840749771856
+      },
+      "encoder.backbone.layer3.12.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 79801.80140595687,
+        "ok": true,
+        "tolerance": 7.9801901405956865
+      },
+      "encoder.backbone.layer3.12.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 151191.58900911044,
+        "ok": true,
+        "tolerance": 15.119168900911044
+      },
+      "encoder.backbone.layer3.12.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 126341.31998797144,
+        "ok": true,
+        "tolerance": 12.634141998797144
+      },
+      "encoder.backbone.layer3.12.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 234924.37391364973,
+        "ok": true,
+        "tolerance": 23.492447391364973
+      },
+      "encoder.backbone.layer3.12.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 489957.88569868816,
+        "ok": true,
+        "tolerance": 48.995798569868825
+      },
+      "encoder.backbone.layer3.12.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 588684.4202415168,
+        "ok": true,
+        "tolerance": 58.868452024151686
+      },
+      "encoder.backbone.layer3.12.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 633550.3245459221,
+        "ok": true,
+        "tolerance": 63.355042454592216
+      },
+      "encoder.backbone.layer3.13.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 79076.35133979373,
+        "ok": true,
+        "tolerance": 7.907645133979374
+      },
+      "encoder.backbone.layer3.13.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 146942.73860004984,
+        "ok": true,
+        "tolerance": 14.694283860004983
+      },
+      "encoder.backbone.layer3.13.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 76484.86821633851,
+        "ok": true,
+        "tolerance": 7.6484968216338505
+      },
+      "encoder.backbone.layer3.13.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 130278.26267114656,
+        "ok": true,
+        "tolerance": 13.027836267114656
+      },
+      "encoder.backbone.layer3.13.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 133374.11621859946,
+        "ok": true,
+        "tolerance": 13.337421621859946
+      },
+      "encoder.backbone.layer3.13.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 206577.82554168956,
+        "ok": true,
+        "tolerance": 20.657792554168957
+      },
+      "encoder.backbone.layer3.13.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 508124.8516792007,
+        "ok": true,
+        "tolerance": 50.812495167920076
+      },
+      "encoder.backbone.layer3.13.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 606198.1219152261,
+        "ok": true,
+        "tolerance": 60.619822191522616
+      },
+      "encoder.backbone.layer3.13.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 603802.343060323,
+        "ok": true,
+        "tolerance": 60.38024430603231
+      },
+      "encoder.backbone.layer3.14.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 69949.49706836112,
+        "ok": true,
+        "tolerance": 6.994959706836112
+      },
+      "encoder.backbone.layer3.14.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 115450.76795528403,
+        "ok": true,
+        "tolerance": 11.545086795528404
+      },
+      "encoder.backbone.layer3.14.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 64186.15132728,
+        "ok": true,
+        "tolerance": 6.418625132728
+      },
+      "encoder.backbone.layer3.14.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 118335.04021296288,
+        "ok": true,
+        "tolerance": 11.833514021296288
+      },
+      "encoder.backbone.layer3.14.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 126533.33031562128,
+        "ok": true,
+        "tolerance": 12.653343031562128
+      },
+      "encoder.backbone.layer3.14.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 172531.04722967237,
+        "ok": true,
+        "tolerance": 17.253114722967236
+      },
+      "encoder.backbone.layer3.14.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 502386.5331349671,
+        "ok": true,
+        "tolerance": 50.238663313496716
+      },
+      "encoder.backbone.layer3.14.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 587636.1579514493,
+        "ok": true,
+        "tolerance": 58.76362579514493
+      },
+      "encoder.backbone.layer3.14.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 557389.902250671,
+        "ok": true,
+        "tolerance": 55.7390002250671
+      },
+      "encoder.backbone.layer3.15.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 77348.23234607016,
+        "ok": true,
+        "tolerance": 7.734833234607016
+      },
+      "encoder.backbone.layer3.15.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 130559.97081193757,
+        "ok": true,
+        "tolerance": 13.056007081193757
+      },
+      "encoder.backbone.layer3.15.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 78174.19814543221,
+        "ok": true,
+        "tolerance": 7.817429814543221
+      },
+      "encoder.backbone.layer3.15.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 131347.86034559007,
+        "ok": true,
+        "tolerance": 13.134796034559008
+      },
+      "encoder.backbone.layer3.15.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 130573.81794916623,
+        "ok": true,
+        "tolerance": 13.057391794916624
+      },
+      "encoder.backbone.layer3.15.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 188176.65124890156,
+        "ok": true,
+        "tolerance": 18.817675124890158
+      },
+      "encoder.backbone.layer3.15.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 473343.6120089246,
+        "ok": true,
+        "tolerance": 47.33437120089246
+      },
+      "encoder.backbone.layer3.15.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 511757.25664136437,
+        "ok": true,
+        "tolerance": 51.17573566413644
+      },
+      "encoder.backbone.layer3.15.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 503991.1676232744,
+        "ok": true,
+        "tolerance": 50.39912676232744
+      },
+      "encoder.backbone.layer3.16.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 81354.55069271276,
+        "ok": true,
+        "tolerance": 8.135465069271275
+      },
+      "encoder.backbone.layer3.16.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 143650.32221054222,
+        "ok": true,
+        "tolerance": 14.365042221054223
+      },
+      "encoder.backbone.layer3.16.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 87943.12153313008,
+        "ok": true,
+        "tolerance": 8.794322153313008
+      },
+      "encoder.backbone.layer3.16.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 129597.5876172495,
+        "ok": true,
+        "tolerance": 12.95976876172495
+      },
+      "encoder.backbone.layer3.16.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 131677.1077807609,
+        "ok": true,
+        "tolerance": 13.167720778076092
+      },
+      "encoder.backbone.layer3.16.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 205802.62243603947,
+        "ok": true,
+        "tolerance": 20.580272243603947
+      },
+      "encoder.backbone.layer3.16.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 525980.4459300479,
+        "ok": true,
+        "tolerance": 52.5980545930048
+      },
+      "encoder.backbone.layer3.16.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 553895.1504534787,
+        "ok": true,
+        "tolerance": 55.389525045347874
+      },
+      "encoder.backbone.layer3.16.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 546500.2701226737,
+        "ok": true,
+        "tolerance": 54.650037012267376
+      },
+      "encoder.backbone.layer3.17.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 80801.59494954276,
+        "ok": true,
+        "tolerance": 8.080169494954276
+      },
+      "encoder.backbone.layer3.17.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 126577.76354695947,
+        "ok": true,
+        "tolerance": 12.657786354695947
+      },
+      "encoder.backbone.layer3.17.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 84995.9925915767,
+        "ok": true,
+        "tolerance": 8.499609259157669
+      },
+      "encoder.backbone.layer3.17.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 150308.98754564326,
+        "ok": true,
+        "tolerance": 15.030908754564326
+      },
+      "encoder.backbone.layer3.17.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 134369.15073425169,
+        "ok": true,
+        "tolerance": 13.436925073425169
+      },
+      "encoder.backbone.layer3.17.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 175207.191793009,
+        "ok": true,
+        "tolerance": 17.5207291793009
+      },
+      "encoder.backbone.layer3.17.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 523095.0195248285,
+        "ok": true,
+        "tolerance": 52.30951195248285
+      },
+      "encoder.backbone.layer3.17.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 552729.6323112757,
+        "ok": true,
+        "tolerance": 55.27297323112757
+      },
+      "encoder.backbone.layer3.17.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 602125.9638995418,
+        "ok": true,
+        "tolerance": 60.21260638995418
+      },
+      "encoder.backbone.layer3.18.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 89887.33810156511,
+        "ok": true,
+        "tolerance": 8.98874381015651
+      },
+      "encoder.backbone.layer3.18.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 164259.56743621497,
+        "ok": true,
+        "tolerance": 16.425966743621498
+      },
+      "encoder.backbone.layer3.18.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 90393.99096104462,
+        "ok": true,
+        "tolerance": 9.039409096104462
+      },
+      "encoder.backbone.layer3.18.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 190842.4146660843,
+        "ok": true,
+        "tolerance": 19.084251466608432
+      },
+      "encoder.backbone.layer3.18.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 135200.33813968697,
+        "ok": true,
+        "tolerance": 13.520043813968696
+      },
+      "encoder.backbone.layer3.18.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 232774.4905319763,
+        "ok": true,
+        "tolerance": 23.27745905319763
+      },
+      "encoder.backbone.layer3.18.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 579997.9292497743,
+        "ok": true,
+        "tolerance": 57.99980292497744
+      },
+      "encoder.backbone.layer3.18.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 662308.7906203717,
+        "ok": true,
+        "tolerance": 66.23088906203718
+      },
+      "encoder.backbone.layer3.18.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 645928.5751010717,
+        "ok": true,
+        "tolerance": 64.59286751010718
+      },
+      "encoder.backbone.layer3.19.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 87691.75186267686,
+        "ok": true,
+        "tolerance": 8.769185186267686
+      },
+      "encoder.backbone.layer3.19.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 159100.05823367476,
+        "ok": true,
+        "tolerance": 15.910015823367477
+      },
+      "encoder.backbone.layer3.19.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 93232.07062222659,
+        "ok": true,
+        "tolerance": 9.323217062222659
+      },
+      "encoder.backbone.layer3.19.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 154947.18007490016,
+        "ok": true,
+        "tolerance": 15.494728007490016
+      },
+      "encoder.backbone.layer3.19.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 136772.96271595443,
+        "ok": true,
+        "tolerance": 13.677306271595443
+      },
+      "encoder.backbone.layer3.19.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 198248.529814082,
+        "ok": true,
+        "tolerance": 19.8248629814082
+      },
+      "encoder.backbone.layer3.19.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 617217.5713533573,
+        "ok": true,
+        "tolerance": 61.72176713533573
+      },
+      "encoder.backbone.layer3.19.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 680511.4483252338,
+        "ok": true,
+        "tolerance": 68.05115483252338
+      },
+      "encoder.backbone.layer3.19.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 635308.0634598029,
+        "ok": true,
+        "tolerance": 63.53081634598029
+      },
+      "encoder.backbone.layer3.2.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 39538.622776615135,
+        "ok": true,
+        "tolerance": 3.953872277661514
+      },
+      "encoder.backbone.layer3.2.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 69193.90220487888,
+        "ok": true,
+        "tolerance": 6.919400220487888
+      },
+      "encoder.backbone.layer3.2.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 59309.237645781264,
+        "ok": true,
+        "tolerance": 5.930933764578127
+      },
+      "encoder.backbone.layer3.2.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 89033.32155864808,
+        "ok": true,
+        "tolerance": 8.903342155864808
+      },
+      "encoder.backbone.layer3.2.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 106199.59970445391,
+        "ok": true,
+        "tolerance": 10.619969970445391
+      },
+      "encoder.backbone.layer3.2.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 138806.0088067895,
+        "ok": true,
+        "tolerance": 13.88061088067895
+      },
+      "encoder.backbone.layer3.2.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 253186.72885581487,
+        "ok": true,
+        "tolerance": 25.318682885581488
+      },
+      "encoder.backbone.layer3.2.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 319669.39757842786,
+        "ok": true,
+        "tolerance": 31.966949757842787
+      },
+      "encoder.backbone.layer3.2.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 367333.74177583784,
+        "ok": true,
+        "tolerance": 36.73338417758379
+      },
+      "encoder.backbone.layer3.20.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 105536.59154615206,
+        "ok": true,
+        "tolerance": 10.553669154615207
+      },
+      "encoder.backbone.layer3.20.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 169160.7645441937,
+        "ok": true,
+        "tolerance": 16.916086454419368
+      },
+      "encoder.backbone.layer3.20.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 91430.9198156578,
+        "ok": true,
+        "tolerance": 9.143101981565781
+      },
+      "encoder.backbone.layer3.20.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 164906.5791698752,
+        "ok": true,
+        "tolerance": 16.49066791698752
+      },
+      "encoder.backbone.layer3.20.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 141461.55360680615,
+        "ok": true,
+        "tolerance": 14.146165360680616
+      },
+      "encoder.backbone.layer3.20.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 326223.35917783965,
+        "ok": true,
+        "tolerance": 32.62234591778397
+      },
+      "encoder.backbone.layer3.20.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 698868.7417781495,
+        "ok": true,
+        "tolerance": 69.88688417781496
+      },
+      "encoder.backbone.layer3.20.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 807981.0424866725,
+        "ok": true,
+        "tolerance": 80.79811424866726
+      },
+      "encoder.backbone.layer3.20.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 824182.6776617854,
+        "ok": true,
+        "tolerance": 82.41827776617855
+      },
+      "encoder.backbone.layer3.21.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 76252.58357563513,
+        "ok": true,
+        "tolerance": 7.625268357563513
+      },
+      "encoder.backbone.layer3.21.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 153931.51313191786,
+        "ok": true,
+        "tolerance": 15.393161313191786
+      },
+      "encoder.backbone.layer3.21.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 81683.53115875529,
+        "ok": true,
+        "tolerance": 8.168363115875529
+      },
+      "encoder.backbone.layer3.21.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 151464.32816615637,
+        "ok": true,
+        "tolerance": 15.146442816615638
+      },
+      "encoder.backbone.layer3.21.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 148509.2290228599,
+        "ok": true,
+        "tolerance": 14.850932902285988
+      },
+      "encoder.backbone.layer3.21.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 411642.6532065577,
+        "ok": true,
+        "tolerance": 41.164275320655776
+      },
+      "encoder.backbone.layer3.21.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 741817.5161580124,
+        "ok": true,
+        "tolerance": 74.18176161580125
+      },
+      "encoder.backbone.layer3.21.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 754533.0099201723,
+        "ok": true,
+        "tolerance": 75.45331099201724
+      },
+      "encoder.backbone.layer3.21.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 940019.7116337124,
+        "ok": true,
+        "tolerance": 94.00198116337125
+      },
+      "encoder.backbone.layer3.22.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 108835.62104126674,
+        "ok": true,
+        "tolerance": 10.883572104126674
+      },
+      "encoder.backbone.layer3.22.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 219524.85217563016,
+        "ok": true,
+        "tolerance": 21.952495217563015
+      },
+      "encoder.backbone.layer3.22.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 111408.14884278494,
+        "ok": true,
+        "tolerance": 11.140824884278494
+      },
+      "encoder.backbone.layer3.22.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 190846.8880415799,
+        "ok": true,
+        "tolerance": 19.08469880415799
+      },
+      "encoder.backbone.layer3.22.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 175850.15424783397,
+        "ok": true,
+        "tolerance": 17.585025424783396
+      },
+      "encoder.backbone.layer3.22.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 444135.60126924206,
+        "ok": true,
+        "tolerance": 44.41357012692421
+      },
+      "encoder.backbone.layer3.22.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 857019.836896099,
+        "ok": true,
+        "tolerance": 85.7019936896099
+      },
+      "encoder.backbone.layer3.22.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 859212.743850447,
+        "ok": true,
+        "tolerance": 85.92128438504471
+      },
+      "encoder.backbone.layer3.22.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 1037499.9116245884,
+        "ok": true,
+        "tolerance": 103.75000116245884
+      },
+      "encoder.backbone.layer3.3.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 48071.150092893826,
+        "ok": true,
+        "tolerance": 4.807125009289383
+      },
+      "encoder.backbone.layer3.3.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 68685.60863495842,
+        "ok": true,
+        "tolerance": 6.868570863495842
+      },
+      "encoder.backbone.layer3.3.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 55710.279138836726,
+        "ok": true,
+        "tolerance": 5.571037913883672
+      },
+      "encoder.backbone.layer3.3.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 79688.3423751811,
+        "ok": true,
+        "tolerance": 7.968844237518111
+      },
+      "encoder.backbone.layer3.3.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 107015.5186018233,
+        "ok": true,
+        "tolerance": 10.70156186018233
+      },
+      "encoder.backbone.layer3.3.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 89496.97365235542,
+        "ok": true,
+        "tolerance": 8.949707365235541
+      },
+      "encoder.backbone.layer3.3.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 234530.73533594102,
+        "ok": true,
+        "tolerance": 23.453083533594103
+      },
+      "encoder.backbone.layer3.3.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 265055.7655942983,
+        "ok": true,
+        "tolerance": 26.505586559429833
+      },
+      "encoder.backbone.layer3.3.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 252190.7449041678,
+        "ok": true,
+        "tolerance": 25.21908449041678
+      },
+      "encoder.backbone.layer3.4.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 38563.47061118641,
+        "ok": true,
+        "tolerance": 3.856357061118641
+      },
+      "encoder.backbone.layer3.4.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 72519.05210902971,
+        "ok": true,
+        "tolerance": 7.251915210902971
+      },
+      "encoder.backbone.layer3.4.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 52374.333544252986,
+        "ok": true,
+        "tolerance": 5.237443354425299
+      },
+      "encoder.backbone.layer3.4.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 74077.17701756032,
+        "ok": true,
+        "tolerance": 7.4077277017560315
+      },
+      "encoder.backbone.layer3.4.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 105479.74438285024,
+        "ok": true,
+        "tolerance": 10.547984438285024
+      },
+      "encoder.backbone.layer3.4.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 95632.7819810831,
+        "ok": true,
+        "tolerance": 9.56328819810831
+      },
+      "encoder.backbone.layer3.4.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 198917.09482394115,
+        "ok": true,
+        "tolerance": 19.891719482394116
+      },
+      "encoder.backbone.layer3.4.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 259815.08699281412,
+        "ok": true,
+        "tolerance": 25.981518699281413
+      },
+      "encoder.backbone.layer3.4.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 286015.35816622444,
+        "ok": true,
+        "tolerance": 28.601545816622444
+      },
+      "encoder.backbone.layer3.5.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 61604.02274409085,
+        "ok": true,
+        "tolerance": 6.160412274409085
+      },
+      "encoder.backbone.layer3.5.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 95590.17257355976,
+        "ok": true,
+        "tolerance": 9.559027257355975
+      },
+      "encoder.backbone.layer3.5.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 62312.53411665161,
+        "ok": true,
+        "tolerance": 6.231263411665161
+      },
+      "encoder.backbone.layer3.5.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 94616.39248311424,
+        "ok": true,
+        "tolerance": 9.461649248311424
+      },
+      "encoder.backbone.layer3.5.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 110375.6662586131,
+        "ok": true,
+        "tolerance": 11.03757662586131
+      },
+      "encoder.backbone.layer3.5.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 130161.12386474546,
+        "ok": true,
+        "tolerance": 13.016122386474546
+      },
+      "encoder.backbone.layer3.5.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 344663.03326713754,
+        "ok": true,
+        "tolerance": 34.46631332671376
+      },
+      "encoder.backbone.layer3.5.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 446967.36614074034,
+        "ok": true,
+        "tolerance": 44.69674661407404
+      },
+      "encoder.backbone.layer3.5.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 382453.8586006375,
+        "ok": true,
+        "tolerance": 38.24539586006376
+      },
+      "encoder.backbone.layer3.6.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 60871.76627900837,
+        "ok": true,
+        "tolerance": 6.087186627900837
+      },
+      "encoder.backbone.layer3.6.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 95024.08991904308,
+        "ok": true,
+        "tolerance": 9.502418991904308
+      },
+      "encoder.backbone.layer3.6.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 65303.724616023246,
+        "ok": true,
+        "tolerance": 6.530382461602325
+      },
+      "encoder.backbone.layer3.6.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 110671.73898199489,
+        "ok": true,
+        "tolerance": 11.067183898199488
+      },
+      "encoder.backbone.layer3.6.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 110348.20766895238,
+        "ok": true,
+        "tolerance": 11.034830766895238
+      },
+      "encoder.backbone.layer3.6.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 134028.2421388158,
+        "ok": true,
+        "tolerance": 13.402834213881581
+      },
+      "encoder.backbone.layer3.6.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 319159.9057530751,
+        "ok": true,
+        "tolerance": 31.91600057530751
+      },
+      "encoder.backbone.layer3.6.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 450274.6199144293,
+        "ok": true,
+        "tolerance": 45.02747199144294
+      },
+      "encoder.backbone.layer3.6.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 437884.9828316962,
+        "ok": true,
+        "tolerance": 43.78850828316963
+      },
+      "encoder.backbone.layer3.7.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 69709.47207877183,
+        "ok": true,
+        "tolerance": 6.970957207877182
+      },
+      "encoder.backbone.layer3.7.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 124002.1926909161,
+        "ok": true,
+        "tolerance": 12.40022926909161
+      },
+      "encoder.backbone.layer3.7.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 78809.01493765741,
+        "ok": true,
+        "tolerance": 7.880911493765741
+      },
+      "encoder.backbone.layer3.7.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 136402.74883134413,
+        "ok": true,
+        "tolerance": 13.640284883134413
+      },
+      "encoder.backbone.layer3.7.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 109809.42636204399,
+        "ok": true,
+        "tolerance": 10.9809526362044
+      },
+      "encoder.backbone.layer3.7.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 264562.06762901915,
+        "ok": true,
+        "tolerance": 26.456216762901917
+      },
+      "encoder.backbone.layer3.7.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 399503.7378338351,
+        "ok": true,
+        "tolerance": 39.950383783383515
+      },
+      "encoder.backbone.layer3.7.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 577827.7869088524,
+        "ok": true,
+        "tolerance": 57.78278869088525
+      },
+      "encoder.backbone.layer3.7.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 626149.9530043207,
+        "ok": true,
+        "tolerance": 62.61500530043208
+      },
+      "encoder.backbone.layer3.8.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 82574.75666884508,
+        "ok": true,
+        "tolerance": 8.257485666884508
+      },
+      "encoder.backbone.layer3.8.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 142437.6735711941,
+        "ok": true,
+        "tolerance": 14.24377735711941
+      },
+      "encoder.backbone.layer3.8.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 80349.22809544209,
+        "ok": true,
+        "tolerance": 8.034932809544209
+      },
+      "encoder.backbone.layer3.8.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 138268.63565430368,
+        "ok": true,
+        "tolerance": 13.826873565430368
+      },
+      "encoder.backbone.layer3.8.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 107265.47770630223,
+        "ok": true,
+        "tolerance": 10.726557770630224
+      },
+      "encoder.backbone.layer3.8.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 180922.31704235045,
+        "ok": true,
+        "tolerance": 18.092241704235047
+      },
+      "encoder.backbone.layer3.8.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 427706.7473287069,
+        "ok": true,
+        "tolerance": 42.7706847328707
+      },
+      "encoder.backbone.layer3.8.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 574565.7728006663,
+        "ok": true,
+        "tolerance": 57.456587280066636
+      },
+      "encoder.backbone.layer3.8.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 527492.4556683002,
+        "ok": true,
+        "tolerance": 52.74925556683002
+      },
+      "encoder.backbone.layer3.9.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 61776.980104047034,
+        "ok": true,
+        "tolerance": 6.177708010404704
+      },
+      "encoder.backbone.layer3.9.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 93180.35691362622,
+        "ok": true,
+        "tolerance": 9.318045691362622
+      },
+      "encoder.backbone.layer3.9.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 71296.88128293549,
+        "ok": true,
+        "tolerance": 7.1296981282935485
+      },
+      "encoder.backbone.layer3.9.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 109883.33483191617,
+        "ok": true,
+        "tolerance": 10.988343483191617
+      },
+      "encoder.backbone.layer3.9.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 112521.91153966387,
+        "ok": true,
+        "tolerance": 11.252201153966388
+      },
+      "encoder.backbone.layer3.9.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 159472.3830909953,
+        "ok": true,
+        "tolerance": 15.947248309099532
+      },
+      "encoder.backbone.layer3.9.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 349870.68133236293,
+        "ok": true,
+        "tolerance": 34.987078133236295
+      },
+      "encoder.backbone.layer3.9.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 427449.99350602867,
+        "ok": true,
+        "tolerance": 42.74500935060287
+      },
+      "encoder.backbone.layer3.9.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 445621.78537137364,
+        "ok": true,
+        "tolerance": 44.56218853713737
+      },
+      "encoder.backbone.layer4.0.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 273818.6509865363,
+        "ok": true,
+        "tolerance": 27.38187509865363
+      },
+      "encoder.backbone.layer4.0.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 628868.9492338141,
+        "ok": true,
+        "tolerance": 62.88690492338142
+      },
+      "encoder.backbone.layer4.0.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 268557.81912384933,
+        "ok": true,
+        "tolerance": 26.855791912384934
+      },
+      "encoder.backbone.layer4.0.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 481501.8501790263,
+        "ok": true,
+        "tolerance": 48.15019501790264
+      },
+      "encoder.backbone.layer4.0.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 243028.59355830346,
+        "ok": true,
+        "tolerance": 24.302869355830346
+      },
+      "encoder.backbone.layer4.0.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 305547.51280695194,
+        "ok": true,
+        "tolerance": 30.554761280695196
+      },
+      "encoder.backbone.layer4.0.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 1517503.3409808755,
+        "ok": true,
+        "tolerance": 151.75034409808757
+      },
+      "encoder.backbone.layer4.0.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 1985799.96032673,
+        "ok": true,
+        "tolerance": 198.58000603267303
+      },
+      "encoder.backbone.layer4.0.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 2591826.587526927,
+        "ok": true,
+        "tolerance": 259.1826687526927
+      },
+      "encoder.backbone.layer4.0.downsample.0.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 3045491.6574673466,
+        "ok": true,
+        "tolerance": 304.54917574673465
+      },
+      "encoder.backbone.layer4.0.downsample.1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 243028.59355830346,
+        "ok": true,
+        "tolerance": 24.302869355830346
+      },
+      "encoder.backbone.layer4.0.downsample.1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 307255.78866064484,
+        "ok": true,
+        "tolerance": 30.725588866064484
+      },
+      "encoder.backbone.layer4.1.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 212385.48528065087,
+        "ok": true,
+        "tolerance": 21.238558528065088
+      },
+      "encoder.backbone.layer4.1.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 365134.8374545225,
+        "ok": true,
+        "tolerance": 36.51349374545225
+      },
+      "encoder.backbone.layer4.1.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 352629.4080795438,
+        "ok": true,
+        "tolerance": 35.26295080795438
+      },
+      "encoder.backbone.layer4.1.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 581206.9957735047,
+        "ok": true,
+        "tolerance": 58.120709577350475
+      },
+      "encoder.backbone.layer4.1.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 312167.85992920556,
+        "ok": true,
+        "tolerance": 31.216795992920556
+      },
+      "encoder.backbone.layer4.1.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 289425.2830417769,
+        "ok": true,
+        "tolerance": 28.942538304177692
+      },
+      "encoder.backbone.layer4.1.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 1166159.16678836,
+        "ok": true,
+        "tolerance": 116.61592667883602
+      },
+      "encoder.backbone.layer4.1.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 2247070.548475055,
+        "ok": true,
+        "tolerance": 224.7070648475055
+      },
+      "encoder.backbone.layer4.1.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 2263950.6138004623,
+        "ok": true,
+        "tolerance": 226.39507138004626
+      },
+      "encoder.backbone.layer4.2.bn1.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 427780.0822988972,
+        "ok": true,
+        "tolerance": 42.778018229889724
+      },
+      "encoder.backbone.layer4.2.bn1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 848173.0798905987,
+        "ok": true,
+        "tolerance": 84.81731798905987
+      },
+      "encoder.backbone.layer4.2.bn2.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 507165.2227737161,
+        "ok": true,
+        "tolerance": 50.71653227737161
+      },
+      "encoder.backbone.layer4.2.bn2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 1288259.9342013912,
+        "ok": true,
+        "tolerance": 128.82600342013913
+      },
+      "encoder.backbone.layer4.2.bn3.bias": {
+        "absolute_error": 0.0,
+        "native_norm": 408195.1095261351,
+        "ok": true,
+        "tolerance": 40.819520952613516
+      },
+      "encoder.backbone.layer4.2.bn3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 599391.0821496139,
+        "ok": true,
+        "tolerance": 59.9391182149614
+      },
+      "encoder.backbone.layer4.2.conv1.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 2087538.7929435878,
+        "ok": true,
+        "tolerance": 208.7538892943588
+      },
+      "encoder.backbone.layer4.2.conv2.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 4562014.498794506,
+        "ok": true,
+        "tolerance": 456.2014598794506
+      },
+      "encoder.backbone.layer4.2.conv3.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 5948259.943340174,
+        "ok": true,
+        "tolerance": 594.8260043340174
+      },
+      "encoder.local_conv.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 10307058.401196616,
+        "ok": true,
+        "tolerance": 1030.7058501196616
+      },
+      "pcm.k_joint.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 39238.08285061584,
+        "ok": true,
+        "tolerance": 3.9238182850615844
+      },
+      "pcm.k_query.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 4492.004535272279,
+        "ok": true,
+        "tolerance": 0.44921045352722794
+      },
+      "pcm.k_support.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 459.5715786697049,
+        "ok": true,
+        "tolerance": 0.04596715786697049
+      },
+      "pcm.q_joint.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 39440.70320054275,
+        "ok": true,
+        "tolerance": 3.9440803200542756
+      },
+      "pcm.q_query.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 4335.664299326256,
+        "ok": true,
+        "tolerance": 0.43357642993262563
+      },
+      "pcm.q_support.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 455.1216961960531,
+        "ok": true,
+        "tolerance": 0.04552216961960531
+      },
+      "pcm.v_joint.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 114421.20491440097,
+        "ok": true,
+        "tolerance": 11.442130491440096
+      },
+      "pcm.v_query.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 2048796.6763441225,
+        "ok": true,
+        "tolerance": 204.87967763441227
+      },
+      "pcm.v_support.weight": {
+        "absolute_error": 0.0,
+        "native_norm": 80999.0169213388,
+        "ok": true,
+        "tolerance": 8.09991169213388
+      }
+    },
+    "status": "adjudicated_expanded_backward_discrepancy",
+    "thresholds": {
+      "absolute_tolerance": 1e-05,
+      "relative_tolerance": 0.0001
+    }
+  },
+  "transport": {
+    "device": "xpu:0",
+    "maximum": 0.015455295331776142,
+    "minimum": 0.0021055443212389946,
+    "requires_grad": true
+  }
+}

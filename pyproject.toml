@@ -1,0 +1,10 @@
+[project]
+name = "pmcr-prototype"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "CPU-first research prototype of PMCR few-shot medical segmentation"
+dependencies = ["torch>=2.2", "numpy>=1.26"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv-xpu212"

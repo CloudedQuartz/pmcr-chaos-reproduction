@@ -1,0 +1,49 @@
+{
+  "status": "completed-artifacts-verified-scientific-regression-unresolved",
+  "claim": "preliminary-single-organ-single-fold-independent-reconstruction",
+  "factors": ["pcm", "crr", "dice_loss"],
+  "scope": {"fold": 0, "novel_class": 2, "organ": "right_kidney", "setting": 1, "seed": 1234, "ssl_steps": 10000, "supervised_steps_per_cell": 2000, "query_ids": ["1", "2", "3", "5"], "support_id": "8", "support_slices": [5, 11, 17], "evaluation": "partition-matched-one-shot P3 ROI-volume Dice, mean of four case Dice"},
+  "verification": {
+    "performed_by": "main session after independent audit helper timed out",
+    "all_eight_final_checkpoint_file_sha256_match_evaluations_and_journal": true,
+    "all_eight_finished_at_fixed_endpoint_on_xpu": true,
+    "all_eight_common_config_protocol_and_factor_flags_checked": true,
+    "all_eight_augmented_episode_and_sampler_rng_hashes_equal": true,
+    "all_eight_case_identities_tp_fp_fn_derived_dice_and_means_checked": true,
+    "ssl_source_and_dataset_manifest_sha256_unchanged": true,
+    "method_source_files_match_queue_start_hashes": true,
+    "journal_completed_all_eight_once": true,
+    "episode_hash": "f08b889c3fb0da4f44fd81a6b52a186489d3e2c3ad8302a8d70d09e9db10dcde",
+    "sampler_rng_sha256": "705f6b5979cb2ddc828139edb3304929ac635ee0aa282eed822efb7834d82369"
+  },
+  "cells": [
+    {"cell": "000", "dice_fraction": 0.8802709581493977, "training_hours": 0.7695628538377777},
+    {"cell": "001", "dice_fraction": 0.8699595588038271, "training_hours": 0.7500523829227779},
+    {"cell": "010", "dice_fraction": 0.8817542121236670, "training_hours": 0.6336209867863888},
+    {"cell": "011", "dice_fraction": 0.8711733441380015, "training_hours": 0.6981346229825006},
+    {"cell": "100", "dice_fraction": 0.3634562347557614, "training_hours": 0.7128423231025004},
+    {"cell": "101", "dice_fraction": 0.4130664217581407, "training_hours": 0.8112910519563886},
+    {"cell": "110", "dice_fraction": 0.4438876296967076, "training_hours": 0.7232415553561118},
+    {"cell": "111", "dice_fraction": 0.08722724082898672, "training_hours": 1.4830748628905557}
+  ],
+  "training_hours_total_excluding_evaluation_and_initial_ssl": 6.5818206398350005,
+  "primary_contrast": {"baseline": "001", "full": "111", "full_minus_baseline_percentage_points": -78.27323179748404},
+  "marginal_main_effects_percentage_points": {"definition": "mean of four factor-on cells minus mean of four factor-off cells; descriptive, interaction-dependent", "pcm": -54.888013654382426, "crr": -6.067768666994111, "dice_loss": -8.198561729914433},
+  "interpretation": [
+    "Every PCM-enabled cell regressed substantially relative to its matched PCM-off comparator.",
+    "CRR without PCM changed mean Dice by only +0.12 to +0.15 points; not evidence of a general or statistically established benefit.",
+    "Full-model training CE and Dice losses remained low while prototype loss decreased; the novel-organ regression is not explained merely by a non-finite run or a scoring decimal error.",
+    "The five-step finite-gradient gate established bounded numerical execution, not useful convergence or paper-method fidelity.",
+    "Auxiliary-loss dominance, representation/rank collapse, normalization/OT scale, batch-normalization behavior and base-organ overfitting remain hypotheses, not confirmed causes."
+  ],
+  "cpu_mathematical_probe": {
+    "scope": "Synthetic CPU tensors only, C256/S16 module, 4x4 feature grid, half-foreground 32x32 support mask; no CNN, clinical inference, GPU, optimizer steps, or checkpoint changes",
+    "constant_features_default_heads": {"loss_be": 1.0793318097057636e-6, "effective_s": 1, "rank": 1, "fg_count": 8, "ot_residual": 0.0},
+    "random_features_same_heads": {"loss_be": 0.40850794315338135, "effective_s": 8, "rank": 8, "fg_count": 8, "ot_residual": 3.203749656677246e-7},
+    "constant_features_temporary_identity_heads": {"loss_be": 0.0, "effective_s": 1, "rank": 1},
+    "conclusion": "Current PCM objective admits near-zero or zero loss on spatially non-discriminative features. This demonstrates a possible degeneracy, not that clinical checkpoints reached it or that it uniquely caused the regression."
+  },
+  "training_loss_caution": "The implemented global soft Dice sums both classes and all pixels; its denominator is 2N for normalized probabilities and one-hot targets. It equals one minus mean true-class probability. Low logged CE/global Dice therefore does not establish good sparse-foreground segmentation; base-training foreground TP/FP/FN are needed.",
+  "next_action": "Pause expanded training; source review and predefined base-training-only diagnostics before any recipe changes. Preserve full111 and baseline001 as predefined benchmark configurations; do not select a winning cell/checkpoint using these held-out results.",
+  "limitations": ["one organ, one fold, one seed", "fixed reduced training budget", "disclosed reconstruction conventions", "not directly comparable with paper organ/fold aggregates", "no significance or convergence claim", "paper-wide evaluation coverage remains the endpoint after the regression is resolved"]
+}

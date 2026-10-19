@@ -1,0 +1,309 @@
+{
+  "checks": {
+    "all_passed": true,
+    "checkpoint_105_present": true,
+    "device_xpu": true,
+    "fold_group_setting_seed": true,
+    "logged_steps_101_to_105": true,
+    "original_run_unchanged": true,
+    "preflight_ok": true,
+    "resumed_from_step_100": true,
+    "state_finished": true,
+    "steps_executed_105": true,
+    "steps_requested_105": true,
+    "train_returned": true
+  },
+  "created_by": "one-off probe script using only pmcr.reproduction public API",
+  "elapsed": {
+    "controller_loop_seconds": 8.724435252996045,
+    "device_synchronize_after_train": true,
+    "steps_per_second": 12.035162959567167,
+    "train_api_definition": "wall clock around the train(config) call (device init excluded, model build/dataset load/restore/5 steps included)",
+    "train_api_seconds": 12.6585493149978
+  },
+  "kind": "exclusive sidecar (mode 'x'); nothing in this directory is overwritten",
+  "logged_steps": [
+    {
+      "lr": 0.001,
+      "provenance": {
+        "patient_id": "39",
+        "pseudo_id": 7,
+        "slice": 15
+      },
+      "step": 101,
+      "total": 0.6732731461524963
+    },
+    {
+      "lr": 0.001,
+      "provenance": {
+        "patient_id": "13",
+        "pseudo_id": 1,
+        "slice": 23
+      },
+      "step": 102,
+      "total": 0.20110011100769043
+    },
+    {
+      "lr": 0.001,
+      "provenance": {
+        "patient_id": "31",
+        "pseudo_id": 11,
+        "slice": 17
+      },
+      "step": 103,
+      "total": 0.2511032819747925
+    },
+    {
+      "lr": 0.001,
+      "provenance": {
+        "patient_id": "38",
+        "pseudo_id": 9,
+        "slice": 1
+      },
+      "step": 104,
+      "total": 0.18425121903419495
+    },
+    {
+      "lr": 0.001,
+      "provenance": {
+        "patient_id": "36",
+        "pseudo_id": 1,
+        "slice": 24
+      },
+      "step": 105,
+      "total": 0.004899787250906229
+    }
+  ],
+  "origin_run_dir": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-pilot-20261002",
+  "original_run_artifacts": {
+    "digest_after": [
+      [
+        "benchmark.json",
+        2014,
+        1790978290690265689
+      ],
+      [
+        "checkpoint-00000025.pt",
+        344949671,
+        1790978229267401275
+      ],
+      [
+        "checkpoint-00000050.pt",
+        344949671,
+        1790978249731395937
+      ],
+      [
+        "checkpoint-00000075.pt",
+        344949607,
+        1790978270155390571
+      ],
+      [
+        "checkpoint-00000100.pt",
+        344949607,
+        1790978290419385365
+      ],
+      [
+        "manifest.json",
+        2093,
+        1790978290684920250
+      ],
+      [
+        "metrics.jsonl",
+        2579,
+        1790978289527385594
+      ]
+    ],
+    "digest_before": [
+      [
+        "benchmark.json",
+        2014,
+        1790978290690265689
+      ],
+      [
+        "checkpoint-00000025.pt",
+        344949671,
+        1790978229267401275
+      ],
+      [
+        "checkpoint-00000050.pt",
+        344949671,
+        1790978249731395937
+      ],
+      [
+        "checkpoint-00000075.pt",
+        344949607,
+        1790978270155390571
+      ],
+      [
+        "checkpoint-00000100.pt",
+        344949607,
+        1790978290419385365
+      ],
+      [
+        "manifest.json",
+        2093,
+        1790978290684920250
+      ],
+      [
+        "metrics.jsonl",
+        2579,
+        1790978289527385594
+      ]
+    ],
+    "path": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-pilot-20261002",
+    "unchanged": true
+  },
+  "probe": "chaos-alp-f0-g0-pilot-20261002 resume 100->105",
+  "resume_checkpoint": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-pilot-20261002/checkpoint-00000100.pt",
+  "resume_run_dir_entries": [
+    "checkpoint-00000105.pt",
+    "manifest.json",
+    "metrics.jsonl"
+  ],
+  "resume_validation": {
+    "captured_controller_rng_keys": [
+      "cached_gaussian",
+      "has_gauss",
+      "keys",
+      "name",
+      "pos"
+    ],
+    "captured_controller_rng_pos": 150,
+    "captured_rng_keys": [
+      "numpy",
+      "python",
+      "torch_cpu",
+      "torch_cuda",
+      "torch_version",
+      "torch_xpu"
+    ],
+    "captured_rng_torch_xpu_entries": 1,
+    "checkpoint": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-pilot-20261002/checkpoint-00000100.pt",
+    "checkpoint_coco_sha256": "586e9e4e203fcbf17e1ad45533d8d33ab133fc762bf03101c5dd743995c08c0d",
+    "checkpoint_config_subset": {
+      "device": "xpu",
+      "fold": 0,
+      "group": 0,
+      "processed": "data/chaos/processed",
+      "seed": 1234,
+      "setting": 1,
+      "steps": 100,
+      "weights": "data/weights/deeplabv3_resnet101_coco-586e9e4e.pth"
+    },
+    "checkpoint_dataset_manifest_sha256": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4",
+    "checkpoint_device": "xpu",
+    "checkpoint_format": "pmcr-reproduction-ssl-alp-v1",
+    "checkpoint_global_step": 100,
+    "checkpoint_scheduler_last_epoch": 100,
+    "checkpoint_scheduler_recipe": {
+      "gamma": 0.95,
+      "name": "StepLR",
+      "step_size": 1000
+    },
+    "preflight_errors": [],
+    "preflight_ok": true,
+    "strict_validation_delegated_to": "pmcr.reproduction.train.SSLController._validate_resume inside train(): fold/group/seed/setting, patient split, class groups, dataset manifest sha256, COCO encoder sha256 and scheduler recipe are re-checked against this run's dataset, weights and recipe before any step is executed"
+  },
+  "resumed_from_step": 100,
+  "run_summary": {
+    "checkpoints": [
+      "checkpoint-00000105.pt"
+    ],
+    "device": "xpu",
+    "device_properties": {
+      "device_count": 1,
+      "index": 0,
+      "name": "Intel(R) Graphics [0x64a0]",
+      "total_memory_bytes": 27173502976,
+      "type": "xpu"
+    },
+    "elapsed_seconds": 8.724435252996045,
+    "fold": 0,
+    "group": 0,
+    "manifest_path": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-pilot-20261002-resume/manifest.json",
+    "metrics_path": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-pilot-20261002-resume/metrics.jsonl",
+    "query_ids": [
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "resumed_from_step": 100,
+    "run_dir": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-pilot-20261002-resume",
+    "seed": 1234,
+    "setting": 1,
+    "state": "finished",
+    "steps_executed": 105,
+    "steps_per_second": 12.035162959567167,
+    "steps_requested": 105,
+    "support_id": "8",
+    "test_classes": [
+      2,
+      3
+    ],
+    "train_classes": [
+      1,
+      4
+    ],
+    "train_ids": [
+      "10",
+      "13",
+      "15",
+      "19",
+      "20",
+      "21",
+      "22",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "37",
+      "38",
+      "39"
+    ]
+  },
+  "state": "finished",
+  "steps_executed": 105,
+  "steps_requested": 105,
+  "torch_xpu_memory": {
+    "current": {
+      "memory_allocated_bytes": 0,
+      "memory_reserved_bytes": 1447034880
+    },
+    "device_index": 0,
+    "device_name": "Intel(R) Graphics [0x64a0]",
+    "device_type": "xpu",
+    "excludes": "memory held by the Level Zero driver outside the PyTorch caching allocator, other processes, and any other device consumer",
+    "is_total_hardware_peak": false,
+    "max_memory_allocated": 1318188032,
+    "max_memory_reserved": 1447034880,
+    "memory_allocated": 0,
+    "memory_reserved": 1447034880,
+    "peak": {
+      "max_memory_allocated_bytes": 1318188032,
+      "max_memory_reserved_bytes": 1447034880
+    },
+    "reset_peak_memory_stats_called_before_train": true,
+    "reset_target": "device_index",
+    "scope": "torch.xpu caching-allocator statistics only (PyTorch-tracked)",
+    "synchronize_called_after_train": true,
+    "torch_version": "2.12.0+xpu"
+  },
+  "torch_xpu_memory_note": "peak/current figures are PyTorch caching-allocator values; they are NOT total hardware peak and exclude anything allocated outside the PyTorch heap",
+  "train_config": {
+    "device": "xpu",
+    "fold": 0,
+    "group": 0,
+    "log_every": 1,
+    "num_workers": 0,
+    "processed": "data/chaos/processed",
+    "resume": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-pilot-20261002/checkpoint-00000100.pt",
+    "run_dir": "/home/ayanp/courseWork/project-1/base/runs/chaos-alp-f0-g0-pilot-20261002-resume",
+    "seed": 1234,
+    "setting": 1,
+    "snapshot_every": 25,
+    "steps": 105,
+    "weights": "data/weights/deeplabv3_resnet101_coco-586e9e4e.pth"
+  }
+}

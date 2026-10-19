@@ -1,0 +1,599 @@
+{
+  "budget": {
+    "autograd_grad_calls": 7,
+    "checkpoints_read": 0,
+    "dataset_files_read": 0,
+    "files_written": [
+      "/home/ayanp/courseWork/project-1/base/runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/diagnostic-equation-contract-v1/equation-contract-report.json"
+    ],
+    "gpu_work": 0,
+    "memory_bank_objects": 0,
+    "optimizer_objects_constructed": 0,
+    "optimizer_updates": 0,
+    "real_model_forward_calls": 0,
+    "training_backward_calls": 0
+  },
+  "case": {
+    "channels": 7,
+    "design": "rank-k separated low-rank series, full-rank factors",
+    "fp64": true,
+    "n_query": 11,
+    "n_support": 9,
+    "rank_k": 4,
+    "scale": 0.05,
+    "seed": 20261014
+  },
+  "checks": {
+    "archived_class3_decomposition_absent": {
+      "measured": {
+        "class_id": 3,
+        "failed_decomposition": null
+      },
+      "ok": true
+    },
+    "archived_status_zero_optimizer_calls": {
+      "measured": {
+        "attempted": 0,
+        "status": "stopped_failed_gate"
+      },
+      "ok": true
+    },
+    "autograd_matches_analytic_detached_bases": {
+      "measured": {
+        "query": {
+          "max_abs": 2.08166817117e-17,
+          "max_rel": 3.88797207779e-16
+        },
+        "support": {
+          "max_abs": 4.33680868994e-19,
+          "max_rel": 1.3020961682e-16
+        },
+        "tolerance": "auto_rtol/atol"
+      },
+      "ok": true
+    },
+    "cpu_only_no_accelerator_work": {
+      "measured": {},
+      "ok": true
+    },
+    "decomposition_identity_half_squared_norm": {
+      "measured": {
+        "max_abs": 2.16840434497e-19,
+        "max_rel": 1.23932161707e-16,
+        "tolerance": "decomp_rtol/atol"
+      },
+      "ok": true
+    },
+    "descent_direction_opposes_features": {
+      "measured": {
+        "query": 0.9999999999999465,
+        "support": 0.7599168776684939
+      },
+      "ok": true
+    },
+    "detached_reference_matches_full_spectral_gradient": {
+      "measured": {
+        "query": {
+          "max_abs": 4.16333634234e-17,
+          "max_rel": 7.77594432823e-16
+        },
+        "support": {
+          "max_abs": 1.08420217249e-18,
+          "max_rel": 3.25523986665e-16
+        }
+      },
+      "ok": true
+    },
+    "effective_rank_contract": {
+      "measured": {
+        "effective": 4,
+        "rank": 4
+      },
+      "ok": true
+    },
+    "euler_homogeneity_quartic": {
+      "measured": {
+        "dot_query": 0.008562500831343784,
+        "dot_support": 0.008562500831343784,
+        "energy": 0.004281250415671892,
+        "tolerance": "euler_rtol/atol"
+      },
+      "ok": true
+    },
+    "finite_difference_f64_oracle": {
+      "measured": {
+        "tolerance": "fd_rtol/atol",
+        "worst_rel": 5.88199798009e-07
+      },
+      "ok": true
+    },
+    "folder_is_fresh": {
+      "measured": {
+        "entries": [
+          "run.py"
+        ]
+      },
+      "ok": true
+    },
+    "frozen_inventory_preserved": {
+      "measured": {
+        "frozen_files": 58,
+        "mismatches": []
+      },
+      "ok": true
+    },
+    "frozen_required_sources_match_manifest": {
+      "measured": {
+        "pinned_count": 5
+      },
+      "ok": true
+    },
+    "gate_counterexample_clip_preserves_sign": {
+      "measured": {
+        "clipping_preserves_sign": true,
+        "raw_gradient": [
+          1.0,
+          -0.09999999999999998
+        ]
+      },
+      "ok": true
+    },
+    "gate_counterexample_initial_reversal": {
+      "measured": {
+        "margin_seg": 2.0,
+        "margin_tot": -0.9
+      },
+      "ok": true
+    },
+    "gate_counterexample_stationary_improves_all": {
+      "measured": {
+        "aux_at_star": 0.7899999999999999,
+        "aux_weight_lambda": 1.0,
+        "closed_form_min": -0.09999999999999998,
+        "grad_at_stationary": [
+          0.0,
+          0.0
+        ],
+        "hessian_diag": [
+          10.0,
+          0.09999999999999999
+        ],
+        "margin_at_star": 0.8999999999999999,
+        "seg_at_star": -0.8899999999999999,
+        "stationary_point": [
+          -0.1,
+          0.9999999999999999
+        ],
+        "total_initial": 0.0,
+        "total_min": -0.09999999999999999
+      },
+      "ok": true
+    },
+    "global_rng_unchanged": {
+      "measured": {},
+      "ok": true
+    },
+    "native_component_gradient_additivity_0": {
+      "measured": {
+        "error": {
+          "max_abs": 1.30104260698e-18,
+          "max_rel": 2.49194866234e-16
+        }
+      },
+      "ok": true
+    },
+    "native_component_gradient_additivity_1": {
+      "measured": {
+        "error": {
+          "max_abs": 1.73472347598e-18,
+          "max_rel": 3.36286126596e-16
+        }
+      },
+      "ok": true
+    },
+    "native_component_gradient_additivity_10": {
+      "measured": {
+        "error": {
+          "max_abs": 1.69406589451e-21,
+          "max_rel": 3.45766697295e-16
+        }
+      },
+      "ok": true
+    },
+    "native_component_gradient_additivity_2": {
+      "measured": {
+        "error": {
+          "max_abs": 9.0472879498e-26,
+          "max_rel": 3.3410693048e-16
+        }
+      },
+      "ok": true
+    },
+    "native_component_gradient_additivity_3": {
+      "measured": {
+        "error": {
+          "max_abs": 5.16987882846e-26,
+          "max_rel": 3.12487143501e-16
+        }
+      },
+      "ok": true
+    },
+    "native_component_gradient_additivity_4": {
+      "measured": {
+        "error": {
+          "max_abs": 1.69406589451e-21,
+          "max_rel": 1.74436014958e-16
+        }
+      },
+      "ok": true
+    },
+    "native_component_gradient_additivity_5": {
+      "measured": {
+        "error": {
+          "max_abs": 3.23117426779e-26,
+          "max_rel": 4.66316189439e-16
+        }
+      },
+      "ok": true
+    },
+    "native_component_gradient_additivity_6": {
+      "measured": {
+        "error": {
+          "max_abs": 9.69352280336e-27,
+          "max_rel": 2.17514142472e-16
+        }
+      },
+      "ok": true
+    },
+    "native_component_gradient_additivity_7": {
+      "measured": {
+        "error": {
+          "max_abs": 1.69406589451e-21,
+          "max_rel": 2.93453887083e-16
+        }
+      },
+      "ok": true
+    },
+    "native_component_gradient_additivity_8": {
+      "measured": {
+        "error": {
+          "max_abs": 4.84676140168e-27,
+          "max_rel": 3.44704792065e-16
+        }
+      },
+      "ok": true
+    },
+    "native_component_gradient_additivity_9": {
+      "measured": {
+        "error": {
+          "max_abs": 1.61558713389e-27,
+          "max_rel": 1.32438772494e-16
+        }
+      },
+      "ok": true
+    },
+    "native_loss_equals_two_half_forms": {
+      "measured": {
+        "native_residual": 3.33066907388e-16,
+        "production_loss": 0.00349934079274,
+        "received_loss": 0.00349934079274
+      },
+      "ok": true
+    },
+    "native_pipeline_loss_reproduced": {
+      "measured": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "tolerance": "pipe_rtol/atol"
+      },
+      "ok": true
+    },
+    "no_optimizer_backward_or_bank": {
+      "measured": {},
+      "ok": true
+    },
+    "norm_derivative_negative_under_descent": {
+      "measured": {
+        "minus_4E": -0.01712500166268757,
+        "query": -0.01712500166268757,
+        "support": -0.01712500166268757,
+        "tolerance": "euler_rtol/atol"
+      },
+      "ok": true
+    },
+    "production_bases_detached": {
+      "measured": {},
+      "ok": true
+    },
+    "production_bases_within_f32_tolerance": {
+      "measured": {
+        "left_vectors": {
+          "max_abs": 2.62124347006e-07,
+          "max_rel": 4.11439414263e-07
+        },
+        "right_vectors": {
+          "max_abs": 2.66740586785e-07,
+          "max_rel": 4.00434814739e-07
+        },
+        "spectrum": {
+          "max_abs": 1.07288360522e-08,
+          "max_rel": 2.14576721044e-07
+        },
+        "tolerance": "f32_rtol/atol"
+      },
+      "ok": true
+    },
+    "rawref_identity_f64_oracle": {
+      "measured": {
+        "max_abs": 3.46944695195e-17,
+        "max_rel": 6.93889390391e-16,
+        "tolerance": "f64_rtol/atol"
+      },
+      "ok": true
+    },
+    "rawref_identity_production_f32": {
+      "measured": {
+        "max_abs": 9.14082832161e-09,
+        "max_rel": 1.82816566432e-07,
+        "tolerance": "f32_rtol/atol"
+      },
+      "ok": true
+    },
+    "report_absent_before_run": {
+      "measured": {},
+      "ok": true
+    },
+    "tolerances_never_loosened": {
+      "measured": {},
+      "ok": true
+    },
+    "uniform_scale_c2_energy_x16_oracle": {
+      "measured": {
+        "energy": 0.06850000000000007,
+        "ratio": 16.0,
+        "tolerance": "f64_rtol/atol"
+      },
+      "ok": true
+    },
+    "uniform_scale_c2_energy_x16_production": {
+      "measured": {
+        "energy": 0.06850000665075028,
+        "ratio": 16.0,
+        "tolerance": "f32_rtol/atol"
+      },
+      "ok": true
+    }
+  },
+  "device": {
+    "accelerator_kernels_launched": 0,
+    "accelerator_probe_performed": false,
+    "accelerator_used": false,
+    "device": "cpu",
+    "torch_num_threads": 2
+  },
+  "generated_utc": "2026-10-18T16:55:16.015724+00:00",
+  "kind": "pmcr-diagnostic-equation-contract-v1",
+  "notes": [
+    "frozen driver hashed as production CLI pmcr/reproduction/__main__.py and frozen experimental driver experimental-clip1-pilot-v1/run.py",
+    "production-f32 finite differences are reported, not asserted: float32 basis rounding (~1e-7 relative) divided by 2h=2e-5 dominates the derivative (measured worst rel 0.932); the preregistered fd tolerance is allocated to the float64 oracle path",
+    "prior helper numeric-gradient loop is superseded: all counterexample numbers here are closed-form analytic evaluations at explicit points"
+  ],
+  "python": "3.12.3",
+  "sections": {
+    "archived_failure": {
+      "attempted_optimizer_calls": 0,
+      "attribution_policy": "the first full-model case shares no fingerprint with the failed class-3 episode, whose be_decomposition is null; its gradient proportions are NOT attributed to class 3, and no real-method repair is inferred from either case",
+      "error": "total loss reverses positive segmentation foreground direction",
+      "failed_be_decomposition": null,
+      "failed_class_id": 3,
+      "failed_foreground_direction": {
+        "segmentation": 8.484349250793457,
+        "total": -8141264.0
+      },
+      "failed_losses": {
+        "dice": 0.0135101079941,
+        "pcm": 1699915.25,
+        "segmentation": 0.00822177343071,
+        "total": 849957.625
+      },
+      "failed_pcm_residual": 2.03773379326e-06,
+      "first_full_model_case": {
+        "class_id": 4,
+        "reference_related_numbers": {
+          "/components/reference/cosine_with_native": 0.995600884144,
+          "/components/reference/direction/background": 1008732544.0,
+          "/components/reference/direction/foreground": 525003520.0,
+          "/components/reference/norm": 29553440.171,
+          "/components/reference/signed_projection_fraction": 0.995240927699,
+          "/components/reference/value": 1644808.375,
+          "/groups/encoder/components/reference/cosine_with_native": 0.99997851784,
+          "/groups/encoder/components/reference/direction/background": 1008732544.0,
+          "/groups/encoder/components/reference/direction/foreground": 525003520.0,
+          "/groups/encoder/components/reference/norm": 29553440.171,
+          "/groups/encoder/components/reference/signed_projection_fraction": 1.00401227104,
+          "/groups/encoder/components/reference/value": 1644808.375
+        }
+      },
+      "source": "runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v1/experimental_report.json",
+      "status": "stopped_failed_gate"
+    },
+    "baselines": {
+      "cutoff_gap": {
+        "cap_binds": false,
+        "effective": 4,
+        "rank": 4,
+        "sigma_k1_over_threshold": 0.0363561250269,
+        "sigma_k_over_threshold": 190650.21875,
+        "threshold": 6.55651102299e-08
+      },
+      "energy_equals_sum_sigma_squared_f64": {
+        "max_abs": 3.46944695195e-18,
+        "max_rel": 8.10381769799e-16
+      },
+      "identity_f64_oracle": {
+        "max_abs": 3.46944695195e-17,
+        "max_rel": 6.93889390391e-16
+      },
+      "identity_production_f32": {
+        "max_abs": 9.14082832161e-09,
+        "max_rel": 1.82816566432e-07
+      },
+      "production_f32_vs_oracle": {
+        "left": {
+          "max_abs": 2.62124347006e-07,
+          "max_rel": 4.11439414263e-07
+        },
+        "right": {
+          "max_abs": 2.66740586785e-07,
+          "max_rel": 4.00434814739e-07
+        },
+        "spectrum": {
+          "max_abs": 1.07288360522e-08,
+          "max_rel": 2.14576721044e-07
+        }
+      },
+      "spectrum_oracle": [
+        0.05,
+        0.035,
+        0.02,
+        0.0125
+      ],
+      "spectrum_production": [
+        0.0500000007451,
+        0.0350000038743,
+        0.0200000107288,
+        0.0125000029802
+      ]
+    },
+    "gate_counterexample": {
+      "at_origin": {
+        "gate_fires": true,
+        "margin_direction_segment_only": 2.0,
+        "margin_direction_total": -0.9
+      },
+      "closed_form_consistency_error": 1.38777878078e-17,
+      "conclusion": "the gate is NOT necessary for composite-loss descent (the composite loss descends to an interior minimum where the segment loss and the margin also improve, although the first descent direction reverses the margin); the counterexample does NOT waive or relax the frozen conservative gate policy, which remains a deliberate, unvalidated engineering choice",
+      "hessian_positive_definite": true,
+      "lambda_aux": 1.0,
+      "margin_at_star": 0.8999999999999999,
+      "objectives": {
+        "auxiliary": [
+          4.5,
+          0.045,
+          2.0,
+          0.9
+        ],
+        "segment": [
+          0.5,
+          0.005,
+          -1.0,
+          -1.0
+        ],
+        "total": [
+          5.0,
+          0.049999999999999996,
+          1.0,
+          -0.09999999999999998
+        ]
+      },
+      "scope": "closed-form analytic quadratics only; no optimizer, no numerical-loop gradient",
+      "segment_loss_at_star": -0.8899999999999999,
+      "stationary_point": [
+        -0.1,
+        0.9999999999999999
+      ],
+      "total_loss": [
+        0.0,
+        -0.09999999999999999
+      ]
+    },
+    "native_raw_pipeline": {
+      "components": {
+        "cosine_weighted_reference": 0.445324959978,
+        "half_FA_sq": 8.28290821053e-10,
+        "half_FA_sq_share": 4.73108192222e-07,
+        "half_FR_sq": 0.00175074209832,
+        "half_FR_sq_share": 0.999999526892,
+        "minus_FA_cross": -1.07253023755e-06,
+        "minus_FA_cross_share": -0.000612614348602
+      },
+      "cutoff_gap": {
+        "cap_binds": true,
+        "sigma_effective_over_threshold": 241737.4375,
+        "threshold": 5.07886293022e-08
+      },
+      "device_only_cpu": true,
+      "effective": 4,
+      "gradient_additivity": {
+        "arguments": 11,
+        "includes_support_query_and_nine_heads": true,
+        "maximum_absolute_error": 1.734723475976807e-18,
+        "scope": "tiny synthetic production raw path, not class-3 attribution"
+      },
+      "half_squared_norm": 0.00174967039637,
+      "identity_error": {
+        "max_abs": 2.16840434497e-19,
+        "max_rel": 1.23932161707e-16
+      },
+      "loss_native": 0.00349934079274,
+      "mb_min_max": [
+        0.000162801082438,
+        0.000162801082501
+      ],
+      "rank": 7,
+      "reproduction_error": {
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "scope": "synthetic tiny raw float64 C=7 3x3 pipeline through ACTUAL production methods; an independent native build verified against _forward_shot; NOT the archived class-3 episode and not a gradient attribution",
+      "transport_residual": 3.33066907388e-16
+    },
+    "source_integrity": {
+      "frozen_inventory_files": 58,
+      "mismatches": [],
+      "required_hashes": {
+        "pmcr/reproduction/__main__.py": {
+          "frozen_manifest_sha256": "0f1ee59a7192dc2e219d64549beaba75e7502f5aab768a5489a73f68dcd2b0a6",
+          "sha256": "0f1ee59a7192dc2e219d64549beaba75e7502f5aab768a5489a73f68dcd2b0a6"
+        },
+        "pmcr/reproduction/diagnose_history.py": {
+          "frozen_manifest_sha256": "a00cbcda008b1898f30337f1ca9d11ef30e069312062e340c6ecae0b2ae0c356",
+          "sha256": "a00cbcda008b1898f30337f1ca9d11ef30e069312062e340c6ecae0b2ae0c356"
+        },
+        "pmcr/reproduction/losses.py": {
+          "frozen_manifest_sha256": "758da4c25bacf1fa7e1a76742f4937070b21ee173ea228631b76e53a3fcabcad",
+          "sha256": "758da4c25bacf1fa7e1a76742f4937070b21ee173ea228631b76e53a3fcabcad"
+        },
+        "pmcr/reproduction/pcm.py": {
+          "frozen_manifest_sha256": "c4df02ffeb019eb951290b40ee1101e6921a675b5a810efb6edf147375c56cf6",
+          "sha256": "c4df02ffeb019eb951290b40ee1101e6921a675b5a810efb6edf147375c56cf6"
+        },
+        "runs/chaos-pmcr-factorial-f0-novel2-s1-seed1234-2000-20261014/experimental-clip1-pilot-v1/run.py": {
+          "frozen_manifest_sha256": "f9c9ca1667db0a35c3577fc862e30f3a174d1df015fe5dd153aa5e593034aec7",
+          "sha256": "f9c9ca1667db0a35c3577fc862e30f3a174d1df015fe5dd153aa5e593034aec7"
+        }
+      }
+    }
+  },
+  "status": "complete",
+  "tolerances": {
+    "auto_atol": 1e-09,
+    "auto_rtol": 1e-09,
+    "decomp_atol": 1e-12,
+    "decomp_rtol": 1e-10,
+    "euler_atol": 1e-09,
+    "euler_rtol": 1e-09,
+    "f32_atol": 1e-06,
+    "f32_rtol": 1e-05,
+    "f64_atol": 1e-12,
+    "f64_rtol": 1e-10,
+    "fd_atol": 1e-06,
+    "fd_rtol": 1e-05,
+    "gate_atol": 1e-12,
+    "loosened_after_failure": false,
+    "pipe_atol": 1e-12,
+    "pipe_rtol": 1e-12,
+    "source": "preregistered-constants-v1"
+  },
+  "torch": "2.12.0+xpu"
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "independent-pmcr-controlled-factorial",
+  "claim": "independent-reconstruction-not-author-identical",
+  "factors_in_cell_id_order": ["pcm", "crr", "dice_loss"],
+  "execution_order": ["001", "111", "000", "100", "010", "110", "101", "011"],
+  "initial_baseline_is_one_of_eight": true,
+  "primary_contrast": {"baseline": "001", "full": "111", "interpretation": "PCM+CRR with Dice loss held on"},
+  "paper_component_baseline": "000",
+  "common": {
+    "processed": "data/chaos/processed",
+    "ssl_init": "runs/chaos-alp-f0-g0-10k-20261003-main-recovery/checkpoint-00010000.pt",
+    "ssl_init_sha256": "77d2612913ae4d2bfcba6b5dbe379d0c35b471feea8265e57b210f5765d0e779",
+    "dataset_manifest_sha256": "1ba8ce9560ed8fa23fea3658ce7a62835f7b7b0cce3b2805199bca413d9071d4",
+    "fold": 0,
+    "novel_class": 2,
+    "setting": 1,
+    "seed": 1234,
+    "device": "xpu",
+    "shots": 1,
+    "steps": 2000,
+    "snapshot_every": 100,
+    "log_every": 100,
+    "optimizer": "fresh SGD lr=0.001 momentum=0.9 weight_decay=0.0005",
+    "scheduler": "StepLR step_size=1000 gamma=0.95",
+    "evaluation": "fixed-final-step partition-matched-one-shot P=3 ROI-volume Dice, frozen semantic bank"
+  },
+  "policy": {
+    "gpu_execution": "sequential main-Pi-owned XPU processes only; no concurrent evaluation",
+    "no_cpu_device_fallback": true,
+    "cpu_svd": "explicit detached CPU bases; live feature projections",
+    "checkpoint_selection": "fixed endpoint; no held-out-query selection",
+    "stop": "SIGINT verified training Python PID; finish iteration, save, never auto-resume or advance interrupted queue",
+    "artifact_policy": "fresh per-cell directories and exclusive evaluation files; preserve all attempts",
+    "source_policy": "common SSL artifact read-only",
+    "episode_parity": "compare complete episode stream hashes across all cells",
+    "overnight_queue": "prepare and verify after baseline; estimate runtime before launch",
+    "scope": "one fold, one novel organ, one seed; training budget reduced, architecture dimensions unchanged"
+  }
+}

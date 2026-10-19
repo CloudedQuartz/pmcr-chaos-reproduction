@@ -1,0 +1,243 @@
+{
+  "decomposition_report": {
+    "cancellation": {
+      "component_norm_sum": 20945306.900873918,
+      "max_component_norm": 18334757.488484435,
+      "residual_native_norm": 18365444.539057147,
+      "residual_over_component_sum": 0.8768286196986147,
+      "residual_over_max_component": 1.0016737091064327
+    },
+    "checks": {
+      "directional_additivity": {
+        "background": {
+          "absolute_error": 248.546875,
+          "bound": 145176.2070553125,
+          "ok": true
+        },
+        "foreground": {
+          "absolute_error": 20.640625,
+          "bound": 1633.4769834375002,
+          "ok": true
+        }
+      },
+      "gradient_additivity": {
+        "absolute_error": 235.18649514799952,
+        "ok": true,
+        "relative_error": 1.2805924444019673e-05,
+        "tolerance": 1836.5444639057148
+      },
+      "scalar_additivity": {
+        "absolute_error": 0.124542236328125,
+        "ok": true,
+        "tolerance": 84.99544750000001
+      }
+    },
+    "components": {
+      "coupled": {
+        "cosine_with_native": -0.11055136738571714,
+        "direction": {
+          "background": 139662.953125,
+          "foreground": 26159.546875
+        },
+        "norm": 195298.8287522483,
+        "signed_projection_fraction": -0.0011756074034295324,
+        "value": 276.4277648925781
+      },
+      "cross": {
+        "cosine_with_native": 0.07719497888964512,
+        "direction": {
+          "background": -5794247.5,
+          "foreground": -284625.1875
+        },
+        "norm": 2415250.5836372343,
+        "signed_projection_fraction": 0.010151957793375098,
+        "value": -6784.80322265625
+      },
+      "reference": {
+        "cosine_with_native": 0.9926835687556091,
+        "direction": {
+          "background": 725741248.0,
+          "foreground": -7882770.0
+        },
+        "norm": 18334757.488484435,
+        "signed_projection_fraction": 0.9910248813869303,
+        "value": 856462.875
+      }
+    },
+    "groups": {
+      "encoder": {
+        "cancellation": {
+          "component_norm_sum": 18551549.07144384,
+          "max_component_norm": 18334757.488484435,
+          "residual_native_norm": 18231788.783274997,
+          "residual_over_component_sum": 0.982763687984361,
+          "residual_over_max_component": 0.9943839614309538
+        },
+        "checks": {
+          "directional_additivity": {
+            "background": {
+              "absolute_error": 248.546875,
+              "bound": 145176.2070553125,
+              "ok": true
+            },
+            "foreground": {
+              "absolute_error": 20.640625,
+              "bound": 1633.4769834375002,
+              "ok": true
+            }
+          },
+          "gradient_additivity": {
+            "absolute_error": 25.776610614763847,
+            "ok": true,
+            "relative_error": 1.4138278432893058e-06,
+            "tolerance": 1823.1788883274999
+          }
+        },
+        "components": {
+          "coupled": {
+            "cosine_with_native": 0.1409025883210314,
+            "direction": {
+              "background": 139662.953125,
+              "foreground": 26159.546875
+            },
+            "norm": 13351.357084581326,
+            "signed_projection_fraction": 0.00010318465144471246,
+            "value": 276.4277648925781
+          },
+          "cross": {
+            "cosine_with_native": -0.5118756190732346,
+            "direction": {
+              "background": -5794247.5,
+              "foreground": -284625.1875
+            },
+            "norm": 203440.22587482547,
+            "signed_projection_fraction": -0.0057117868576672315,
+            "value": -6784.80322265625
+          },
+          "reference": {
+            "cosine_with_native": 0.9999608509911441,
+            "direction": {
+              "background": 725741248.0,
+              "foreground": -7882770.0
+            },
+            "norm": 18334757.488484435,
+            "signed_projection_fraction": 1.0056083864749437,
+            "value": 856462.875
+          }
+        },
+        "n_parameters": 313,
+        "native": {
+          "direction": {
+            "background": 720086912.0,
+            "foreground": -8141215.0
+          },
+          "norm": 18231788.783274997
+        }
+      },
+      "pcm_heads": {
+        "cancellation": {
+          "component_norm_sum": 2601509.2365743197,
+          "max_component_norm": 2406667.3145144098,
+          "residual_native_norm": 2211666.482082685,
+          "residual_over_component_sum": 0.850147464782796,
+          "residual_over_max_component": 0.9189747451774115
+        },
+        "checks": {
+          "directional_additivity": {
+            "background": {
+              "absolute_error": 0.0,
+              "bound": 1e-05,
+              "ok": true
+            },
+            "foreground": {
+              "absolute_error": 0.0,
+              "bound": 1e-05,
+              "ok": true
+            }
+          },
+          "gradient_additivity": {
+            "absolute_error": 233.7696599352662,
+            "ok": false,
+            "relative_error": 0.00010569842326096549,
+            "tolerance": 221.1666582082685
+          }
+        },
+        "components": {
+          "coupled": {
+            "cosine_with_native": -0.9997519554677274,
+            "direction": {
+              "background": -0.0,
+              "foreground": -0.0
+            },
+            "norm": 194841.92205990988,
+            "signed_projection_fraction": -0.08807548252169194,
+            "value": 276.4277648925781
+          },
+          "cross": {
+            "cosine_with_native": 0.9999983033936939,
+            "direction": {
+              "background": -0.0,
+              "foreground": -0.0
+            },
+            "norm": 2406667.3145144098,
+            "signed_projection_fraction": 1.0881673393545113,
+            "value": -6784.80322265625
+          },
+          "reference": {
+            "cosine_with_native": null,
+            "direction": {
+              "background": -0.0,
+              "foreground": -0.0
+            },
+            "norm": 0.0,
+            "signed_projection_fraction": 0.0,
+            "value": 856462.875
+          }
+        },
+        "n_parameters": 9,
+        "native": {
+          "direction": {
+            "background": -0.0,
+            "foreground": -0.0
+          },
+          "norm": 2211666.482082685
+        }
+      }
+    },
+    "native": {
+      "direction": {
+        "background": 720086912.0,
+        "foreground": -8141215.0
+      },
+      "norm": 18365444.539057147,
+      "value": 849954.375
+    },
+    "native_be": 849954.375
+  },
+  "decomposition_status": "rejected_unchanged_additivity_check",
+  "device": "cpu",
+  "diagnostic_version": 2,
+  "elapsed_seconds": 35.37272513199969,
+  "failed_checks": [
+    "groups[pcm_heads].gradient_additivity"
+  ],
+  "gates_or_tolerances_changed": false,
+  "kind": "failed-case-cpu-forensic-v2",
+  "prior_failures_retained": true,
+  "probe_source_sha256": "12a6d7e63e921db87b55f90ee1b004f8dc161b498ab4d69e86edd3af38e7d6cb",
+  "probe_summary": {
+    "cleanup_errors": [],
+    "cpu_global_rng_restored": true,
+    "episode_fingerprint": "31c3384b01ae5a6ca15d5ac443a2e1fe42e46d0509aaf3697eb83557db7033dd",
+    "error": "DecompositionAdditivityError: BE decomposition additivity failed: ['groups[pcm_heads].gradient_additivity']",
+    "exact_initial_state_matched": true,
+    "real_forward_calls": 1,
+    "real_optimizer_calls": 0,
+    "status": "aborted_cpu_attribution"
+  },
+  "protected_sources_and_prior_failures_unchanged": true,
+  "real_optimizer_calls": 0,
+  "scope": "same CPU case and model math; observe report before existing rejection",
+  "status": "captured_rejected_decomposition",
+  "underlying_probe_error": "DecompositionAdditivityError: BE decomposition additivity failed: ['groups[pcm_heads].gradient_additivity']"
+}
