@@ -27,14 +27,31 @@ class BenchmarkTests(unittest.TestCase):
         self.plan = benchmark.build_plan("fixture", "coco-fixture")
         self.events = []
 
-    def ssl(self, spec, plan, root, budget, volumes):
+    def ssl(self, spec, plan, root, budget, volumes, **_kwargs):
         self.events.append(("ssl", spec["id"]))
         budget.attempted += benchmark.SSL_STEPS
         budget.completed += benchmark.SSL_STEPS
+        checkpoint, digest = self._teacher_checkpoint(spec)
         return {"status": "finished", "completed_steps": benchmark.SSL_STEPS,
-                "checkpoint": "unused", "sha256": "teacher-" + spec["id"]}
+                "resumed_from_step": 0, "checkpoint": checkpoint, "sha256": digest}
 
-    def gt(self, cell, arm, teacher, plan, root, budget, volumes):
+    def _teacher_checkpoint(self, spec):
+        from pmcr.reproduction import ssl_execution
+
+        directory = self.root / ("ssl-" + spec["id"])
+        directory.mkdir(parents=True, exist_ok=True)
+        metadata = ssl_execution.ssl_execution_policy_metadata(
+            ssl_execution.STRICT_SSL_EXECUTION_POLICY)
+        payload = {"global_step": benchmark.SSL_STEPS,
+                   "config": {"execution_policy": ssl_execution.STRICT_SSL_EXECUTION_POLICY},
+                   "execution_policy": metadata,
+                   "model_recipe": {"kind": ssl_execution.SSL_MODEL_RECIPE_KIND,
+                                    "execution_policy": metadata}}
+        path = directory / f"checkpoint-{benchmark.SSL_STEPS:08d}.pt"
+        torch.save(payload, path)
+        return str(path), benchmark.sha256(path)
+
+    def gt(self, cell, arm, teacher, plan, root, budget, volumes, **_kwargs):
         self.events.append(("gt", cell["id"], arm, teacher["sha256"]))
         budget.attempted += benchmark.GT_STEPS
         budget.completed += benchmark.GT_STEPS
@@ -76,12 +93,24 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(len(result["teachers"]), 25)
         self.assertEqual(len(result["pairs"]), 40)
         self.assertEqual(len(self.events), 105)
-        self.assertTrue(all(event[0] == "ssl" for event in self.events[:25]))
+        # Fold-major: each fold's five teachers precede that fold's eight paired cells.
+        for fold in range(5):
+            teachers = {t["id"] for t in self.plan["teachers"] if t["fold"] == fold}
+            cells = {c["id"] for c in self.plan["cells"] if c["fold"] == fold}
+            first_pair = min(index for index, event in enumerate(self.events)
+                             if event[0] == "gt" and event[1] in cells)
+            last_teacher = max(index for index, event in enumerate(self.events)
+                               if event[0] == "ssl" and event[1] in teachers)
+            self.assertLess(last_teacher, first_pair)
+        self.assertEqual([(e[1], e[2]) for e in self.events if e[0] == "gt"],
+                         [(c["id"], arm) for c in self.plan["cells"]
+                          for arm in ("baseline", "full")])
         for pair in result["pairs"]:
             cell = pair["cell"]
-            events = [e for e in self.events[25:] if e[1] == cell["id"]]
+            events = [e for e in self.events if e[0] == "gt" and e[1] == cell["id"]]
             self.assertEqual([e[2] for e in events], ["baseline", "full"])
-            self.assertEqual({e[3] for e in events}, {"teacher-" + cell["teacher"]})
+            self.assertEqual({e[3] for e in events},
+                             {result["teachers"][cell["teacher"]]["sha256"]})
         self.assertEqual(result["budget"]["attempted"], 105000)
         self.assertEqual(result["budget"]["completed"], 105000)
         for summary in result["aggregates"].values():
@@ -95,8 +124,8 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(json.loads((self.root / "report.json").read_text()), saved)
 
     def test_failed_semantic_teacher_never_promotes_even_after_return(self):
-        def bad(*args):
-            result = self.ssl(*args)
+        def bad(*args, **kwargs):
+            result = self.ssl(*args, **kwargs)
             result["completed_steps"] -= 1
             return result
         with self.assertRaisesRegex(RuntimeError, "semantic stage completion"):
@@ -105,8 +134,8 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(json.loads((self.root / "report.json").read_text())["status"], "failed")
 
     def test_interrupted_teacher_and_gt_stop_all_later_stages(self):
-        def interrupted(*args):
-            result = self.ssl(*args)
+        def interrupted(*args, **kwargs):
+            result = self.ssl(*args, **kwargs)
             result["status"] = "interrupted"
             return result
         with self.assertRaises(benchmark.Stopped):
@@ -115,13 +144,15 @@ class BenchmarkTests(unittest.TestCase):
         self.root = Path(self.temporary.name) / "gt-interrupted"
         self.events.clear()
 
-        def interrupted_gt(*args):
-            result = self.gt(*args)
+        def interrupted_gt(*args, **kwargs):
+            result = self.gt(*args, **kwargs)
             result["status"] = "interrupted"
             return result
         with self.assertRaises(benchmark.Stopped):
             self.execute(gt=interrupted_gt)
-        self.assertEqual(len(self.events), 26)
+        # Fold 0's five teachers run, then the first interrupted GT arm stops everything.
+        self.assertEqual(sum(e[0] == "ssl" for e in self.events), 5)
+        self.assertEqual(sum(e[0] == "gt" for e in self.events), 1)
         self.assertEqual(json.loads((self.root / "report.json").read_text())["status"],
                          "interrupted")
 
@@ -130,18 +161,18 @@ class BenchmarkTests(unittest.TestCase):
             self.root = Path(self.temporary.name) / key
             self.events.clear()
 
-            def mismatch(cell, arm, *args, key=key):
-                result = self.gt(cell, arm, *args)
+            def mismatch(cell, arm, *args, key=key, **kwargs):
+                result = self.gt(cell, arm, *args, **kwargs)
                 if arm == "full":
                     result[key] = "different"
                 return result
             with self.subTest(key=key), self.assertRaisesRegex(RuntimeError, "paired"):
                 self.execute(gt=mismatch)
-            self.assertEqual(len(self.events), 27)
+            self.assertEqual(len(self.events), 7)
 
     def test_signal_latch_does_not_promote_next_teacher(self):
-        def signal_during_stage(spec, plan, root, budget, volumes):
-            result = self.ssl(spec, plan, root, budget, volumes)
+        def signal_during_stage(spec, plan, root, budget, volumes, **kwargs):
+            result = self.ssl(spec, plan, root, budget, volumes, **kwargs)
             budget.request_stop()
             return result
         with self.assertRaises(benchmark.Stopped):
@@ -302,7 +333,8 @@ class BenchmarkTests(unittest.TestCase):
                            "model_recipe": {"kind": ssl_execution.SSL_MODEL_RECIPE_KIND,
                                             "execution_policy": metadata}}
                 torch.save(payload, directory / f"checkpoint-{self.step:08d}.pt")
-                return {"state": "finished", "steps_executed": self.step}
+                return {"state": "finished", "steps_executed": self.step,
+                        "resumed_from_step": None}
 
         self.root.mkdir()
         budget = benchmark.Budget(self.root, self.plan)
@@ -320,8 +352,72 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(result["sha256"], benchmark.sha256(result["checkpoint"]))
         self.assertEqual(instances[0].config.execution_policy,
                          ssl_execution.STRICT_SSL_EXECUTION_POLICY)
-        self.assertEqual(instances[0].config.snapshot_every, 0)
+        self.assertEqual(instances[0].config.snapshot_every, 500)
         self.assertFalse((Path(instances[0].config.run_dir) / "optimizer-calls.jsonl").exists())
+
+    def test_resume_reuses_validated_teacher_and_completes(self):
+        calls = []
+
+        def fail_second(spec, *args, **kwargs):
+            calls.append(spec["id"])
+            if len(calls) == 2:
+                raise OSError("injected interruption")
+            return self.ssl(spec, *args, **kwargs)
+
+        with self.assertRaisesRegex(OSError, "injected interruption"):
+            self.execute(ssl=fail_second)
+        self.assertEqual(len(calls), 2)
+        first = self.plan["teachers"][0]["id"]
+        self.assertTrue((self.root / ("teacher-" + first + ".json")).is_file())
+        self.assertEqual(json.loads((self.root / "report.json").read_text())["status"],
+                         "failed")
+        (self.root / "run.lock").unlink()  # The interrupted owner is gone.
+        self.events.clear()
+        with mock.patch.object(benchmark, "source_hashes", return_value={"source": "fixed"}):
+            result = benchmark.execute(self.plan, self.root, ssl_worker=self.ssl,
+                                       gt_worker=self.gt, volumes=object(), resume=True)
+        self.assertEqual(result["status"], "completed-fixed-40-config-paired-coverage")
+        self.assertTrue(result["teachers"][first]["reused"])
+        self.assertNotIn(("ssl", first), self.events)
+        self.assertEqual(result["budget"]["planned_completed"], benchmark.MAX_CALLS)
+        self.assertTrue((self.root / "report-resume-1.json").is_file())
+        self.assertTrue((self.root / "progress.json").is_file())
+
+    def test_resume_refuses_changed_scientific_source(self):
+        self.execute()
+        (self.root / "run.lock").unlink()
+        with mock.patch.object(benchmark, "source_hashes",
+                               side_effect=[{"pmcr/model.py": "new"}]), \
+                mock.patch.object(benchmark, "_load_prior",
+                                  return_value=({"pmcr/model.py": "old"}, {})), \
+                self.assertRaisesRegex(RuntimeError, "scientific source changed"):
+            benchmark.execute(self.plan, self.root, ssl_worker=self.ssl,
+                              gt_worker=self.gt, volumes=object(), resume=True)
+
+    def test_prior_ledger_counts_carry_into_a_resumed_budget(self):
+        self.root.mkdir()
+        journal = self.root / "optimizer-calls.jsonl"
+        journal.write_text("".join(
+            json.dumps({"event": event, "stage": "ssl-f0-s1"}) + "\n"
+            for event in ("attempt", "complete", "attempt", "complete", "attempt")))
+        budget = benchmark.Budget(self.root, self.plan, resume=True)
+        self.addCleanup(budget.files.close)
+        self.assertEqual(budget.prior, {"attempted": 3, "completed": 2})
+        budget.record("complete", "ssl-f0-s1")
+        budget.files.close()
+        lines = journal.read_text().splitlines()
+        self.assertEqual(len(lines), 6)  # Appended, never truncated.
+        self.assertEqual(json.loads(lines[-1])["event"], "complete")
+
+    def test_load_prior_refuses_a_changed_plan(self):
+        self.execute()
+        stored = json.loads((self.root / "plan.json").read_text())
+        pins = stored.pop("source_sha256")
+        self.assertEqual(stored, self.plan)
+        (self.root / "plan.json").write_text(json.dumps(
+            {**stored, "gt_steps": stored["gt_steps"] + 1, "source_sha256": pins}))
+        with self.assertRaisesRegex(ValueError, "stored plan"):
+            benchmark._load_prior(self.root, self.plan)
 
     def test_wrong_single_source_image_rejected_even_under_named_policy(self):
         volumes = mock.Mock(patient_ids=tuple(str(i) for i in range(1, 21)))

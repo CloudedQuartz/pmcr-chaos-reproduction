@@ -1,10 +1,13 @@
 """Fixed CHAOS coverage: 25 fresh SSL teachers and 40 paired GT comparisons.
 
-Default invocation only prints a plan. Execution is sequential, XPU-only, fresh-output
-only, and deliberately has no retry/resume facility. This is an independent reduced-
-budget reconstruction, not author code or paper parity. The historical RMS/cosine
-PCM, lambda_BE=0.05, Dice-on baseline, two logged single-source exceptions, and
-frozen-bank P=3 ROI inference are explicit local conventions.
+Default invocation only prints a plan. Execution is sequential, XPU-only, and
+deliberately has no automatic retry. An interrupted attempt can be continued only by
+an explicit ``--resume-existing`` invocation, which revalidates the stored plan,
+scientific source hashes, input hashes and every reused artifact before skipping a
+stage. Stages are ordered fold-major so completed folds are usable early. This is an
+independent reduced-budget reconstruction, not author code or paper parity. The
+historical RMS/cosine PCM, lambda_BE=0.05, Dice-on baseline, two logged single-source
+exceptions, and frozen-bank P=3 ROI inference are explicit local conventions.
 """
 from __future__ import annotations
 
@@ -12,11 +15,13 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import signal
 import time
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
+DRIVER = Path(__file__).resolve()
 SSL_STEPS = 1000
 GT_STEPS = 1000
 MAX_CALLS = 25 * SSL_STEPS + 80 * GT_STEPS
@@ -41,11 +46,11 @@ def sha256(path):
 
 
 @contextmanager
-def exclusive_text(path):
+def exclusive_text(path, *, append=False):
     """Own the stream and preserve a primary error if closing also fails."""
     primary = None
     try:
-        with open(path, "x", encoding="utf-8") as stream:
+        with open(path, "a" if append else "x", encoding="utf-8") as stream:
             try:
                 yield stream
             except BaseException as error:
@@ -106,21 +111,97 @@ def source_hashes():
     return {str(path): sha256(path) for path in paths}
 
 
+def scientific_hashes(pins):
+    """Hash pins that can change training numerics; driver and tests are excluded.
+
+    The driver may be repaired between explicit resume attempts; the data pipeline,
+    model, losses, samplers and audit evidence may not change silently.
+    """
+    return {path: digest for path, digest in pins.items()
+            if path == str(EVIDENCE)
+            or (path.startswith("pmcr/") and path.endswith(".py")
+                and Path(path).resolve() != DRIVER)}
+
+
+def write_progress(root, report):
+    """Atomically refresh a progress snapshot so an abrupt kill loses nothing."""
+    target = Path(root) / "progress.json"
+    temporary = target.with_name(".progress.json.tmp")
+    try:
+        with open(temporary, "w", encoding="utf-8") as stream:
+            json.dump(report, stream, indent=2, sort_keys=True, allow_nan=False)
+            stream.flush()
+            os.fsync(stream.fileno())
+    except OSError as error:
+        error.add_note(f"could not refresh progress snapshot {target}")
+        raise
+    os.replace(temporary, target)
+
+
+def _alive(pid):
+    try:
+        os.kill(int(pid), 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def acquire_lock(root):
+    """Refuse a second writer; only a dead recorded owner may be replaced."""
+    path = Path(root) / "run.lock"
+    for _ in range(2):
+        try:
+            descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+        except FileExistsError:
+            try:
+                owner = int(path.read_text(encoding="utf-8").strip() or "0")
+            except (OSError, ValueError):
+                owner = 0
+            if owner and _alive(owner):
+                raise RuntimeError(
+                    f"another benchmark process ({owner}) owns {path}") from None
+            path.unlink(missing_ok=True)
+            continue
+        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+            stream.write(f"{os.getpid()}\n")
+        return path
+    raise RuntimeError(f"could not acquire {path}")
+
+
 class Stopped(RuntimeError):
     pass
 
 
 class Budget:
     """One cumulative ledger, outside SSLController's guarded per-teacher roots."""
-    def __init__(self, root, plan):
+    def __init__(self, root, plan, *, resume=False):
         self.root, self.plan = Path(root), plan
         self.start = time.monotonic()
-        self.attempted = self.completed = 0
+        self.attempted = self.completed = self.planned = 0
         self.stopped = False
         self.reason = None
+        self.prior = {"attempted": 0, "completed": 0}
+        journal = self.root / "optimizer-calls.jsonl"
+        if resume and journal.is_file():
+            try:
+                lines = journal.read_text(encoding="utf-8").splitlines()
+            except OSError as error:
+                error.add_note(f"could not read the prior ledger {journal}")
+                raise
+            for number, line in enumerate(lines, 1):
+                try:
+                    event = json.loads(line).get("event")
+                except (TypeError, ValueError) as error:
+                    raise ValueError(
+                        f"prior ledger {journal} line {number} is not JSON") from error
+                key = {"attempt": "attempted", "complete": "completed"}.get(event)
+                if key is not None:
+                    self.prior[key] += 1
         self.files = ExitStack()
         self.journal = self.files.enter_context(
-            exclusive_text(self.root / "optimizer-calls.jsonl"))
+            exclusive_text(journal, append=resume))
 
     def request_stop(self, *_):
         self.stopped, self.reason = True, "SIGINT"
@@ -139,8 +220,13 @@ class Budget:
     def record(self, event, stage):
         self.journal.write(json.dumps({"event": event, "stage": stage,
                                       "attempted": self.attempted,
-                                      "completed": self.completed}) + "\n")
+                                      "completed": self.completed,
+                                      "time": time.time()}) + "\n")
         self.journal.flush()
+
+    def finish_stage(self, steps):
+        """Account semantically completed planned calls, excluding wasted partials."""
+        self.planned += int(steps)
 
     def attach(self, optimizer, stage, controller=None):
         def before(*_):
@@ -160,6 +246,11 @@ class Budget:
 
     def summary(self):
         return {"attempted": self.attempted, "completed": self.completed,
+                "planned_completed": self.planned,
+                "prior_attempted": self.prior["attempted"],
+                "prior_completed": self.prior["completed"],
+                "cumulative_attempted": self.prior["attempted"] + self.attempted,
+                "cumulative_completed": self.prior["completed"] + self.completed,
                 "elapsed_seconds": time.monotonic() - self.start,
                 "stop_reason": self.reason}
 
@@ -192,7 +283,141 @@ def validate_pair_pools(volumes, cell):
     return split, base
 
 
-def run_ssl(spec, plan, root, budget, volumes):
+def _checkpoint_step(path):
+    name = Path(path).name
+    prefix, suffix = "checkpoint-", ".pt"
+    text = name[len(prefix):-len(suffix)] if (
+        name.startswith(prefix) and name.endswith(suffix)) else ""
+    if not text.isdigit():
+        raise ValueError(f"not a checkpoint name: {name}")
+    return int(text)
+
+
+def stage_order(plan):
+    """Fold-major: finish a fold's teachers, then that fold's eight paired cells."""
+    for fold in sorted({spec["fold"] for spec in plan["teachers"]}):
+        for spec in plan["teachers"]:
+            if spec["fold"] == fold:
+                yield "teacher", spec
+        for cell in plan["cells"]:
+            if cell["fold"] == fold:
+                yield "pair", cell
+
+
+def _load_prior(root, plan):
+    """Require byte-identical protocol identity before continuing an attempt."""
+    root = Path(root)
+    try:
+        stored = json.loads((root / "plan.json").read_text(encoding="utf-8"))
+        inputs = json.loads((root / "inputs.json").read_text(encoding="utf-8"))
+    except OSError as error:
+        error.add_note(f"cannot resume: stored attempt metadata is unreadable in {root}")
+        raise
+    except ValueError as error:
+        raise ValueError(f"cannot resume: stored attempt metadata in {root} is not JSON") from error
+    pins = stored.pop("source_sha256")
+    if stored != plan:
+        raise ValueError(f"stored plan in {root} differs from this invocation")
+    return pins, inputs
+
+
+def _reuse_teacher(root, spec):
+    """Revalidate a finished teacher record and its checkpoint before reuse."""
+    import torch
+
+    from .reproduction.ssl_execution import (
+        STRICT_SSL_EXECUTION_POLICY,
+        validate_ssl_checkpoint_execution_policy,
+    )
+
+    path = Path(root) / ("teacher-" + spec["id"] + ".json")
+    if not path.is_file():
+        return None
+    try:
+        record = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise ValueError(f"saved teacher record {path} is not valid JSON") from error
+    if record.get("status") != "finished" or record.get("completed_steps") != SSL_STEPS:
+        raise RuntimeError(f"saved teacher record {path} is not a complete stage")
+    checkpoint = Path(record["checkpoint"])
+    if not checkpoint.is_file() or sha256(checkpoint) != record.get("sha256"):
+        raise RuntimeError(f"teacher checkpoint for {spec['id']} is missing or changed")
+    payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    validate_ssl_checkpoint_execution_policy(payload, STRICT_SSL_EXECUTION_POLICY)
+    if payload.get("global_step") != SSL_STEPS:
+        raise RuntimeError(f"teacher checkpoint {checkpoint} has the wrong step")
+    return {**record, "reused": True}
+
+
+def _reuse_pair(root, cell):
+    """Revalidate both finished arms, their endpoints and their evaluation records."""
+    path = Path(root) / ("pair-" + cell["id"] + ".json")
+    if not path.is_file():
+        return None
+    try:
+        pair = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise ValueError(f"saved pair record {path} is not valid JSON") from error
+    if pair.get("cell") != cell:
+        raise RuntimeError(f"saved pair record {path} describes a different cell")
+    for arm in ("baseline", "full"):
+        result = pair.get(arm) or {}
+        if result.get("status") != "finished" or result.get("completed_steps") != GT_STEPS:
+            raise RuntimeError(f"saved {arm} result for {cell['id']} is not complete")
+        if not isinstance(result.get("evaluation", {}).get("patients"), list):
+            raise RuntimeError(f"saved {arm} result for {cell['id']} has no evaluation")
+        endpoint = Path(root) / (cell["id"] + "-" + arm) / "endpoint.pt"
+        if not endpoint.is_file():
+            raise RuntimeError(f"endpoint for {cell['id']} {arm} is missing")
+        recorded = result.get("endpoint_sha256")
+        if recorded is not None and sha256(endpoint) != recorded:
+            raise RuntimeError(f"endpoint for {cell['id']} {arm} changed")
+    return pair
+
+
+def _teacher_resume(root, spec):
+    """Choose a validated checkpoint, or a fresh recovery directory.
+
+    A directory holding no checkpoint cannot be continued (no optimizer/RNG state),
+    so it is preserved untouched and the stage restarts in ``-attempt2``.
+    """
+    directory = Path(root) / ("ssl-" + spec["id"])
+    if not directory.is_dir():
+        return None, None, None
+    points = sorted(directory.glob("checkpoint-*.pt"), key=_checkpoint_step)
+    if points:
+        step = _checkpoint_step(points[-1])
+        if step > SSL_STEPS:
+            raise RuntimeError(f"teacher checkpoint {points[-1]} is beyond the budget")
+        return points[-1], directory, None
+    recovery = Path(root) / ("ssl-" + spec["id"] + "-attempt2")
+    if recovery.exists():
+        raise FileExistsError(f"recovery directory already exists: {recovery}")
+    return None, recovery, {"abandoned_directory": str(directory),
+                            "reason": "terminated before the first checkpoint"}
+
+
+def _gt_directory(root, cell, arm):
+    base = Path(root) / (cell["id"] + "-" + arm)
+    if not base.exists():
+        return base
+    recovery = Path(root) / (cell["id"] + "-" + arm + "-attempt2")
+    if recovery.exists():
+        raise FileExistsError(f"recovery directory already exists: {recovery}")
+    return recovery
+
+
+def _report_path(root):
+    base = Path(root) / "report.json"
+    if not base.exists():
+        return base
+    index = 1
+    while (Path(root) / f"report-resume-{index}.json").exists():
+        index += 1
+    return Path(root) / f"report-resume-{index}.json"
+
+
+def run_ssl(spec, plan, root, budget, volumes, *, resume_path=None, directory=None):
     import torch
 
     from .reproduction import augment, train
@@ -209,12 +434,14 @@ def run_ssl(spec, plan, root, budget, volumes):
     from .weight_sweep import TrainOnlyVolumes, require_finite_training_state
 
     stage = "ssl-" + spec["id"]
-    run_dir = root / stage  # Controller alone owns its exact guarded contents.
+    run_dir = Path(directory) if directory is not None else Path(root) / stage
+    start_step = _checkpoint_step(resume_path) if resume_path is not None else 0
     config = train.TrainConfig(processed=plan["processed"], run_dir=str(run_dir),
                                weights=plan["weights"], fold=spec["fold"],
                                setting=spec["setting"], novel_class=spec["novel_class"],
-                               seed=plan["seed"], steps=SSL_STEPS, snapshot_every=0,
-                               device="xpu", execution_policy=STRICT_SSL_EXECUTION_POLICY)
+                               seed=plan["seed"], steps=SSL_STEPS, snapshot_every=500,
+                               device="xpu", execution_policy=STRICT_SSL_EXECUTION_POLICY,
+                               resume=None if resume_path is None else str(resume_path))
     with ssl_execution_context(STRICT_SSL_EXECUTION_POLICY):
         augment.reseed(plan["seed"])
         device = train.resolve_device("xpu")
@@ -232,6 +459,8 @@ def run_ssl(spec, plan, root, budget, volumes):
         finally:
             for handle in handles:
                 handle.remove()
+        if int(summary["resumed_from_step"] or 0) != start_step:
+            raise RuntimeError("teacher resumed from an unexpected step")
         checkpoint = run_dir / f"checkpoint-{controller.step:08d}.pt"
         payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
         validate_ssl_checkpoint_execution_policy(payload, STRICT_SSL_EXECUTION_POLICY)
@@ -240,12 +469,13 @@ def run_ssl(spec, plan, root, budget, volumes):
         if payload["global_step"] != summary["steps_executed"]:
             raise RuntimeError("teacher checkpoint/summary progress disagree")
         result = {"status": summary["state"], "completed_steps": summary["steps_executed"],
+                  "resumed_from_step": start_step, "snapshot_every": 500,
                   "checkpoint": str(checkpoint), "sha256": sha256(checkpoint),
                   "summary": summary, "read_train_ids": sorted(guarded.read_ids)}
     return result
 
 
-def run_gt(cell, arm, teacher, plan, root, budget, volumes):
+def run_gt(cell, arm, teacher, plan, root, budget, volumes, *, directory=None):
     import torch
 
     from . import simple_repro as simple
@@ -261,7 +491,7 @@ def run_gt(cell, arm, teacher, plan, root, budget, volumes):
     )
 
     stage = cell["id"] + "-" + arm
-    directory = root / stage
+    directory = Path(directory) if directory is not None else Path(root) / stage
     directory.mkdir()
     guarded = TrainOnlyVolumes(volumes, cell["fold"])
     split, base = validate_pair_pools(guarded, cell)
@@ -311,10 +541,13 @@ def run_gt(cell, arm, teacher, plan, root, budget, volumes):
                   "execution_policy": STRICT_EXECUTION_POLICY,
                   "read_train_ids": sorted(guarded.read_ids), "resume_supported": False}
         budget.storage_check()
+        artifact = directory / ("endpoint.pt" if finished else "partial.pt")
         simple._publish_checkpoint(
             {"model": model.state_dict(), "result": result,
              "artifact": "model-only-no-resume", "resume_supported": False},
-            directory / ("endpoint.pt" if finished else "partial.pt"))
+            artifact)
+        result["artifact"] = str(artifact)
+        result["endpoint_sha256"] = sha256(artifact)
         if finished:
             bank_before = digest_tree((model.crr.memory, model.crr.valid))
             if bool(model.crr.valid[cell["novel_class"] - 1].any()):
@@ -341,11 +574,11 @@ def run_gt(cell, arm, teacher, plan, root, budget, volumes):
     return result
 
 
-def validate_stage(result, steps, attempted, completed):
+def validate_stage(result, steps, expected, attempted, completed):
     if result.get("status") == "interrupted":
         raise Stopped("stage interrupted; no automatic resume or promotion")
     if (result.get("status") != "finished" or result.get("completed_steps") != steps
-            or attempted != steps or completed != steps):
+            or attempted != expected or completed != expected):
         raise RuntimeError("semantic stage completion or physical optimizer counts disagree")
 
 
@@ -369,32 +602,42 @@ def aggregate(pairs):
     return summaries
 
 
-def execute(plan, root, *, ssl_worker=None, gt_worker=None, volumes=None):
-    """Injected workers support CPU controls; the real CLI never injects them."""
+def execute(plan, root, *, ssl_worker=None, gt_worker=None, volumes=None, resume=False):
+    """Run the fixed grid; ``resume`` revalidates and reuses finished stages only."""
     ssl_worker = run_ssl if ssl_worker is None else ssl_worker
     gt_worker = run_gt if gt_worker is None else gt_worker
     root = Path(root)
-    root.mkdir(parents=True, exist_ok=False)
-    budget = Budget(root, plan)
-    report = {"status": "running", "teachers": {}, "pairs": [], "plan": plan}
+    stored_pins = stored_inputs = None
+    if resume:
+        if not root.is_dir():
+            raise FileNotFoundError(f"cannot resume: {root} does not exist")
+        stored_pins, stored_inputs = _load_prior(root, plan)
+    else:
+        root.mkdir(parents=True, exist_ok=False)
+    acquire_lock(root)
+    pins = source_hashes()
+    if stored_pins is not None and scientific_hashes(pins) != scientific_hashes(stored_pins):
+        raise RuntimeError("scientific source changed since the first attempt")
+    budget = Budget(root, plan, resume=resume)
+    report = {"status": "running", "teachers": {}, "pairs": [], "plan": plan,
+              "resumed": bool(resume), "prior_calls": dict(budget.prior)}
     primary = None
     try:
-        pins = source_hashes()
         inputs = {}
-        publish(root / "plan.json", {**plan, "source_sha256": pins})
+        if not resume:
+            publish(root / "plan.json", {**plan, "source_sha256": pins})
         if volumes is None:
             import torch
 
             from . import simple_repro as simple
-            if sha256(Path(plan["processed"]) / "manifest.json") != MANIFEST_SHA:
-                raise ValueError("processed cohort differs from audited CHAOS manifest")
             manifest_path = Path(plan["processed"]) / "manifest.json"
+            if sha256(manifest_path) != MANIFEST_SHA:
+                raise ValueError("processed cohort differs from audited CHAOS manifest")
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             paths = [Path(plan["weights"]), manifest_path]
             paths += [Path(plan["processed"]) / row[key] for row in manifest["subjects"]
                       for key in ("npz", "pseudo_npz")]
             inputs = {str(path): sha256(path) for path in paths}
-            publish(root / "inputs.json", inputs)
             simple.resolve_device("xpu")  # Explicit failure; never a CPU fallback.
             torch.set_num_threads(1)
             volumes = simple.load_volumes(plan["processed"])
@@ -402,44 +645,78 @@ def execute(plan, root, *, ssl_worker=None, gt_worker=None, volumes=None):
             from .weight_sweep import TrainOnlyVolumes
             for cell in plan["cells"]:
                 validate_pair_pools(TrainOnlyVolumes(volumes, cell["fold"]), cell)
+        if resume:
+            if inputs != stored_inputs:
+                raise RuntimeError("input artifacts changed since the first attempt")
+        else:
+            publish(root / "inputs.json", inputs)
         with stop_guard(budget):
-            for spec in plan["teachers"]:
+            for kind, spec in stage_order(plan):
                 if budget.stop_requested():
                     raise Stopped(budget.reason)
                 if source_hashes() != pins or any(sha256(p) != h for p, h in inputs.items()):
                     raise RuntimeError("source or input changed after freeze")
                 budget.storage_check()
-                before = budget.attempted, budget.completed
-                result = ssl_worker(spec, plan, root, budget, volumes)
-                report["teachers"][spec["id"]] = result
-                validate_stage(result, SSL_STEPS, budget.attempted - before[0],
-                               budget.completed - before[1])
-                publish(root / ("teacher-" + spec["id"] + ".json"), result)
-            for cell in plan["cells"]:
-                pair = {"cell": cell}
-                report["pairs"].append(pair)
-                for arm in plan["arms"]:
-                    if budget.stop_requested():
-                        raise Stopped(budget.reason)
-                    if source_hashes() != pins or any(sha256(p) != h for p, h in inputs.items()):
-                        raise RuntimeError("source or input changed after freeze")
-                    budget.storage_check()
+                if kind == "teacher":
+                    record = _reuse_teacher(root, spec) if resume else None
+                    if record is not None:
+                        report["teachers"][spec["id"]] = record
+                        budget.finish_stage(SSL_STEPS)
+                        write_progress(root, report)
+                        continue
+                    resume_path, directory, abandoned = (None, None, None)
+                    if resume:
+                        resume_path, directory, abandoned = _teacher_resume(root, spec)
                     before = budget.attempted, budget.completed
-                    result = gt_worker(cell, arm, report["teachers"][cell["teacher"]],
-                                       plan, root, budget, volumes)
-                    pair[arm] = result
-                    validate_stage(result, GT_STEPS, budget.attempted - before[0],
+                    result = ssl_worker(spec, plan, root, budget, volumes,
+                                        resume_path=resume_path, directory=directory)
+                    if abandoned is not None:
+                        result = {**result, "prior_attempt": abandoned}
+                    validate_stage(result, SSL_STEPS,
+                                   SSL_STEPS - int(result.get("resumed_from_step") or 0),
+                                   budget.attempted - before[0],
                                    budget.completed - before[1])
-                for key in ("initial_state_sha256", "episode_stream_sha256"):
-                    if pair["baseline"][key] != pair["full"][key]:
-                        raise RuntimeError(f"paired {key} mismatch")
-                publish(root / ("pair-" + cell["id"] + ".json"), pair)
+                    report["teachers"][spec["id"]] = result
+                    budget.finish_stage(SSL_STEPS)
+                    publish(root / ("teacher-" + spec["id"] + ".json"), result)
+                else:
+                    pair = _reuse_pair(root, spec) if resume else None
+                    if pair is not None:
+                        report["pairs"].append(pair)
+                        budget.finish_stage(2 * GT_STEPS)
+                        write_progress(root, report)
+                        continue
+                    pair = {"cell": spec}
+                    report["pairs"].append(pair)
+                    for arm in plan["arms"]:
+                        if budget.stop_requested():
+                            raise Stopped(budget.reason)
+                        if (source_hashes() != pins
+                                or any(sha256(p) != h for p, h in inputs.items())):
+                            raise RuntimeError("source or input changed after freeze")
+                        budget.storage_check()
+                        directory = _gt_directory(root, spec, arm) if resume else None
+                        before = budget.attempted, budget.completed
+                        result = gt_worker(spec, arm, report["teachers"][spec["teacher"]],
+                                           plan, root, budget, volumes, directory=directory)
+                        validate_stage(result, GT_STEPS, GT_STEPS,
+                                       budget.attempted - before[0],
+                                       budget.completed - before[1])
+                        pair[arm] = result
+                        budget.finish_stage(GT_STEPS)
+                    for key in ("initial_state_sha256", "episode_stream_sha256"):
+                        if pair["baseline"][key] != pair["full"][key]:
+                            raise RuntimeError(f"paired {key} mismatch")
+                    publish(root / ("pair-" + spec["id"] + ".json"), pair)
+                write_progress(root, report)
             budget.storage_check()
             if (budget.stop_requested() or source_hashes() != pins
                     or any(sha256(p) != h for p, h in inputs.items())):
                 raise Stopped("final stop/source/input-integrity gate")
-            if budget.attempted != MAX_CALLS or budget.completed != MAX_CALLS:
-                raise RuntimeError("whole-grid optimizer counts disagree")
+            if budget.planned != MAX_CALLS:
+                raise RuntimeError("planned stage-call accounting disagrees")
+            if len(report["pairs"]) != 40 or len(report["teachers"]) != 25:
+                raise RuntimeError("coverage is incomplete")
             report["aggregates"] = aggregate(report["pairs"])
             report["status"] = "completed-fixed-40-config-paired-coverage"
     except BaseException as error:
@@ -450,7 +727,8 @@ def execute(plan, root, *, ssl_worker=None, gt_worker=None, volumes=None):
         report["budget"] = budget.summary()
         try:
             budget.files.close()
-            publish(root / "report.json", report)
+            write_progress(root, report)
+            publish(_report_path(root), report)
         except BaseException as error:
             if primary is None:
                 raise
@@ -466,12 +744,16 @@ def main(argv=None):
     parser.add_argument("--weights", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--resume-existing", action="store_true",
+                        help="continue a validated existing --out root")
     args = parser.parse_args(argv)
     plan = build_plan(args.processed, args.weights)
     if not args.execute:
+        if args.resume_existing:
+            parser.error("--resume-existing requires --execute")
         print(json.dumps(plan, indent=2, sort_keys=True))
         return plan
-    return execute(plan, args.out)
+    return execute(plan, args.out, resume=args.resume_existing)
 
 
 if __name__ == "__main__":

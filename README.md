@@ -11,7 +11,7 @@ Reasoning for Few-Shot Medical Image Segmentation* (IEEE TMI 2024):
 
 **Neither currently reproduces the paper's published PMCR scores.**
 
-## Fixed full-coverage reconstruction (prepared, not completed)
+## Fixed full-coverage reconstruction (running, incomplete)
 
 `pmcr/simple_repro.py` is the readable entrypoint using the audited full-size
 historical PCM, CRR, and adaptive prototype classifier. `pmcr/chaos_benchmark.py`
@@ -28,12 +28,18 @@ to retain all configurations under the 48-hour cap. Architecture is not reduced.
   --out runs/chaos-all40-paired-budget-v1
 ```
 
-`--execute` starts sequential XPU training in a fresh directory. The driver has
-48-hour/64-GiB cooperative caps, counts attempted/completed SGD calls, checks
-semantic stage completion, and stops on the first failure or interrupt. No
-retries/resume are offered. GT interrupts finish the current iteration and save
-an explicitly non-resumable model-only partial. Endpoints are fixed; evaluation
-uses P=3 corresponding ROI support chunks and a frozen semantic bank, not
+`--execute` starts sequential XPU training in a fresh directory. Stages run
+fold-major: a fold's five teachers, then that fold's eight paired cells, so a fold is
+usable without waiting for all 25 teachers. The driver has 48-hour/64-GiB cooperative
+caps, counts attempted/completed SGD calls, checks semantic stage completion, and
+stops on the first failure or interrupt. It never retries automatically; an explicit
+`--resume-existing` revalidates the stored plan, scientific source hashes, input
+hashes and every reused artifact, then continues only the unfinished stages. Teachers
+snapshot every 500 steps so an interrupted stage resumes from its last checkpoint; a
+teacher killed before any snapshot is preserved untouched and restarted in an
+`-attempt2` directory. GT stages are never resumed: they finish the current iteration
+and save an explicitly non-resumable model-only partial. Endpoints are fixed;
+evaluation uses P=3 corresponding ROI support chunks and a frozen semantic bank, not
 unspecified test-time fine-tuning. The time cap may prevent full completion.
 
 **Local recipe changes:** coefficient λ_BE=0.05, historical RMS/cosine conventions,
