@@ -1,0 +1,504 @@
+{
+  "status": "completed",
+  "optimizer_steps": 0,
+  "held_out": false,
+  "sources": {
+    "experiments/pcm-spectral-diagnostic-v1/late_endpoint_margins.py": "578df768ab8baf134d9bd3dee92e1bc74ce3e3a66c5f1ce5486c24972177a352",
+    "experiments/pcm-spectral-diagnostic-v1/audit_long_runs.py": "ccccdf779f4b636e05bf278dd50ff969d747a0b2c83895e1f5d2010d716103c3",
+    "equation_pmcr/__init__.py": "35c069b49845ff9e3a7dd5a8ba80e5dd7a31ec4274bd99e2cecfe251e17db9e5",
+    "equation_pmcr/cli.py": "174864edd2dcb5047e5e3def6329073ef2b9ef0d1e8e40354c3b72a3e5236624",
+    "equation_pmcr/crr.py": "f4ecc42b12e3d5b8aa7835063cfb3e479671ae51661bbd1b35a938f36d72203f",
+    "equation_pmcr/data_upstream.py": "14832a40f154a8031ee45c03b29a729f98747bc110fbe5679ed8551e27215bd8",
+    "equation_pmcr/episodes.py": "937230451c2d3e5e3c26268e84b5e7803276dbc15efa3fae6d1fe62bff7bf686",
+    "equation_pmcr/evaluation_episodes.py": "6ab2b2ff9370adcd728395f98127c674a69472e20fb1ebc28eb713d446ba8f66",
+    "equation_pmcr/factory.py": "67f1e166012a37858b04399b7651cdca6611d4c3770f5d6f6e997840cb1167f5",
+    "equation_pmcr/losses.py": "f9547210f53b6093dc43d6a5a8106df0ea4733f88f6c8bb6e08f72a33eda3842",
+    "equation_pmcr/model.py": "48f2f1c2bcb5061c1c16252ad7a5a5ff498de872484dd7ea510b2f9b770cd99e",
+    "equation_pmcr/pcm.py": "43fa53e9cc02d1e31ceb00b3ec240cc3fceaca4323e6dab1811b7fb84cc09c23",
+    "equation_pmcr/protocol.py": "96704dc6ee39ed5f9be7c4ed1f9e5c1a96ef130dde947a802c7deeadb20c36a2",
+    "equation_pmcr/registry.py": "6e4c274e2103a88c28050f4e1d0c3ed2951c094b807654ca9d72cddfb05cf4a1",
+    "equation_pmcr/runner.py": "8d44ab5349f43411231fdfcec05b04082a0a3ebc58ae0f7060c01cc95510fd0c",
+    "equation_pmcr/safety.py": "8ae8797ca955f1aaaa6c82e3df6061ba2f3baccbe6bb2d2e1e78c23f5ea61bcb",
+    "equation_pmcr/transport.py": "d1054a4022c307053fbc23acc655c86d2693da85ce305b7d06a3e94509fe7ac7",
+    "equation_pmcr/upstream.py": "af197414d7b0e10fc39c8cd48d1d25b38fa9a6ff56da0702bd7da9d88c8084db",
+    "experiments/adapted-pcm-v1/adapted_pcm_loss.py": "bf08f1930691fcfb2b7fe45fdcb7798f8669147cab4dcb7c33caa574d08eef85",
+    "experiments/frozen-prototype-probe-v1/cluster_objective.py": "9c51e329d02eb12c5d733bb045ca83452f56cb9bfef49c0ff9605952b6ea8b58",
+    "experiments/frozen-prototype-probe-v1/geometry.py": "257b13f5d116f76ecea0de8529d36aa0ce64110cfd7740c5a264fa10e0266544",
+    "experiments/frozen-prototype-probe-v1/probe.py": "7ae6bf56297d06c0b9b6deb4c2dd0a5e62ab1ebe3c4d68f4da51b98dd44b209d",
+    "experiments/paired-gt-v1/training.py": "5d429d9bb66f8a0ee367bd33e0175be7150de7a231edc6a3a03fbfb0a055f439",
+    "experiments/pcm-ambiguity-probes-v1/precision_policy.py": "81421392932a1bbf90347bf2bfa31ca0a42fbce36785188af32535db1d7a5ad8",
+    "upstream/ssl-alpnet/config_ssl_upload.py": "faeca72ba4943ae0aadda7f13c3b479fbd41f911a13086a13c2d538c1239d6c4",
+    "upstream/ssl-alpnet/dataloaders/GenericSuperDatasetv2.py": "d3c6fe2fea1d80690ae3fa4f0d2a8ccf1c1ca8d2cae4436668f319dd1b1bf699",
+    "upstream/ssl-alpnet/dataloaders/ManualAnnoDatasetv2.py": "78290e06f179bd6a22a98e85c580d47676bdab3e5dd813b9e30ed0a5c21f1b82",
+    "upstream/ssl-alpnet/dataloaders/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/dataloaders/augutils.py": "ec41150a76a64fa63e94a3f04ce382738f9974b51bd6dceeadd96af3cd49bc27",
+    "upstream/ssl-alpnet/dataloaders/common.py": "11e66a2882281c9dccf91d22e7a5087f1c62b10e7caf4fa07ca0f68f5834d4dc",
+    "upstream/ssl-alpnet/dataloaders/dataset_utils.py": "949571397513db582fa22f46a2e3555b7344fce739856e7c1c0e37472927ba55",
+    "upstream/ssl-alpnet/dataloaders/dev_customized_med.py": "09b2f7c7cb173f696eb37068c29a2bcf25e685b2b68592bafe49dcfc0f063c00",
+    "upstream/ssl-alpnet/dataloaders/image_transforms.py": "485dddca89eed732ab5489366f8cbf534f4829127548ef738fc2df5fc22558aa",
+    "upstream/ssl-alpnet/dataloaders/niftiio.py": "2503b0b7ff6abbb2e932a5b287446de7c93e2fe8e9f688ef62be42d254ad3c92",
+    "upstream/ssl-alpnet/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/models/alpmodule.py": "d4af49543cedc737aff74f95f4fcf4a4edde4c1fce543058a2c03ffc38f447ec",
+    "upstream/ssl-alpnet/models/backbone/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/models/backbone/torchvision_backbones.py": "59cd057a05493c9ab738ded68d74cea1cbe5b74d0c379bea4a5b478b7b36b882",
+    "upstream/ssl-alpnet/models/grid_proto_fewshot.py": "91617fab056a8d184843cf735bd240198ac2cc02865ae318895e168ebf3f5708",
+    "upstream/ssl-alpnet/training.py": "2d2df14d98a6f0d9eef1b92e0f96ed3dd4cc3bdc33ec3c5c6a837858089e318f",
+    "upstream/ssl-alpnet/util/__init__.py": "85ca049315a26d23050b2e233235aad2a2470e381606c0b7fcf630a772efab40",
+    "upstream/ssl-alpnet/util/metric.py": "c68ecc0169a2b3a403291db001c2515b2c3aa22729054b202e908d3f9a5e7ec9",
+    "upstream/ssl-alpnet/util/utils.py": "8ce41ea3f4211cdc8a01373b0df0e7256659d5e875379b46ae47f903cedca94f",
+    "upstream/ssl-alpnet/validation.py": "9ed9da52e8ccf1adf78838f7654c6533df7c76d143185274147d44df490dc987",
+    "experiments/pcm-spectral-diagnostic-v1/run.py": "e9eb84cc841352647a3a4162e71a717e74ff66e8ce55bbbc3223e8674313c228",
+    "experiments/pcm-spectral-diagnostic-v1/refinement.py": "8cea574b3ddc6ef9fcd8f6c7592c9f103b900539ef9df2375d74c7803a860c2e",
+    "experiments/pcm-spectral-diagnostic-v1/attention_only.py": "3a851b94a15728624ce3abd5ccd9c7e0180d58d414428f6ba5fc537a24e436a2",
+    "experiments/pcm-spectral-diagnostic-v1/transport_control.py": "cd2befa9e10149365d5c93bcba2408e8ea998421b089e6ee8da7c6b00ed2d657",
+    "experiments/pcm-spectral-diagnostic-v1/encoder_step.py": "6b54a9c9a4ee59f7c92acc2765e0175b2545ac4e823be51b1f5dff4262cda2f3",
+    "experiments/pcm-spectral-diagnostic-v1/late_warmup.py": "1dfe1f6b95473dbd17c1d4a7228221ed154f614ffada7cf2deda192a7bd4ea0c"
+  },
+  "parent_results": {
+    "late-warmup-result-v1.json": "f5bc06ec7487cb98482c67e558788d5fc17ef6473931a4f5fd75eb50f25c9c85"
+  },
+  "checkpoints": {
+    "shared": {
+      "name": "late-warmup-result-v1-shared.pt",
+      "sha256": "65e72b252cc3b4e2e2ae2bff6ed6a541b23b968d8e0fc933b33aae61405f1394",
+      "model_sha256": "6a17ef3a7a823c4163472fbc22bdb42e1c90377104dffbab578e1f252c9c9e94"
+    },
+    "primary": {
+      "name": "late-warmup-result-v1-primary.pt",
+      "sha256": "4f08098fa4330240319430f482422d1d08f5190374fb06544d13c7f482be057d",
+      "model_sha256": "2a252b87488dedcc487545adb163d57db942df0ad918e6e113f72f9af4eb9c04"
+    }
+  },
+  "baseline_groups": "shared late ALP checkpoint prior to either branch",
+  "episode_hashes": {
+    "0": "e9d28ea4151cf0d773db21fa4f56160de5ef1a8d4ad0ce77fb29094b8ecb9073",
+    "2": "48ae60e1c2d459662feee34f74dfeff4dddc134c0d793f54da5db9f2e74b1a76",
+    "52": "6accb2765cb27e3810be52627506fc21e5d0232c5e8e1b84b384a7fd64f054d4",
+    "64": "f27b9acc57e15763da1c546c838827e84e8647d595cd3b91b78e8822ade98085",
+    "70": "ca667d2a421e372a8d1bf7cffbaf6aeb4ffdc6ed70015bc7fb4ff8067f516205",
+    "79": "be721e306c20450c3917b3ac10d49411cd18abd6b005cc56a501c763d5c6275b",
+    "107": "9b5ebf4c3d4e73fe535354b823501c134a27a6931889fc97c6719cf03a34226f",
+    "112": "bfa9b8e87966d09e3dd98c2d5930f92f22b66d501b4dd2c7a1b8a92742d35210",
+    "115": "cfc28ab1f4b0b437385e77660b61cf661781a321f325063e0a23a69e0790e44b",
+    "143": "650657251729c7917788d873d910a4a26dd16e793028dada526deaedacb36eb7",
+    "149": "3fb8b31171fed447bc962545b073fe68db4a065f03bc55af9af49378231f5128",
+    "327": "0dd9c6855ec0c5dd7916c8fcf0da64b4c69307d13843f0b7697423140e615704"
+  },
+  "margins": {
+    "shared": [
+      {
+        "episode": 0,
+        "patient": "32",
+        "class_id": 4,
+        "group_size": {
+          "foreground": 1951,
+          "background": 63585,
+          "baseline_fn": 116,
+          "baseline_fp": 1219
+        },
+        "signed_alp_margin": {
+          "foreground": 4.01704216003418,
+          "background": 16.68506622314453,
+          "baseline_fn": -1.2501460313796997,
+          "baseline_fp": -1.9084595441818237
+        }
+      },
+      {
+        "episode": 2,
+        "patient": "21",
+        "class_id": 1,
+        "group_size": {
+          "foreground": 6402,
+          "background": 59134,
+          "baseline_fn": 1329,
+          "baseline_fp": 452
+        },
+        "signed_alp_margin": {
+          "foreground": 1.6070557832717896,
+          "background": 12.347163200378418,
+          "baseline_fn": -0.9981489777565002,
+          "baseline_fp": -1.3504973649978638
+        }
+      },
+      {
+        "episode": 52,
+        "patient": "37",
+        "class_id": 4,
+        "group_size": {
+          "foreground": 1732,
+          "background": 63804,
+          "baseline_fn": 110,
+          "baseline_fp": 526
+        },
+        "signed_alp_margin": {
+          "foreground": 5.750771999359131,
+          "background": 15.311017036437988,
+          "baseline_fn": -1.728951096534729,
+          "baseline_fp": -2.971526622772217
+        }
+      },
+      {
+        "episode": 64,
+        "patient": "21",
+        "class_id": 3,
+        "group_size": {
+          "foreground": 1319,
+          "background": 64217,
+          "baseline_fn": 63,
+          "baseline_fp": 193
+        },
+        "signed_alp_margin": {
+          "foreground": 4.919425010681152,
+          "background": 16.568513870239258,
+          "baseline_fn": -0.6621647477149963,
+          "baseline_fp": -1.2431788444519043
+        }
+      },
+      {
+        "episode": 70,
+        "patient": "19",
+        "class_id": 3,
+        "group_size": {
+          "foreground": 1057,
+          "background": 64479,
+          "baseline_fn": 277,
+          "baseline_fp": 3
+        },
+        "signed_alp_margin": {
+          "foreground": 2.37646222114563,
+          "background": 20.056894302368164,
+          "baseline_fn": -1.9915603399276733,
+          "baseline_fp": -0.2864856719970703
+        }
+      },
+      {
+        "episode": 79,
+        "patient": "19",
+        "class_id": 1,
+        "group_size": {
+          "foreground": 3570,
+          "background": 61966,
+          "baseline_fn": 281,
+          "baseline_fp": 894
+        },
+        "signed_alp_margin": {
+          "foreground": 4.5790300369262695,
+          "background": 10.176305770874023,
+          "baseline_fn": -1.2966874837875366,
+          "baseline_fp": -1.4361894130706787
+        }
+      },
+      {
+        "episode": 107,
+        "patient": "21",
+        "class_id": 3,
+        "group_size": {
+          "foreground": 744,
+          "background": 64792,
+          "baseline_fn": 96,
+          "baseline_fp": 77
+        },
+        "signed_alp_margin": {
+          "foreground": 1.9858659505844116,
+          "background": 17.162151336669922,
+          "baseline_fn": -0.9535738825798035,
+          "baseline_fp": -0.5707255005836487
+        }
+      },
+      {
+        "episode": 112,
+        "patient": "37",
+        "class_id": 1,
+        "group_size": {
+          "foreground": 4661,
+          "background": 60875,
+          "baseline_fn": 1225,
+          "baseline_fp": 8
+        },
+        "signed_alp_margin": {
+          "foreground": 1.402764916419983,
+          "background": 11.017412185668945,
+          "baseline_fn": -2.027789831161499,
+          "baseline_fp": -0.2627705931663513
+        }
+      },
+      {
+        "episode": 115,
+        "patient": "37",
+        "class_id": 1,
+        "group_size": {
+          "foreground": 7173,
+          "background": 58363,
+          "baseline_fn": 2367,
+          "baseline_fp": 1542
+        },
+        "signed_alp_margin": {
+          "foreground": 0.7895520925521851,
+          "background": 13.75526237487793,
+          "baseline_fn": -2.4355032444000244,
+          "baseline_fp": -0.9817268252372742
+        }
+      },
+      {
+        "episode": 143,
+        "patient": "32",
+        "class_id": 4,
+        "group_size": {
+          "foreground": 2636,
+          "background": 62900,
+          "baseline_fn": 287,
+          "baseline_fp": 145
+        },
+        "signed_alp_margin": {
+          "foreground": 3.503873586654663,
+          "background": 15.872390747070312,
+          "baseline_fn": -1.427467703819275,
+          "baseline_fp": -0.859649121761322
+        }
+      },
+      {
+        "episode": 149,
+        "patient": "37",
+        "class_id": 4,
+        "group_size": {
+          "foreground": 577,
+          "background": 64959,
+          "baseline_fn": 480,
+          "baseline_fp": 1
+        },
+        "signed_alp_margin": {
+          "foreground": -3.551729440689087,
+          "background": 16.073650360107422,
+          "baseline_fn": -4.47852897644043,
+          "baseline_fp": -0.022093772888183594
+        }
+      },
+      {
+        "episode": 327,
+        "patient": "37",
+        "class_id": 3,
+        "group_size": {
+          "foreground": 1536,
+          "background": 64000,
+          "baseline_fn": 189,
+          "baseline_fp": 49
+        },
+        "signed_alp_margin": {
+          "foreground": 4.3156633377075195,
+          "background": 20.986719131469727,
+          "baseline_fn": -1.8603203296661377,
+          "baseline_fp": -1.2471879720687866
+        }
+      }
+    ],
+    "primary": [
+      {
+        "episode": 0,
+        "patient": "32",
+        "class_id": 4,
+        "group_size": {
+          "foreground": 1951,
+          "background": 63585,
+          "baseline_fn": 116,
+          "baseline_fp": 1219
+        },
+        "signed_alp_margin": {
+          "foreground": 4.132827281951904,
+          "background": 16.51624870300293,
+          "baseline_fn": -0.7560054659843445,
+          "baseline_fp": -2.358717679977417
+        }
+      },
+      {
+        "episode": 2,
+        "patient": "21",
+        "class_id": 1,
+        "group_size": {
+          "foreground": 6402,
+          "background": 59134,
+          "baseline_fn": 1329,
+          "baseline_fp": 452
+        },
+        "signed_alp_margin": {
+          "foreground": 1.7393544912338257,
+          "background": 12.516643524169922,
+          "baseline_fn": -1.1777445077896118,
+          "baseline_fp": -1.8657358884811401
+        }
+      },
+      {
+        "episode": 52,
+        "patient": "37",
+        "class_id": 4,
+        "group_size": {
+          "foreground": 1732,
+          "background": 63804,
+          "baseline_fn": 110,
+          "baseline_fp": 526
+        },
+        "signed_alp_margin": {
+          "foreground": 5.233593463897705,
+          "background": 15.238353729248047,
+          "baseline_fn": -1.760260820388794,
+          "baseline_fp": -3.0404341220855713
+        }
+      },
+      {
+        "episode": 64,
+        "patient": "21",
+        "class_id": 3,
+        "group_size": {
+          "foreground": 1319,
+          "background": 64217,
+          "baseline_fn": 63,
+          "baseline_fp": 193
+        },
+        "signed_alp_margin": {
+          "foreground": 5.13547945022583,
+          "background": 17.564899444580078,
+          "baseline_fn": -0.6898800730705261,
+          "baseline_fp": -1.270050048828125
+        }
+      },
+      {
+        "episode": 70,
+        "patient": "19",
+        "class_id": 3,
+        "group_size": {
+          "foreground": 1057,
+          "background": 64479,
+          "baseline_fn": 277,
+          "baseline_fp": 3
+        },
+        "signed_alp_margin": {
+          "foreground": 2.881924629211426,
+          "background": 20.593551635742188,
+          "baseline_fn": -1.6332530975341797,
+          "baseline_fp": -0.24474653601646423
+        }
+      },
+      {
+        "episode": 79,
+        "patient": "19",
+        "class_id": 1,
+        "group_size": {
+          "foreground": 3570,
+          "background": 61966,
+          "baseline_fn": 281,
+          "baseline_fp": 894
+        },
+        "signed_alp_margin": {
+          "foreground": 4.746061325073242,
+          "background": 10.355693817138672,
+          "baseline_fn": -1.4423550367355347,
+          "baseline_fp": -1.6125528812408447
+        }
+      },
+      {
+        "episode": 107,
+        "patient": "21",
+        "class_id": 3,
+        "group_size": {
+          "foreground": 744,
+          "background": 64792,
+          "baseline_fn": 96,
+          "baseline_fp": 77
+        },
+        "signed_alp_margin": {
+          "foreground": 2.0144202709198,
+          "background": 17.77145004272461,
+          "baseline_fn": -0.6958844065666199,
+          "baseline_fp": -0.5191092491149902
+        }
+      },
+      {
+        "episode": 112,
+        "patient": "37",
+        "class_id": 1,
+        "group_size": {
+          "foreground": 4661,
+          "background": 60875,
+          "baseline_fn": 1225,
+          "baseline_fp": 8
+        },
+        "signed_alp_margin": {
+          "foreground": 1.491576910018921,
+          "background": 11.654007911682129,
+          "baseline_fn": -2.328453540802002,
+          "baseline_fp": -0.29495835304260254
+        }
+      },
+      {
+        "episode": 115,
+        "patient": "37",
+        "class_id": 1,
+        "group_size": {
+          "foreground": 7173,
+          "background": 58363,
+          "baseline_fn": 2367,
+          "baseline_fp": 1542
+        },
+        "signed_alp_margin": {
+          "foreground": 1.021911859512329,
+          "background": 14.357962608337402,
+          "baseline_fn": -2.647735834121704,
+          "baseline_fp": -1.0437006950378418
+        }
+      },
+      {
+        "episode": 143,
+        "patient": "32",
+        "class_id": 4,
+        "group_size": {
+          "foreground": 2636,
+          "background": 62900,
+          "baseline_fn": 287,
+          "baseline_fp": 145
+        },
+        "signed_alp_margin": {
+          "foreground": 3.4091153144836426,
+          "background": 15.915727615356445,
+          "baseline_fn": -0.9576021432876587,
+          "baseline_fp": -1.1272189617156982
+        }
+      },
+      {
+        "episode": 149,
+        "patient": "37",
+        "class_id": 4,
+        "group_size": {
+          "foreground": 577,
+          "background": 64959,
+          "baseline_fn": 480,
+          "baseline_fp": 1
+        },
+        "signed_alp_margin": {
+          "foreground": -2.2805988788604736,
+          "background": 16.564645767211914,
+          "baseline_fn": -3.224616527557373,
+          "baseline_fp": -0.25017309188842773
+        }
+      },
+      {
+        "episode": 327,
+        "patient": "37",
+        "class_id": 3,
+        "group_size": {
+          "foreground": 1536,
+          "background": 64000,
+          "baseline_fn": 189,
+          "baseline_fp": 49
+        },
+        "signed_alp_margin": {
+          "foreground": 4.148816108703613,
+          "background": 21.49141502380371,
+          "baseline_fn": -1.9933249950408936,
+          "baseline_fp": -1.036895751953125
+        }
+      }
+    ]
+  },
+  "xpu_peak_allocated_bytes": 308348928,
+  "xpu_peak_reserved_bytes": 343932928,
+  "host_peak_rss_kib": 4093208
+}

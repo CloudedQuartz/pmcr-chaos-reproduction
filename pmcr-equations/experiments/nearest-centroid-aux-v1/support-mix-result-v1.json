@@ -1,0 +1,693 @@
+{
+  "status": "completed",
+  "held_out": false,
+  "optimizer_steps": 0,
+  "cases": [
+    {
+      "indices": [
+        2,
+        317
+      ],
+      "episode_sha256": [
+        "48ae60e1c2d459662feee34f74dfeff4dddc134c0d793f54da5db9f2e74b1a76",
+        "01ae4ee8821df5f25d7ceb9cd7bdf29b3a6e0588803bc149391c5db6554a62a6"
+      ],
+      "query": [
+        1,
+        "21",
+        18
+      ],
+      "support_patients": [
+        "19",
+        "38"
+      ],
+      "available_support_rows": [
+        92,
+        42
+      ],
+      "fg_query_rows": 99,
+      "rows_per_pool": 42,
+      "pools": {
+        "a_only": {
+          "support_dispersion": 0.18764111007283601,
+          "1": {
+            "fg_mean_distance": 0.3809769704583655,
+            "fg_p90_distance": 0.5862838990683047,
+            "bg_mean_distance": 1.342685456006372,
+            "support_occupancy": [
+              42
+            ],
+            "query_fg_occupancy": [
+              99
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.3490685106661524,
+            "fg_p90_distance": 0.5453315359407367,
+            "bg_mean_distance": 1.199622433938588,
+            "support_occupancy": [
+              19,
+              6,
+              7,
+              10
+            ],
+            "query_fg_occupancy": [
+              79,
+              15,
+              3,
+              2
+            ]
+          }
+        },
+        "b_only": {
+          "support_dispersion": 0.12817883897065507,
+          "1": {
+            "fg_mean_distance": 0.36573931183855746,
+            "fg_p90_distance": 0.49683366664812956,
+            "bg_mean_distance": 1.2597211798924501,
+            "support_occupancy": [
+              42
+            ],
+            "query_fg_occupancy": [
+              99
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.31598312909523535,
+            "fg_p90_distance": 0.4423911700269602,
+            "bg_mean_distance": 1.093900409990885,
+            "support_occupancy": [
+              15,
+              5,
+              12,
+              10
+            ],
+            "query_fg_occupancy": [
+              66,
+              25,
+              5,
+              3
+            ]
+          }
+        },
+        "mixed": {
+          "support_dispersion": 0.20616361387852988,
+          "1": {
+            "fg_mean_distance": 0.314670139509352,
+            "fg_p90_distance": 0.4765010399126221,
+            "bg_mean_distance": 1.2903343632303301,
+            "support_occupancy": [
+              42
+            ],
+            "query_fg_occupancy": [
+              99
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.2829992733816444,
+            "fg_p90_distance": 0.45310324244128136,
+            "bg_mean_distance": 1.231043964614509,
+            "support_occupancy": [
+              21,
+              7,
+              7,
+              7
+            ],
+            "query_fg_occupancy": [
+              51,
+              0,
+              0,
+              48
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 4.966276870999991
+    },
+    {
+      "indices": [
+        18,
+        246
+      ],
+      "episode_sha256": [
+        "156d0d74efc41e2e5997597f91474809cb98a859237591a371b6a39ae060ffe8",
+        "c1a73622fbe74b3bbaf6f9472eec6e6e169f21a8b72cab45fa122648bb0f5bb1"
+      ],
+      "query": [
+        1,
+        "37",
+        31
+      ],
+      "support_patients": [
+        "22",
+        "20"
+      ],
+      "available_support_rows": [
+        168,
+        117
+      ],
+      "fg_query_rows": 51,
+      "rows_per_pool": 116,
+      "pools": {
+        "a_only": {
+          "support_dispersion": 0.21004301749465215,
+          "1": {
+            "fg_mean_distance": 0.4192130201731642,
+            "fg_p90_distance": 0.5876759902754456,
+            "bg_mean_distance": 1.4062966754195354,
+            "support_occupancy": [
+              116
+            ],
+            "query_fg_occupancy": [
+              51
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.41034882588667465,
+            "fg_p90_distance": 0.5485011387878973,
+            "bg_mean_distance": 1.2351718950656154,
+            "support_occupancy": [
+              39,
+              9,
+              38,
+              30
+            ],
+            "query_fg_occupancy": [
+              6,
+              2,
+              25,
+              18
+            ]
+          }
+        },
+        "b_only": {
+          "support_dispersion": 0.19920512564051907,
+          "1": {
+            "fg_mean_distance": 0.45937066430488666,
+            "fg_p90_distance": 0.6264944856626491,
+            "bg_mean_distance": 1.3727384065309447,
+            "support_occupancy": [
+              116
+            ],
+            "query_fg_occupancy": [
+              51
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.44316582909611923,
+            "fg_p90_distance": 0.5457011089032615,
+            "bg_mean_distance": 1.0693381998964262,
+            "support_occupancy": [
+              46,
+              12,
+              33,
+              25
+            ],
+            "query_fg_occupancy": [
+              11,
+              6,
+              22,
+              12
+            ]
+          }
+        },
+        "mixed": {
+          "support_dispersion": 0.21602047681979053,
+          "1": {
+            "fg_mean_distance": 0.4291023693852311,
+            "fg_p90_distance": 0.5997774668030205,
+            "bg_mean_distance": 1.384620101917555,
+            "support_occupancy": [
+              116
+            ],
+            "query_fg_occupancy": [
+              51
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.42249894675969485,
+            "fg_p90_distance": 0.5579189718829518,
+            "bg_mean_distance": 1.1360405544628034,
+            "support_occupancy": [
+              32,
+              15,
+              44,
+              25
+            ],
+            "query_fg_occupancy": [
+              16,
+              7,
+              26,
+              2
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 0.47669416500002626
+    },
+    {
+      "indices": [
+        7,
+        59
+      ],
+      "episode_sha256": [
+        "0bf5b52dc0fd2e5281e72d5a7bedfa6fe9e02a4b830ff91efc4fc35c007385b2",
+        "76d9e0f0e730ffc929f92cba5308ab3ffe7018b9f89fb6923c136a94ad95de58"
+      ],
+      "query": [
+        3,
+        "37",
+        17
+      ],
+      "support_patients": [
+        "10",
+        "38"
+      ],
+      "available_support_rows": [
+        21,
+        12
+      ],
+      "fg_query_rows": 25,
+      "rows_per_pool": 12,
+      "pools": {
+        "a_only": {
+          "support_dispersion": 0.10656666175855356,
+          "1": {
+            "fg_mean_distance": 0.49907505858171575,
+            "fg_p90_distance": 0.8638577817373801,
+            "bg_mean_distance": 1.7511526874656167,
+            "support_occupancy": [
+              12
+            ],
+            "query_fg_occupancy": [
+              25
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.4302644778154854,
+            "fg_p90_distance": 0.6777715740433535,
+            "bg_mean_distance": 1.6722105413246364,
+            "support_occupancy": [
+              6,
+              1,
+              3,
+              2
+            ],
+            "query_fg_occupancy": [
+              4,
+              10,
+              7,
+              4
+            ]
+          }
+        },
+        "b_only": {
+          "support_dispersion": 0.08455776338774068,
+          "1": {
+            "fg_mean_distance": 0.6673498115983745,
+            "fg_p90_distance": 1.0690826798651405,
+            "bg_mean_distance": 1.6681346396671375,
+            "support_occupancy": [
+              12
+            ],
+            "query_fg_occupancy": [
+              25
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.6345917110297628,
+            "fg_p90_distance": 0.9506202070357046,
+            "bg_mean_distance": 1.5058859318859443,
+            "support_occupancy": [
+              7,
+              3,
+              1,
+              1
+            ],
+            "query_fg_occupancy": [
+              11,
+              5,
+              1,
+              8
+            ]
+          }
+        },
+        "mixed": {
+          "support_dispersion": 0.14649750495508262,
+          "1": {
+            "fg_mean_distance": 0.5681465963884134,
+            "fg_p90_distance": 0.9574569968249304,
+            "bg_mean_distance": 1.6959519175389361,
+            "support_occupancy": [
+              12
+            ],
+            "query_fg_occupancy": [
+              25
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.5206273082805064,
+            "fg_p90_distance": 0.8984648948884063,
+            "bg_mean_distance": 1.4664711280193228,
+            "support_occupancy": [
+              5,
+              4,
+              1,
+              2
+            ],
+            "query_fg_occupancy": [
+              16,
+              1,
+              7,
+              1
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 0.5378259549997892
+    },
+    {
+      "indices": [
+        8,
+        405
+      ],
+      "episode_sha256": [
+        "60c37f32ecf17ea0a003319e59ce640970d6b74e5331cabf0b2aa94295f2d6d2",
+        "8cbf24c59752f3652a93566aba0870b5fc565237400ff87607cf423e5a468739"
+      ],
+      "query": [
+        3,
+        "19",
+        15
+      ],
+      "support_patients": [
+        "38",
+        "15"
+      ],
+      "available_support_rows": [
+        15,
+        3
+      ],
+      "fg_query_rows": 31,
+      "rows_per_pool": 2,
+      "pools": {},
+      "failure": "fewer than four matched support rows"
+    },
+    {
+      "indices": [
+        1,
+        192
+      ],
+      "episode_sha256": [
+        "4ad6bededa7865c25ae5a18e1ebe802ff773cf3ee0ba83036565e7e0beab7fd2",
+        "373c33feae5660556a5c747a2fd217806ec7005856b1ca551219c3d5c0be6890"
+      ],
+      "query": [
+        4,
+        "21",
+        23
+      ],
+      "support_patients": [
+        "13",
+        "34"
+      ],
+      "available_support_rows": [
+        24,
+        15
+      ],
+      "fg_query_rows": 31,
+      "rows_per_pool": 14,
+      "pools": {
+        "a_only": {
+          "support_dispersion": 0.14734862513039637,
+          "1": {
+            "fg_mean_distance": 0.7764172757915554,
+            "fg_p90_distance": 0.9029529392254707,
+            "bg_mean_distance": 1.6068680849363868,
+            "support_occupancy": [
+              14
+            ],
+            "query_fg_occupancy": [
+              31
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.6387408770355381,
+            "fg_p90_distance": 0.7952327840649893,
+            "bg_mean_distance": 1.4193978169465613,
+            "support_occupancy": [
+              4,
+              5,
+              2,
+              3
+            ],
+            "query_fg_occupancy": [
+              0,
+              26,
+              3,
+              2
+            ]
+          }
+        },
+        "b_only": {
+          "support_dispersion": 0.1209586507676742,
+          "1": {
+            "fg_mean_distance": 0.7261613284696942,
+            "fg_p90_distance": 0.9146554904889568,
+            "bg_mean_distance": 1.4315836333911696,
+            "support_occupancy": [
+              14
+            ],
+            "query_fg_occupancy": [
+              31
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.6670227767368153,
+            "fg_p90_distance": 0.8289435355353516,
+            "bg_mean_distance": 1.309440167173441,
+            "support_occupancy": [
+              6,
+              4,
+              2,
+              2
+            ],
+            "query_fg_occupancy": [
+              26,
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        "mixed": {
+          "support_dispersion": 0.2721171324765549,
+          "1": {
+            "fg_mean_distance": 0.5750995569496723,
+            "fg_p90_distance": 0.6690097275711702,
+            "bg_mean_distance": 1.4864329413649764,
+            "support_occupancy": [
+              14
+            ],
+            "query_fg_occupancy": [
+              31
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.5586688103231456,
+            "fg_p90_distance": 0.6281941749382969,
+            "bg_mean_distance": 1.3911013562165475,
+            "support_occupancy": [
+              7,
+              2,
+              3,
+              2
+            ],
+            "query_fg_occupancy": [
+              10,
+              20,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 0.3197174269998868
+    },
+    {
+      "indices": [
+        16,
+        235
+      ],
+      "episode_sha256": [
+        "7b0a5f726705c053553efa6ffdd5a984072bfa4932757daf3717d0a44fc3d2f4",
+        "4ae003261e119b9d5b11d81225ede12c4e4aa4e0be4aad5fe0a8c746e7a5e614"
+      ],
+      "query": [
+        4,
+        "32",
+        39
+      ],
+      "support_patients": [
+        "22",
+        "13"
+      ],
+      "available_support_rows": [
+        52,
+        4
+      ],
+      "fg_query_rows": 5,
+      "rows_per_pool": 4,
+      "pools": {
+        "a_only": {
+          "support_dispersion": 0.13040802963775577,
+          "1": {
+            "fg_mean_distance": 0.9675887480094266,
+            "fg_p90_distance": 1.0116164576181728,
+            "bg_mean_distance": 1.4833857869692575,
+            "support_occupancy": [
+              4
+            ],
+            "query_fg_occupancy": [
+              5
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.9632796972723774,
+            "fg_p90_distance": 1.0086909157667254,
+            "bg_mean_distance": 1.3757763842418003,
+            "support_occupancy": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "query_fg_occupancy": [
+              0,
+              4,
+              0,
+              1
+            ]
+          }
+        },
+        "b_only": {
+          "support_dispersion": 0.057971768031215176,
+          "1": {
+            "fg_mean_distance": 0.9105366877800629,
+            "fg_p90_distance": 1.0257296188390777,
+            "bg_mean_distance": 1.2847296069595664,
+            "support_occupancy": [
+              4
+            ],
+            "query_fg_occupancy": [
+              5
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.8958571133271128,
+            "fg_p90_distance": 1.0012990638348387,
+            "bg_mean_distance": 1.2338596676375113,
+            "support_occupancy": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "query_fg_occupancy": [
+              0,
+              0,
+              4,
+              1
+            ]
+          }
+        },
+        "mixed": {
+          "support_dispersion": 0.42602162406112765,
+          "1": {
+            "fg_mean_distance": 0.7945442082887121,
+            "fg_p90_distance": 0.8560921767752308,
+            "bg_mean_distance": 1.2917654175932627,
+            "support_occupancy": [
+              4
+            ],
+            "query_fg_occupancy": [
+              5
+            ]
+          },
+          "4": {
+            "fg_mean_distance": 0.927760039504202,
+            "fg_p90_distance": 1.0209587223232364,
+            "bg_mean_distance": 1.222680598729285,
+            "support_occupancy": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "query_fg_occupancy": [
+              1,
+              0,
+              1,
+              3
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 0.3132768189998387
+    }
+  ],
+  "source_digest": "21ee722bb0b46b3aa30a15cc67dddddd174513e2f21bf56d4631b7c9c1b1c1d9",
+  "sources": {
+    "equation_pmcr/__init__.py": "35c069b49845ff9e3a7dd5a8ba80e5dd7a31ec4274bd99e2cecfe251e17db9e5",
+    "equation_pmcr/cli.py": "174864edd2dcb5047e5e3def6329073ef2b9ef0d1e8e40354c3b72a3e5236624",
+    "equation_pmcr/crr.py": "f4ecc42b12e3d5b8aa7835063cfb3e479671ae51661bbd1b35a938f36d72203f",
+    "equation_pmcr/data_upstream.py": "14832a40f154a8031ee45c03b29a729f98747bc110fbe5679ed8551e27215bd8",
+    "equation_pmcr/episodes.py": "937230451c2d3e5e3c26268e84b5e7803276dbc15efa3fae6d1fe62bff7bf686",
+    "equation_pmcr/evaluation_episodes.py": "6ab2b2ff9370adcd728395f98127c674a69472e20fb1ebc28eb713d446ba8f66",
+    "equation_pmcr/factory.py": "67f1e166012a37858b04399b7651cdca6611d4c3770f5d6f6e997840cb1167f5",
+    "equation_pmcr/losses.py": "f9547210f53b6093dc43d6a5a8106df0ea4733f88f6c8bb6e08f72a33eda3842",
+    "equation_pmcr/model.py": "48f2f1c2bcb5061c1c16252ad7a5a5ff498de872484dd7ea510b2f9b770cd99e",
+    "equation_pmcr/pcm.py": "43fa53e9cc02d1e31ceb00b3ec240cc3fceaca4323e6dab1811b7fb84cc09c23",
+    "equation_pmcr/protocol.py": "96704dc6ee39ed5f9be7c4ed1f9e5c1a96ef130dde947a802c7deeadb20c36a2",
+    "equation_pmcr/registry.py": "6e4c274e2103a88c28050f4e1d0c3ed2951c094b807654ca9d72cddfb05cf4a1",
+    "equation_pmcr/runner.py": "8d44ab5349f43411231fdfcec05b04082a0a3ebc58ae0f7060c01cc95510fd0c",
+    "equation_pmcr/safety.py": "8ae8797ca955f1aaaa6c82e3df6061ba2f3baccbe6bb2d2e1e78c23f5ea61bcb",
+    "equation_pmcr/transport.py": "d1054a4022c307053fbc23acc655c86d2693da85ce305b7d06a3e94509fe7ac7",
+    "equation_pmcr/upstream.py": "af197414d7b0e10fc39c8cd48d1d25b38fa9a6ff56da0702bd7da9d88c8084db",
+    "experiments/adapted-pcm-v1/adapted_pcm_loss.py": "bf08f1930691fcfb2b7fe45fdcb7798f8669147cab4dcb7c33caa574d08eef85",
+    "experiments/frozen-prototype-probe-v1/cluster_objective.py": "9c51e329d02eb12c5d733bb045ca83452f56cb9bfef49c0ff9605952b6ea8b58",
+    "experiments/frozen-prototype-probe-v1/geometry.py": "257b13f5d116f76ecea0de8529d36aa0ce64110cfd7740c5a264fa10e0266544",
+    "experiments/frozen-prototype-probe-v1/probe.py": "7ae6bf56297d06c0b9b6deb4c2dd0a5e62ab1ebe3c4d68f4da51b98dd44b209d",
+    "experiments/paired-gt-v1/training.py": "5d429d9bb66f8a0ee367bd33e0175be7150de7a231edc6a3a03fbfb0a055f439",
+    "experiments/pcm-ambiguity-probes-v1/precision_policy.py": "81421392932a1bbf90347bf2bfa31ca0a42fbce36785188af32535db1d7a5ad8",
+    "upstream/ssl-alpnet/config_ssl_upload.py": "faeca72ba4943ae0aadda7f13c3b479fbd41f911a13086a13c2d538c1239d6c4",
+    "upstream/ssl-alpnet/dataloaders/GenericSuperDatasetv2.py": "d3c6fe2fea1d80690ae3fa4f0d2a8ccf1c1ca8d2cae4436668f319dd1b1bf699",
+    "upstream/ssl-alpnet/dataloaders/ManualAnnoDatasetv2.py": "78290e06f179bd6a22a98e85c580d47676bdab3e5dd813b9e30ed0a5c21f1b82",
+    "upstream/ssl-alpnet/dataloaders/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/dataloaders/augutils.py": "ec41150a76a64fa63e94a3f04ce382738f9974b51bd6dceeadd96af3cd49bc27",
+    "upstream/ssl-alpnet/dataloaders/common.py": "11e66a2882281c9dccf91d22e7a5087f1c62b10e7caf4fa07ca0f68f5834d4dc",
+    "upstream/ssl-alpnet/dataloaders/dataset_utils.py": "949571397513db582fa22f46a2e3555b7344fce739856e7c1c0e37472927ba55",
+    "upstream/ssl-alpnet/dataloaders/dev_customized_med.py": "09b2f7c7cb173f696eb37068c29a2bcf25e685b2b68592bafe49dcfc0f063c00",
+    "upstream/ssl-alpnet/dataloaders/image_transforms.py": "485dddca89eed732ab5489366f8cbf534f4829127548ef738fc2df5fc22558aa",
+    "upstream/ssl-alpnet/dataloaders/niftiio.py": "2503b0b7ff6abbb2e932a5b287446de7c93e2fe8e9f688ef62be42d254ad3c92",
+    "upstream/ssl-alpnet/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/models/alpmodule.py": "d4af49543cedc737aff74f95f4fcf4a4edde4c1fce543058a2c03ffc38f447ec",
+    "upstream/ssl-alpnet/models/backbone/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/models/backbone/torchvision_backbones.py": "59cd057a05493c9ab738ded68d74cea1cbe5b74d0c379bea4a5b478b7b36b882",
+    "upstream/ssl-alpnet/models/grid_proto_fewshot.py": "91617fab056a8d184843cf735bd240198ac2cc02865ae318895e168ebf3f5708",
+    "upstream/ssl-alpnet/training.py": "2d2df14d98a6f0d9eef1b92e0f96ed3dd4cc3bdc33ec3c5c6a837858089e318f",
+    "upstream/ssl-alpnet/util/__init__.py": "85ca049315a26d23050b2e233235aad2a2470e381606c0b7fcf630a772efab40",
+    "upstream/ssl-alpnet/util/metric.py": "c68ecc0169a2b3a403291db001c2515b2c3aa22729054b202e908d3f9a5e7ec9",
+    "upstream/ssl-alpnet/util/utils.py": "8ce41ea3f4211cdc8a01373b0df0e7256659d5e875379b46ae47f903cedca94f",
+    "upstream/ssl-alpnet/validation.py": "9ed9da52e8ccf1adf78838f7654c6533df7c76d143185274147d44df490dc987",
+    "experiments/nearest-centroid-aux-v1/one_step.py": "5d9591db8f053043bf6332180939cc307bd5b2a0cb19bd52775a4b9ae2f33282",
+    "experiments/nearest-centroid-aux-v1/objective.py": "59e22cc4241e17d6ccae8a68cd576847111791116215f840e23f62bf5b4d99f3",
+    "experiments/nearest-centroid-aux-v1/support_mix.py": "766a3fa72377f2a898062a8b6d8578d37e8a437ea8c5f1015533e07e7c6fc777"
+  },
+  "manifest_sha256": "cd10d4817c664a9dd840f08cbfb86011b3fc277885523d1e7fde20852842ab3c",
+  "checkpoint_sha256": "8adb3157b79e8b46795511af0b1fbf4520c3d16e4510b27da036f416eb456096",
+  "episode_plan_sha256": "4ca3606051d5baa5dd2b973c1028c10b17cc42413d9da15afdfeccd768706785",
+  "xpu_peak_allocated_bytes": 310982656,
+  "xpu_peak_reserved_bytes": 360710144,
+  "host_peak_rss_kib": 3775780
+}

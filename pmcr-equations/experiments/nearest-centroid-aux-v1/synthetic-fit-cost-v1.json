@@ -1,0 +1,65 @@
+{
+  "scope": "synthetic support feature tensors only; no encoder, data or checkpoint",
+  "torch": "2.12.0+xpu",
+  "seed": 1234,
+  "geometry_sha256": "257b13f5d116f76ecea0de8529d36aa0ce64110cfd7740c5a264fa10e0266544",
+  "cases": [
+    {
+      "support_rows": 15,
+      "channels": 256,
+      "centers": 4,
+      "first_call_ms": [
+        0.607635000051232,
+        0.9824220001064532,
+        0.6496209998658742,
+        2.2396780000235594
+      ],
+      "steady_median_ms": {
+        "xpu_to_host_and_cast": 0.20645849986067333,
+        "cpu64_fit": 0.19093650007562246,
+        "cast_and_host_to_xpu": 0.1823519999106793,
+        "total": 0.5859504999534693
+      },
+      "repetitions": 30
+    },
+    {
+      "support_rows": 39,
+      "channels": 256,
+      "centers": 4,
+      "first_call_ms": [
+        0.3092020001531637,
+        0.21866299994144356,
+        0.24246099974334356,
+        0.7703259998379508
+      ],
+      "steady_median_ms": {
+        "xpu_to_host_and_cast": 0.19526800019775692,
+        "cpu64_fit": 0.2124519999142649,
+        "cast_and_host_to_xpu": 0.1905125002394925,
+        "total": 0.5939390000548883
+      },
+      "repetitions": 30
+    },
+    {
+      "support_rows": 92,
+      "channels": 256,
+      "centers": 4,
+      "first_call_ms": [
+        0.25459799962845864,
+        0.7651960004295688,
+        0.26525399971433217,
+        1.2850479997723596
+      ],
+      "steady_median_ms": {
+        "xpu_to_host_and_cast": 0.20020549982291413,
+        "cpu64_fit": 0.42018950011879497,
+        "cast_and_host_to_xpu": 0.20811999979741813,
+        "total": 0.8435659999577183
+      },
+      "repetitions": 30
+    }
+  ],
+  "xpu_peak_allocated_bytes": 138240,
+  "xpu_peak_reserved_bytes": 2097152,
+  "host_peak_rss_kib": 894948
+}

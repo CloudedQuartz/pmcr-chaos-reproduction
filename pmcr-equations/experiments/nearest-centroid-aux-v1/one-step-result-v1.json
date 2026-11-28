@@ -1,0 +1,218 @@
+{
+  "status": "completed",
+  "sources": {
+    "equation_pmcr/__init__.py": "35c069b49845ff9e3a7dd5a8ba80e5dd7a31ec4274bd99e2cecfe251e17db9e5",
+    "equation_pmcr/cli.py": "174864edd2dcb5047e5e3def6329073ef2b9ef0d1e8e40354c3b72a3e5236624",
+    "equation_pmcr/crr.py": "f4ecc42b12e3d5b8aa7835063cfb3e479671ae51661bbd1b35a938f36d72203f",
+    "equation_pmcr/data_upstream.py": "14832a40f154a8031ee45c03b29a729f98747bc110fbe5679ed8551e27215bd8",
+    "equation_pmcr/episodes.py": "937230451c2d3e5e3c26268e84b5e7803276dbc15efa3fae6d1fe62bff7bf686",
+    "equation_pmcr/evaluation_episodes.py": "6ab2b2ff9370adcd728395f98127c674a69472e20fb1ebc28eb713d446ba8f66",
+    "equation_pmcr/factory.py": "67f1e166012a37858b04399b7651cdca6611d4c3770f5d6f6e997840cb1167f5",
+    "equation_pmcr/losses.py": "f9547210f53b6093dc43d6a5a8106df0ea4733f88f6c8bb6e08f72a33eda3842",
+    "equation_pmcr/model.py": "48f2f1c2bcb5061c1c16252ad7a5a5ff498de872484dd7ea510b2f9b770cd99e",
+    "equation_pmcr/pcm.py": "43fa53e9cc02d1e31ceb00b3ec240cc3fceaca4323e6dab1811b7fb84cc09c23",
+    "equation_pmcr/protocol.py": "96704dc6ee39ed5f9be7c4ed1f9e5c1a96ef130dde947a802c7deeadb20c36a2",
+    "equation_pmcr/registry.py": "6e4c274e2103a88c28050f4e1d0c3ed2951c094b807654ca9d72cddfb05cf4a1",
+    "equation_pmcr/runner.py": "8d44ab5349f43411231fdfcec05b04082a0a3ebc58ae0f7060c01cc95510fd0c",
+    "equation_pmcr/safety.py": "8ae8797ca955f1aaaa6c82e3df6061ba2f3baccbe6bb2d2e1e78c23f5ea61bcb",
+    "equation_pmcr/transport.py": "d1054a4022c307053fbc23acc655c86d2693da85ce305b7d06a3e94509fe7ac7",
+    "equation_pmcr/upstream.py": "af197414d7b0e10fc39c8cd48d1d25b38fa9a6ff56da0702bd7da9d88c8084db",
+    "experiments/adapted-pcm-v1/adapted_pcm_loss.py": "bf08f1930691fcfb2b7fe45fdcb7798f8669147cab4dcb7c33caa574d08eef85",
+    "experiments/frozen-prototype-probe-v1/cluster_objective.py": "9c51e329d02eb12c5d733bb045ca83452f56cb9bfef49c0ff9605952b6ea8b58",
+    "experiments/frozen-prototype-probe-v1/geometry.py": "257b13f5d116f76ecea0de8529d36aa0ce64110cfd7740c5a264fa10e0266544",
+    "experiments/frozen-prototype-probe-v1/probe.py": "7ae6bf56297d06c0b9b6deb4c2dd0a5e62ab1ebe3c4d68f4da51b98dd44b209d",
+    "experiments/paired-gt-v1/training.py": "5d429d9bb66f8a0ee367bd33e0175be7150de7a231edc6a3a03fbfb0a055f439",
+    "experiments/pcm-ambiguity-probes-v1/precision_policy.py": "81421392932a1bbf90347bf2bfa31ca0a42fbce36785188af32535db1d7a5ad8",
+    "upstream/ssl-alpnet/config_ssl_upload.py": "faeca72ba4943ae0aadda7f13c3b479fbd41f911a13086a13c2d538c1239d6c4",
+    "upstream/ssl-alpnet/dataloaders/GenericSuperDatasetv2.py": "d3c6fe2fea1d80690ae3fa4f0d2a8ccf1c1ca8d2cae4436668f319dd1b1bf699",
+    "upstream/ssl-alpnet/dataloaders/ManualAnnoDatasetv2.py": "78290e06f179bd6a22a98e85c580d47676bdab3e5dd813b9e30ed0a5c21f1b82",
+    "upstream/ssl-alpnet/dataloaders/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/dataloaders/augutils.py": "ec41150a76a64fa63e94a3f04ce382738f9974b51bd6dceeadd96af3cd49bc27",
+    "upstream/ssl-alpnet/dataloaders/common.py": "11e66a2882281c9dccf91d22e7a5087f1c62b10e7caf4fa07ca0f68f5834d4dc",
+    "upstream/ssl-alpnet/dataloaders/dataset_utils.py": "949571397513db582fa22f46a2e3555b7344fce739856e7c1c0e37472927ba55",
+    "upstream/ssl-alpnet/dataloaders/dev_customized_med.py": "09b2f7c7cb173f696eb37068c29a2bcf25e685b2b68592bafe49dcfc0f063c00",
+    "upstream/ssl-alpnet/dataloaders/image_transforms.py": "485dddca89eed732ab5489366f8cbf534f4829127548ef738fc2df5fc22558aa",
+    "upstream/ssl-alpnet/dataloaders/niftiio.py": "2503b0b7ff6abbb2e932a5b287446de7c93e2fe8e9f688ef62be42d254ad3c92",
+    "upstream/ssl-alpnet/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/models/alpmodule.py": "d4af49543cedc737aff74f95f4fcf4a4edde4c1fce543058a2c03ffc38f447ec",
+    "upstream/ssl-alpnet/models/backbone/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/models/backbone/torchvision_backbones.py": "59cd057a05493c9ab738ded68d74cea1cbe5b74d0c379bea4a5b478b7b36b882",
+    "upstream/ssl-alpnet/models/grid_proto_fewshot.py": "91617fab056a8d184843cf735bd240198ac2cc02865ae318895e168ebf3f5708",
+    "upstream/ssl-alpnet/training.py": "2d2df14d98a6f0d9eef1b92e0f96ed3dd4cc3bdc33ec3c5c6a837858089e318f",
+    "upstream/ssl-alpnet/util/__init__.py": "85ca049315a26d23050b2e233235aad2a2470e381606c0b7fcf630a772efab40",
+    "upstream/ssl-alpnet/util/metric.py": "c68ecc0169a2b3a403291db001c2515b2c3aa22729054b202e908d3f9a5e7ec9",
+    "upstream/ssl-alpnet/util/utils.py": "8ce41ea3f4211cdc8a01373b0df0e7256659d5e875379b46ae47f903cedca94f",
+    "upstream/ssl-alpnet/validation.py": "9ed9da52e8ccf1adf78838f7654c6533df7c76d143185274147d44df490dc987",
+    "experiments/nearest-centroid-aux-v1/one_step.py": "5d9591db8f053043bf6332180939cc307bd5b2a0cb19bd52775a4b9ae2f33282",
+    "experiments/nearest-centroid-aux-v1/objective.py": "59e22cc4241e17d6ccae8a68cd576847111791116215f840e23f62bf5b4d99f3"
+  },
+  "source_digest": "9d28e34354277e08c6e4233b6665f1be046fea1d542b34c25fd99d91cf8f1887",
+  "checkpoint_sha256": "8adb3157b79e8b46795511af0b1fbf4520c3d16e4510b27da036f416eb456096",
+  "episode_plan_sha256": "4ca3606051d5baa5dd2b973c1028c10b17cc42413d9da15afdfeccd768706785",
+  "cases": [
+    {
+      "update_index": 2,
+      "probe_index": 4,
+      "update_episode_sha256": "48ae60e1c2d459662feee34f74dfeff4dddc134c0d793f54da5db9f2e74b1a76",
+      "probe_episode_sha256": "2e493c9a0d0fc0a602aa35c0f1737ca19f5dcd5f6b36ba923aa47074aef2e601",
+      "arms": {
+        "primary": {
+          "optimizer_steps": 1,
+          "lr": 0.00095,
+          "primary_before_step": 0.04076968878507614,
+          "step_wall_seconds_including_checks": 6.189803903000211,
+          "after": {
+            "ce_per_class": 0.045958131551742554,
+            "fn": 1278,
+            "fp": 1775,
+            "fg": 4035
+          }
+        },
+        "alp_distance": {
+          "optimizer_steps": 1,
+          "lr": 0.00095,
+          "primary_before_step": 0.04076968878507614,
+          "prototype_count": 4,
+          "minimum_center_cosine_distance": 0.024693608283996582,
+          "query_fg_assignments": [
+            66,
+            16,
+            0,
+            17
+          ],
+          "auxiliary": 0.3820224404335022,
+          "primary_gradient_norm": 1.3777552843093872,
+          "auxiliary_gradient_norm": 4.919381618499756,
+          "gradient_cosine": 0.4613527451185527,
+          "coefficient": 0.028006676268582633,
+          "step_wall_seconds_including_checks": 1.6051038089999565,
+          "after": {
+            "ce_per_class": 0.045954395085573196,
+            "fn": 1276,
+            "fp": 1775,
+            "fg": 4035
+          }
+        },
+        "cluster_distance": {
+          "optimizer_steps": 1,
+          "lr": 0.00095,
+          "primary_before_step": 0.04076968878507614,
+          "prototype_count": 4,
+          "support_fg_rows": 92,
+          "support_fg_assignments": [
+            32,
+            13,
+            24,
+            23
+          ],
+          "fit_ms": 1.1885150001944567,
+          "select_and_transfer_ms": 0.9413669999958074,
+          "minimum_center_cosine_distance": 0.07609295845031738,
+          "query_fg_assignments": [
+            26,
+            4,
+            3,
+            66
+          ],
+          "auxiliary": 0.3932501971721649,
+          "primary_gradient_norm": 1.3777552843093872,
+          "auxiliary_gradient_norm": 4.707783222198486,
+          "gradient_cosine": 0.44530802814332726,
+          "coefficient": 0.02926547844881417,
+          "step_wall_seconds_including_checks": 1.1167351060003057,
+          "after": {
+            "ce_per_class": 0.045954346656799316,
+            "fn": 1276,
+            "fp": 1775,
+            "fg": 4035
+          }
+        }
+      },
+      "before": {
+        "ce_per_class": 0.04636117443442345,
+        "fn": 1239,
+        "fp": 1849,
+        "fg": 4035
+      }
+    },
+    {
+      "update_index": 7,
+      "probe_index": 8,
+      "update_episode_sha256": "0bf5b52dc0fd2e5281e72d5a7bedfa6fe9e02a4b830ff91efc4fc35c007385b2",
+      "probe_episode_sha256": "60c37f32ecf17ea0a003319e59ce640970d6b74e5331cabf0b2aa94295f2d6d2",
+      "arms": {
+        "primary": {
+          "optimizer_steps": 1,
+          "lr": 0.00095,
+          "primary_before_step": 0.00697708036750555,
+          "step_wall_seconds_including_checks": 0.7525406619997739,
+          "after": {
+            "ce_per_class": 0.008017459884285927,
+            "fn": 406,
+            "fp": 20,
+            "fg": 2042
+          }
+        },
+        "alp_distance": {
+          "optimizer_steps": 1,
+          "lr": 0.00095,
+          "primary_before_step": 0.00697708036750555,
+          "prototype_count": 1,
+          "query_fg_assignments": [
+            25
+          ],
+          "auxiliary": 0.6072216629981995,
+          "primary_gradient_norm": 0.5716368556022644,
+          "auxiliary_gradient_norm": 15.915761947631836,
+          "gradient_cosine": 0.728693384257539,
+          "coefficient": 0.003591639894358437,
+          "step_wall_seconds_including_checks": 1.1319237530001374,
+          "after": {
+            "ce_per_class": 0.008015484549105167,
+            "fn": 406,
+            "fp": 20,
+            "fg": 2042
+          }
+        },
+        "cluster_distance": {
+          "optimizer_steps": 1,
+          "lr": 0.00095,
+          "primary_before_step": 0.00697708036750555,
+          "prototype_count": 1,
+          "support_fg_rows": 21,
+          "support_fg_assignments": [
+            21
+          ],
+          "fit_ms": 0.5898049998904753,
+          "select_and_transfer_ms": 1.349881999885838,
+          "query_fg_assignments": [
+            25
+          ],
+          "auxiliary": 0.6009961366653442,
+          "primary_gradient_norm": 0.5716368556022644,
+          "auxiliary_gradient_norm": 15.849132537841797,
+          "gradient_cosine": 0.7277389721022502,
+          "coefficient": 0.003606739070655189,
+          "step_wall_seconds_including_checks": 1.2528547560000334,
+          "after": {
+            "ce_per_class": 0.008015522733330727,
+            "fn": 406,
+            "fp": 20,
+            "fg": 2042
+          }
+        }
+      },
+      "before": {
+        "ce_per_class": 0.007857105694711208,
+        "fn": 398,
+        "fp": 21,
+        "fg": 2042
+      }
+    }
+  ],
+  "held_out": false,
+  "scope": "isolated one-step interventions, not continuation",
+  "xpu_peak_allocated_bytes": 1739065856,
+  "xpu_peak_reserved_bytes": 1795162112,
+  "host_peak_rss_kib": 5646048
+}

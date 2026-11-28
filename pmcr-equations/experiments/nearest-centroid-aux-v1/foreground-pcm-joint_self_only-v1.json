@@ -1,0 +1,6127 @@
+{
+  "status": "failed",
+  "arms": {
+    "joint_self_only": {
+      "steps": [
+        {
+          "episode": 5,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01489889807999134,
+          "rank": 16,
+          "target_shift_max_abs": 0.0,
+          "mode_foreground_mean": 0.015561986714601517,
+          "target_value_range": 0.04638645425438881,
+          "auxiliary": 0.10470712184906006,
+          "primary_gradient_norm": 0.826702892780304,
+          "auxiliary_gradient_norm": 1.2841194307975506e-13,
+          "coefficient": 1609474307749.648,
+          "weighted_gradient_ratio": 0.25,
+          "step_seconds": 22.11660869300249
+        },
+        {
+          "episode": 6,
+          "optimizer_step": false,
+          "lr": 0.00095,
+          "ce_per_class": 0.007509591989219189,
+          "rank": 16,
+          "target_shift_max_abs": 0.0,
+          "mode_foreground_mean": 0.04309089854359627,
+          "target_value_range": 0.18012477457523346
+        }
+      ],
+      "completed": false,
+      "initial_model_sha256": "5b1c12f9e750d91eed1d93e6175e1b0d1479f71e1281f67cd507a1ef811a007f",
+      "initial_head_sha256": "8931d0d77b0735127bbd1d3f268dd82f1339ab3731143a1f295cad44155aa81b"
+    }
+  },
+  "selected_arm": "joint_self_only",
+  "held_out": false,
+  "rank": 16,
+  "svd_policy": "explicit live CPU64 bases and detached foreground share",
+  "updates_per_arm": 400,
+  "sources": {
+    "equation_pmcr/__init__.py": "35c069b49845ff9e3a7dd5a8ba80e5dd7a31ec4274bd99e2cecfe251e17db9e5",
+    "equation_pmcr/cli.py": "174864edd2dcb5047e5e3def6329073ef2b9ef0d1e8e40354c3b72a3e5236624",
+    "equation_pmcr/crr.py": "f4ecc42b12e3d5b8aa7835063cfb3e479671ae51661bbd1b35a938f36d72203f",
+    "equation_pmcr/data_upstream.py": "14832a40f154a8031ee45c03b29a729f98747bc110fbe5679ed8551e27215bd8",
+    "equation_pmcr/episodes.py": "937230451c2d3e5e3c26268e84b5e7803276dbc15efa3fae6d1fe62bff7bf686",
+    "equation_pmcr/evaluation_episodes.py": "6ab2b2ff9370adcd728395f98127c674a69472e20fb1ebc28eb713d446ba8f66",
+    "equation_pmcr/factory.py": "67f1e166012a37858b04399b7651cdca6611d4c3770f5d6f6e997840cb1167f5",
+    "equation_pmcr/losses.py": "f9547210f53b6093dc43d6a5a8106df0ea4733f88f6c8bb6e08f72a33eda3842",
+    "equation_pmcr/model.py": "48f2f1c2bcb5061c1c16252ad7a5a5ff498de872484dd7ea510b2f9b770cd99e",
+    "equation_pmcr/pcm.py": "43fa53e9cc02d1e31ceb00b3ec240cc3fceaca4323e6dab1811b7fb84cc09c23",
+    "equation_pmcr/protocol.py": "96704dc6ee39ed5f9be7c4ed1f9e5c1a96ef130dde947a802c7deeadb20c36a2",
+    "equation_pmcr/registry.py": "6e4c274e2103a88c28050f4e1d0c3ed2951c094b807654ca9d72cddfb05cf4a1",
+    "equation_pmcr/runner.py": "8d44ab5349f43411231fdfcec05b04082a0a3ebc58ae0f7060c01cc95510fd0c",
+    "equation_pmcr/safety.py": "8ae8797ca955f1aaaa6c82e3df6061ba2f3baccbe6bb2d2e1e78c23f5ea61bcb",
+    "equation_pmcr/transport.py": "d1054a4022c307053fbc23acc655c86d2693da85ce305b7d06a3e94509fe7ac7",
+    "equation_pmcr/upstream.py": "af197414d7b0e10fc39c8cd48d1d25b38fa9a6ff56da0702bd7da9d88c8084db",
+    "experiments/adapted-pcm-v1/adapted_pcm_loss.py": "bf08f1930691fcfb2b7fe45fdcb7798f8669147cab4dcb7c33caa574d08eef85",
+    "experiments/frozen-prototype-probe-v1/cluster_objective.py": "9c51e329d02eb12c5d733bb045ca83452f56cb9bfef49c0ff9605952b6ea8b58",
+    "experiments/frozen-prototype-probe-v1/geometry.py": "257b13f5d116f76ecea0de8529d36aa0ce64110cfd7740c5a264fa10e0266544",
+    "experiments/frozen-prototype-probe-v1/probe.py": "7ae6bf56297d06c0b9b6deb4c2dd0a5e62ab1ebe3c4d68f4da51b98dd44b209d",
+    "experiments/paired-gt-v1/training.py": "5d429d9bb66f8a0ee367bd33e0175be7150de7a231edc6a3a03fbfb0a055f439",
+    "experiments/pcm-ambiguity-probes-v1/precision_policy.py": "81421392932a1bbf90347bf2bfa31ca0a42fbce36785188af32535db1d7a5ad8",
+    "upstream/ssl-alpnet/config_ssl_upload.py": "faeca72ba4943ae0aadda7f13c3b479fbd41f911a13086a13c2d538c1239d6c4",
+    "upstream/ssl-alpnet/dataloaders/GenericSuperDatasetv2.py": "d3c6fe2fea1d80690ae3fa4f0d2a8ccf1c1ca8d2cae4436668f319dd1b1bf699",
+    "upstream/ssl-alpnet/dataloaders/ManualAnnoDatasetv2.py": "78290e06f179bd6a22a98e85c580d47676bdab3e5dd813b9e30ed0a5c21f1b82",
+    "upstream/ssl-alpnet/dataloaders/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/dataloaders/augutils.py": "ec41150a76a64fa63e94a3f04ce382738f9974b51bd6dceeadd96af3cd49bc27",
+    "upstream/ssl-alpnet/dataloaders/common.py": "11e66a2882281c9dccf91d22e7a5087f1c62b10e7caf4fa07ca0f68f5834d4dc",
+    "upstream/ssl-alpnet/dataloaders/dataset_utils.py": "949571397513db582fa22f46a2e3555b7344fce739856e7c1c0e37472927ba55",
+    "upstream/ssl-alpnet/dataloaders/dev_customized_med.py": "09b2f7c7cb173f696eb37068c29a2bcf25e685b2b68592bafe49dcfc0f063c00",
+    "upstream/ssl-alpnet/dataloaders/image_transforms.py": "485dddca89eed732ab5489366f8cbf534f4829127548ef738fc2df5fc22558aa",
+    "upstream/ssl-alpnet/dataloaders/niftiio.py": "2503b0b7ff6abbb2e932a5b287446de7c93e2fe8e9f688ef62be42d254ad3c92",
+    "upstream/ssl-alpnet/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/models/alpmodule.py": "d4af49543cedc737aff74f95f4fcf4a4edde4c1fce543058a2c03ffc38f447ec",
+    "upstream/ssl-alpnet/models/backbone/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/models/backbone/torchvision_backbones.py": "59cd057a05493c9ab738ded68d74cea1cbe5b74d0c379bea4a5b478b7b36b882",
+    "upstream/ssl-alpnet/models/grid_proto_fewshot.py": "91617fab056a8d184843cf735bd240198ac2cc02865ae318895e168ebf3f5708",
+    "upstream/ssl-alpnet/training.py": "2d2df14d98a6f0d9eef1b92e0f96ed3dd4cc3bdc33ec3c5c6a837858089e318f",
+    "upstream/ssl-alpnet/util/__init__.py": "85ca049315a26d23050b2e233235aad2a2470e381606c0b7fcf630a772efab40",
+    "upstream/ssl-alpnet/util/metric.py": "c68ecc0169a2b3a403291db001c2515b2c3aa22729054b202e908d3f9a5e7ec9",
+    "upstream/ssl-alpnet/util/utils.py": "8ce41ea3f4211cdc8a01373b0df0e7256659d5e875379b46ae47f903cedca94f",
+    "upstream/ssl-alpnet/validation.py": "9ed9da52e8ccf1adf78838f7654c6533df7c76d143185274147d44df490dc987",
+    "experiments/nearest-centroid-aux-v1/affinity_pilot.py": "89ec682a89bd1c8ab4b89c8deda11bbab6067ee24940904224c1f4569907ce28",
+    "experiments/nearest-centroid-aux-v1/foreground_control.py": "dd33dc9b076c09e07fb4d22c88b0f95062d6453467fb9f2376f15ddd01068727",
+    "experiments/nearest-centroid-aux-v1/one_step.py": "5d9591db8f053043bf6332180939cc307bd5b2a0cb19bd52775a4b9ae2f33282",
+    "experiments/nearest-centroid-aux-v1/support_mix.py": "766a3fa72377f2a898062a8b6d8578d37e8a437ea8c5f1015533e07e7c6fc777",
+    "experiments/nearest-centroid-aux-v1/pilot.py": "4b3994bc491d90c270a00ae7b4a5842a7be1441ec2318b064aaa753172ee5a65",
+    "experiments/nearest-centroid-aux-v1/long_auxiliary_pilot.py": "26e4b35b0104231c5ba4c7b3cc4c47e9fba46c21893024e027c58e2a52b356e3",
+    "experiments/nearest-centroid-aux-v1/adaptive_centers.py": "99059c88cac9523ede1855dda8ca56da7896e0471b5bad42077b5ff41b8793b7",
+    "experiments/nearest-centroid-aux-v1/adaptive_probe.py": "7415ce864f5d6a8c93f02a2089faf31cd3ad70d5f040054a393725049c728065",
+    "experiments/nearest-centroid-aux-v1/objective.py": "59e22cc4241e17d6ccae8a68cd576847111791116215f840e23f62bf5b4d99f3",
+    "experiments/nearest-centroid-aux-v1/foreground_pcm_ablation.py": "c3e29e2e2ccfd8abc67c7148227ab2c5a7e126a98038b0c317cf67a920017442"
+  },
+  "frozen_plan": {
+    "arms": [
+      "svd",
+      "svd_sham",
+      "within",
+      "joint_self_only",
+      "joint",
+      "product",
+      "transport",
+      "transport_sham"
+    ],
+    "updates": [
+      {
+        "index": 5,
+        "sha256": "fc9d5f05a945d10733344551fafc622fc195e5711dbdc466d49a247c7bdd1b08",
+        "class_id": 1,
+        "support_patient": "34",
+        "query_patient": "31"
+      },
+      {
+        "index": 6,
+        "sha256": "07687cfa32aa4566181d884e45fbd32eefdd216c0e448c9598e77083bdb23a84",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "13"
+      },
+      {
+        "index": 9,
+        "sha256": "a86a1c1d9a67e79377b30cc57cd11701f5c100f97a1964a94c199b27fa4c3731",
+        "class_id": 3,
+        "support_patient": "15",
+        "query_patient": "22"
+      },
+      {
+        "index": 11,
+        "sha256": "b2f085d780680061789e2c5d5d9b204f2d873e826dd8692d6a7e5bde68dadb27",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "36"
+      },
+      {
+        "index": 12,
+        "sha256": "7bc89e526786066b2e16efd869128e8d31673ebad87b48cdc0d5987e9f0f3129",
+        "class_id": 4,
+        "support_patient": "34",
+        "query_patient": "36"
+      },
+      {
+        "index": 13,
+        "sha256": "4267ac1a3ab2132931762d7fa610162f8c3411b3df55cf90e0013b6ec05eb4ec",
+        "class_id": 1,
+        "support_patient": "36",
+        "query_patient": "15"
+      },
+      {
+        "index": 15,
+        "sha256": "78e06c911f104ab580cf7ad9def0a945b48dfe7740445bd272ae525ef7061a91",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "33"
+      },
+      {
+        "index": 19,
+        "sha256": "f322c5fbd1fd93579abda88bdbd742543e7bff1acd4868d07679e74e6a4b1457",
+        "class_id": 3,
+        "support_patient": "38",
+        "query_patient": "33"
+      },
+      {
+        "index": 20,
+        "sha256": "658d6b7e210e161ce74da9b637b0acc964fc3dd0e11f19932520c38436d2549a",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "13"
+      },
+      {
+        "index": 23,
+        "sha256": "bd4fd64133e91f5e332a818999417fd830bf2f05cc83e10844820316b85c8a0e",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "15"
+      },
+      {
+        "index": 25,
+        "sha256": "38f5dea63b3c59710377c5f1f18001ae3a3fd59132a55fcf548f81fbc36a9681",
+        "class_id": 4,
+        "support_patient": "33",
+        "query_patient": "39"
+      },
+      {
+        "index": 26,
+        "sha256": "d0c5e5548b7cfaccb2cf2b64bf7c7cd3870ef756c6c70a7f38947191e8e79863",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "38"
+      },
+      {
+        "index": 30,
+        "sha256": "cd383ffd162f554d58ec48388bb9e79b2966c2636d62c1de4200e54c7536ad62",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "31"
+      },
+      {
+        "index": 31,
+        "sha256": "2d53b37f3f49529c71b4b53851b972cfa5d747ca6bda94a45fc2da5dac2e9aeb",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "10"
+      },
+      {
+        "index": 37,
+        "sha256": "3d3173b3d8f6e484ffc85cfa8781dd4db91075a866408b3bc17c77ba1552b318",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "22"
+      },
+      {
+        "index": 38,
+        "sha256": "47e34ac4785f317fa6eb474183737079fc551f50b004ec1f5c9e6bc9adf38eae",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "34"
+      },
+      {
+        "index": 40,
+        "sha256": "5e55f7ff609de34a746561a641384476c1da182ab03f3ab25be16e26ea219b57",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "33"
+      },
+      {
+        "index": 46,
+        "sha256": "17b3639e1364022171e976376cdf4f26d2e0bd9d9217c91114206e91fb06f97e",
+        "class_id": 1,
+        "support_patient": "33",
+        "query_patient": "20"
+      },
+      {
+        "index": 47,
+        "sha256": "999f13d35507ae44f4056b567c6166b18b6bb48ebaa8e7e4a683cbd244761b2e",
+        "class_id": 1,
+        "support_patient": "20",
+        "query_patient": "34"
+      },
+      {
+        "index": 48,
+        "sha256": "063163fe73989d839bf8b1a881dfe0e48a4a5d7b3b877c6c1f36a1b3fa6b1cab",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "10"
+      },
+      {
+        "index": 55,
+        "sha256": "5225c443d58135094901de8731c994c444cde30422014b3078b8123ecb4039e8",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "39"
+      },
+      {
+        "index": 56,
+        "sha256": "3be77005a174f9d38d3db2d65ccfe930f75e8ba6f3aa0f53006c748f7985c6cf",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "22"
+      },
+      {
+        "index": 57,
+        "sha256": "c3a658bb91fdfe3d630bea8d1ce4d392be21517680ea85a9553f1342e41f4f4e",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "31"
+      },
+      {
+        "index": 61,
+        "sha256": "1fe351eeefd1d9943cc292651b7ab3a64b65d94ee920adddf10434d0ad9a2740",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "34"
+      },
+      {
+        "index": 62,
+        "sha256": "f077cc91ad46959606e509701d3bd9a0a790494bf2c6ce6944958e1d402c09b5",
+        "class_id": 4,
+        "support_patient": "31",
+        "query_patient": "34"
+      },
+      {
+        "index": 65,
+        "sha256": "6c3ef68061e359a2f183848a6175c6cf2cb42ef5825e8d931ce2905ad610c11e",
+        "class_id": 3,
+        "support_patient": "15",
+        "query_patient": "31"
+      },
+      {
+        "index": 67,
+        "sha256": "c798717dd4e692325807f9ce095e76e40f5fc44ec7bc92d454fb4648466bb9f8",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "34"
+      },
+      {
+        "index": 68,
+        "sha256": "a9fe019aa2d6fc19089f5e8879818be59bf1b0f3a8b478f407b2e66a0a412194",
+        "class_id": 1,
+        "support_patient": "13",
+        "query_patient": "38"
+      },
+      {
+        "index": 72,
+        "sha256": "58e22eb8ebe728d47a3ce4b88d6132b5dcaf4981751032d77b2ec6a7807ca833",
+        "class_id": 4,
+        "support_patient": "22",
+        "query_patient": "20"
+      },
+      {
+        "index": 74,
+        "sha256": "4f3a557cf8292ee979ce93c75438bb773fe85af2cb5fce5e2c1e0e97c981e016",
+        "class_id": 1,
+        "support_patient": "34",
+        "query_patient": "39"
+      },
+      {
+        "index": 76,
+        "sha256": "06a711a29c133425c4eb3c642d41faabe97da3e69d9cfbacce843d1f929ba402",
+        "class_id": 4,
+        "support_patient": "31",
+        "query_patient": "15"
+      },
+      {
+        "index": 80,
+        "sha256": "d0c78230b9de418a377faea65101ba1c70c09ebc7c86f92942e1e90a05fd5c46",
+        "class_id": 1,
+        "support_patient": "13",
+        "query_patient": "34"
+      },
+      {
+        "index": 82,
+        "sha256": "2254e865b62e0e7cb983a28c43942337d5499c8c67bfcec8336ec9294a2ce5c5",
+        "class_id": 4,
+        "support_patient": "13",
+        "query_patient": "15"
+      },
+      {
+        "index": 83,
+        "sha256": "b6237224e8ab90cd2d0d775820e2474592d92585699ff0b786ad0d520f20b1ad",
+        "class_id": 4,
+        "support_patient": "31",
+        "query_patient": "33"
+      },
+      {
+        "index": 88,
+        "sha256": "fb92d0a780868138f0fa398aa141a16f7a27c8cbff9a21e4c2ca0093c526ff35",
+        "class_id": 4,
+        "support_patient": "22",
+        "query_patient": "20"
+      },
+      {
+        "index": 90,
+        "sha256": "06572f311d6154c24f9d67df7dab14eb648e18331b60cb24d3b3d1b3f7dba074",
+        "class_id": 3,
+        "support_patient": "34",
+        "query_patient": "22"
+      },
+      {
+        "index": 91,
+        "sha256": "71c2ba9f818f3fed9c173f5958fd5fce65ed3a9763c07f8790ffcc3bd7fa328e",
+        "class_id": 4,
+        "support_patient": "33",
+        "query_patient": "22"
+      },
+      {
+        "index": 95,
+        "sha256": "33af065bf3e7f148d209eddcedc11a54ae33b545917c3131993c80481c110cd5",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "13"
+      },
+      {
+        "index": 96,
+        "sha256": "ac3dae7f8b4d87ccc1336b25feef5b815346f501bd995d527cc0790689495643",
+        "class_id": 4,
+        "support_patient": "39",
+        "query_patient": "22"
+      },
+      {
+        "index": 97,
+        "sha256": "95499b90b109094bb4ce60d48b910a41786c3b35c2041040b68be867c418698e",
+        "class_id": 4,
+        "support_patient": "39",
+        "query_patient": "33"
+      },
+      {
+        "index": 99,
+        "sha256": "305f44521f7b76de0330777514b1355ed4ad6b5856485729c2325cb2ef10ef3a",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "22"
+      },
+      {
+        "index": 100,
+        "sha256": "7652cdb4ae46615e02c08de01330398947a2962e519ffe0baa6e785f41358377",
+        "class_id": 1,
+        "support_patient": "33",
+        "query_patient": "13"
+      },
+      {
+        "index": 102,
+        "sha256": "23b07d3efa0442e9253d10ef0985c1dcbd5718e5f592a9bff9c0293d8f44c8f2",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "33"
+      },
+      {
+        "index": 106,
+        "sha256": "180bf9723a79c5d58664b6cc2f8652f30902de5970b17c3ab599d073e29e1e8e",
+        "class_id": 1,
+        "support_patient": "33",
+        "query_patient": "36"
+      },
+      {
+        "index": 108,
+        "sha256": "c92538f19fcd3f2e747fe1bff0929d2a32c3de4495d46c9d4bc3ae3f32b3c2a7",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "22"
+      },
+      {
+        "index": 110,
+        "sha256": "031b9d4c95c99ff2edbd306c4432acbbce6a57c9d6b74b5a691d167626f9d5a8",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "10"
+      },
+      {
+        "index": 113,
+        "sha256": "a06dfb5840e834ea8fc1344faea1b8f8b69ca7c1cfbcd3618970562afc7bfc38",
+        "class_id": 1,
+        "support_patient": "39",
+        "query_patient": "36"
+      },
+      {
+        "index": 114,
+        "sha256": "8f610f50836d3ba2c177e8c2083887ffa316e1e28c961969949a1d47c9e98c7f",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "13"
+      },
+      {
+        "index": 116,
+        "sha256": "7521aa22bb36b24800050b648b2a8d6851b5488452acd29337d32c4ce1268385",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "38"
+      },
+      {
+        "index": 117,
+        "sha256": "96144538dff70dbbf4b6e8b49062492747e05fa7b0c7263aabbc65cfa48fc9a7",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "38"
+      },
+      {
+        "index": 119,
+        "sha256": "4c6d04809524ed3aca5b05885d605b562811a2a3fd344d05e5ef0080978d29af",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "33"
+      },
+      {
+        "index": 120,
+        "sha256": "874c8ebff9b18760d00554d5a440164bf18cc7025d3be4664b3a664b388a2e17",
+        "class_id": 3,
+        "support_patient": "15",
+        "query_patient": "13"
+      },
+      {
+        "index": 122,
+        "sha256": "5d72d24394fe17105155530811d69a063f51d5e6985db9c5c07bd0356e0cc0fc",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "13"
+      },
+      {
+        "index": 125,
+        "sha256": "39c7e13b53ed0fc070f980cc8c292532c60d4a3493081e30466ceea82d06b4cd",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "13"
+      },
+      {
+        "index": 126,
+        "sha256": "78c5c5e42a98365e3495d00efa390d804a6828c40175ca0e7e1a2e30c3d87540",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "38"
+      },
+      {
+        "index": 134,
+        "sha256": "fa6d12dff3b076af3886611c9ef6537d278a3cbb95895cb439f899b9f38afc2a",
+        "class_id": 4,
+        "support_patient": "34",
+        "query_patient": "36"
+      },
+      {
+        "index": 135,
+        "sha256": "54363480482851f207b9e922bbfe7e8e9d4d91314e30483ffaa6108b0f9222f3",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "38"
+      },
+      {
+        "index": 136,
+        "sha256": "b23b89ff259aeb83a5fcf24bec772b52c2cd1a62e070475203e5482ed15b07ca",
+        "class_id": 4,
+        "support_patient": "31",
+        "query_patient": "13"
+      },
+      {
+        "index": 138,
+        "sha256": "c9604f363044a7948b9f3a8b1be71e589f99e0ecdec7dd8983c722c9f377d275",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "39"
+      },
+      {
+        "index": 139,
+        "sha256": "bb64aadd46fc8810a46d1df3d270de0916bb6a5ec88222ff50b01ee978ba018c",
+        "class_id": 1,
+        "support_patient": "20",
+        "query_patient": "36"
+      },
+      {
+        "index": 141,
+        "sha256": "daaacc08a42ac5d7bb8465ad25439825999075ba19f861957a3ebe9229071bdd",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "34"
+      },
+      {
+        "index": 147,
+        "sha256": "59b0d675c7e4c7d9da07d84ff194cfd716786fd0338d6b31da9605e2662e91b4",
+        "class_id": 4,
+        "support_patient": "39",
+        "query_patient": "20"
+      },
+      {
+        "index": 151,
+        "sha256": "6836a0052248dd4f99bc4a62b09a7e46ddbaf5b90e50bdd2c0750dcd9a054b3c",
+        "class_id": 4,
+        "support_patient": "13",
+        "query_patient": "20"
+      },
+      {
+        "index": 152,
+        "sha256": "3dcb0113fcc71e1849552f2d313c7a0af69a2c88f9a815cedcb7bec0eaabd900",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "22"
+      },
+      {
+        "index": 154,
+        "sha256": "941ea96e7ff441ef760c29e38fb680467df401718e19c3d9219ae5e8fe531e3c",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "39"
+      },
+      {
+        "index": 155,
+        "sha256": "4c39201aa78f44c4ccb0339c9fe57b35a317af7d74ad99ee8c36d3cba2716344",
+        "class_id": 1,
+        "support_patient": "34",
+        "query_patient": "15"
+      },
+      {
+        "index": 156,
+        "sha256": "75e3d60a3b3a5b5bd1003ee8d5206e8eff8ed736de3f42216fc9a6b567d3885b",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "15"
+      },
+      {
+        "index": 157,
+        "sha256": "632e87781721bb556ab2f1660c63d775d42a56f8e0f9255d9a46b0f9051109ac",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "39"
+      },
+      {
+        "index": 158,
+        "sha256": "57acf59bc263cfd521235b04e822e703eb6c933f52d77e005893875dbef055a6",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "34"
+      },
+      {
+        "index": 159,
+        "sha256": "7738fe945ce63d66165f5ffed8acd5e3582bc31107575d85b980ad35725b961c",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "22"
+      },
+      {
+        "index": 161,
+        "sha256": "b01df81d15c14e35f1296d5d78be8f962eec44dc177d75b4cae1fd5e844fbb48",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "39"
+      },
+      {
+        "index": 163,
+        "sha256": "a03010d241b29d1302d5539c3ef321e159af4314749a183ad42128cc1123fc0f",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "22"
+      },
+      {
+        "index": 165,
+        "sha256": "42773577fd46ba6f5491f0e91b938dc5edad41ee5a9bcddea416320c936c736d",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "20"
+      },
+      {
+        "index": 166,
+        "sha256": "6d09860b31c4ffd2264d3bd2b17f467358101e32576e94d4123ffd74a058786b",
+        "class_id": 3,
+        "support_patient": "38",
+        "query_patient": "15"
+      },
+      {
+        "index": 167,
+        "sha256": "40a42fdb3bea6e90756d5478b3d09e2542a5b07ae446b99951342c75ceb88fe1",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "15"
+      },
+      {
+        "index": 171,
+        "sha256": "0dcd2cc2ccbb20b9b8d0f8d5bbc6f3d7eeafcb901f5a63140c0cc786a7f6117e",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "33"
+      },
+      {
+        "index": 174,
+        "sha256": "aba62edfae5ad67a1032a2c268625067903eb2a9992e830bb3059917829143ac",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "10"
+      },
+      {
+        "index": 176,
+        "sha256": "075b1202a5e574c4fd7b23e85dd84e63a9faa597d194fbb0ceeb6924a1c53df6",
+        "class_id": 3,
+        "support_patient": "38",
+        "query_patient": "10"
+      },
+      {
+        "index": 177,
+        "sha256": "49aad0f2dac3146c4ac2e0e8852d34f51f9c2cda55b1d7bf379e7a78d4625bed",
+        "class_id": 4,
+        "support_patient": "39",
+        "query_patient": "36"
+      },
+      {
+        "index": 178,
+        "sha256": "bc8322483e0c3bf480c8b2ce6b1c7a43b9753b98240031d707a8540c81c1ec9d",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "33"
+      },
+      {
+        "index": 182,
+        "sha256": "02f6ade0beb8cf183075ae871a80b5b448a71c62b384dde16fdccbc9590d1750",
+        "class_id": 1,
+        "support_patient": "10",
+        "query_patient": "15"
+      },
+      {
+        "index": 184,
+        "sha256": "0c15d436c77dd318190c31313b13014ef0737f7a3f91e4bb0f6861793d4c9b84",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "33"
+      },
+      {
+        "index": 187,
+        "sha256": "9a6db79f8882b3fbd10f00efff2b081e1deb27a3759b23fb5b441b6074252d03",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "13"
+      },
+      {
+        "index": 188,
+        "sha256": "13d97b1b0e2e63c4a5bf66ec6eb722bcec1b1f7341520ec2f8943fea5d57bde7",
+        "class_id": 3,
+        "support_patient": "33",
+        "query_patient": "31"
+      },
+      {
+        "index": 189,
+        "sha256": "7f3d90f5c0991ac520fc348ed4c162aaa1b6562b333d7fe2cb7c083eedfbe446",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "33"
+      },
+      {
+        "index": 190,
+        "sha256": "b9a93a1b0e55a72fcafef57ad4138c10152d53073ed2d778382f34dc174819c8",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "39"
+      },
+      {
+        "index": 196,
+        "sha256": "aa1a918c396d5ac8aca198e1d05274e4a35442c5d8dc74bc1b0dc3cab68f87b7",
+        "class_id": 1,
+        "support_patient": "36",
+        "query_patient": "31"
+      },
+      {
+        "index": 197,
+        "sha256": "93c9d7524f525a62d82552e404aced14d8d66fae146587d2ccccec1fad547aaf",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "13"
+      },
+      {
+        "index": 198,
+        "sha256": "c4e2d4478c82937ca925954f2ff4953dfe3c13e637553979bb56e89f570cae32",
+        "class_id": 4,
+        "support_patient": "38",
+        "query_patient": "10"
+      },
+      {
+        "index": 204,
+        "sha256": "61d2fae06e13229e2e23708a05f5430829ba865d43ad217073a9d36d9617e605",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "20"
+      },
+      {
+        "index": 206,
+        "sha256": "f7106298b9e1e6fd91930a3405da7b21e5c3911f3bcc63641d448d69461a3f93",
+        "class_id": 4,
+        "support_patient": "33",
+        "query_patient": "38"
+      },
+      {
+        "index": 207,
+        "sha256": "4564dbb59b50d1e6a56268e97d54fb99eb04dff6856f0192732c41fd526f3390",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "31"
+      },
+      {
+        "index": 209,
+        "sha256": "e11e35a1fc8d30822decc9e8ceba712b6ab218a79fcd6a18a4e2c8bc1f2cbe4f",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "33"
+      },
+      {
+        "index": 210,
+        "sha256": "01e514ff0220455bc09228780280bf288e732f36125034123f05d354bee4a106",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "34"
+      },
+      {
+        "index": 212,
+        "sha256": "629ffe9172a60c8e19e08eafc420e836f22dc281639819bc63f592e8bb0b7021",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "22"
+      },
+      {
+        "index": 214,
+        "sha256": "918da71b5209c6bfaf5f425377d33a3d2fa4efc555971381c27d5ec8fc21860a",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "13"
+      },
+      {
+        "index": 215,
+        "sha256": "7930f5550fddee86bc4e6ad8ef010a948da00bf105a0da3b27e791ae5b201cf7",
+        "class_id": 4,
+        "support_patient": "33",
+        "query_patient": "22"
+      },
+      {
+        "index": 216,
+        "sha256": "e37afdf458239129be6b70e794eec62d2191c86b6526915298fce54f1ac1b987",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "10"
+      },
+      {
+        "index": 217,
+        "sha256": "5c289d791a61f192c9fcaa114b2caa582b23798b6de1fcfbcbcc6d334940040c",
+        "class_id": 3,
+        "support_patient": "15",
+        "query_patient": "31"
+      },
+      {
+        "index": 218,
+        "sha256": "789b54bca4509979508efa1d856c1aec73d2284021660a1d11849649a7e2a793",
+        "class_id": 1,
+        "support_patient": "39",
+        "query_patient": "22"
+      },
+      {
+        "index": 223,
+        "sha256": "8a58a8c6f925e3f042769b878fabf29c6002d4e4ea4873b77bb2376f11ad7507",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "33"
+      },
+      {
+        "index": 224,
+        "sha256": "d292e9f00f98ea16fb52638b9a92f67fff782fe18750b1704f42dc390ef41fda",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "31"
+      },
+      {
+        "index": 226,
+        "sha256": "225beb0d0ada0af811d832881a4ede3f94f78a12f4c4f9ac90e4f768daa03257",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "33"
+      },
+      {
+        "index": 228,
+        "sha256": "cdbd8292d589f67baedc27ec31dd29ae312c51b77836c6a0cdd99a4505c640e4",
+        "class_id": 4,
+        "support_patient": "31",
+        "query_patient": "34"
+      },
+      {
+        "index": 234,
+        "sha256": "2d04be79ad29ce059de585a323ac3e45c5f13d09477dcc17bd7017a55fc33a27",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "33"
+      },
+      {
+        "index": 236,
+        "sha256": "a9f07afe6bf768393368dd291fd4b56b9557d0a876f09a375cf12f7758eaad0b",
+        "class_id": 1,
+        "support_patient": "10",
+        "query_patient": "13"
+      },
+      {
+        "index": 237,
+        "sha256": "dbc94294097efc975b14e5a8b78cec4b02ac9288fa79fbdc6bdd0bfc389cdeda",
+        "class_id": 4,
+        "support_patient": "31",
+        "query_patient": "13"
+      },
+      {
+        "index": 238,
+        "sha256": "77bd7bc79aaf5ad36046125097f7f88bc94a3b5b40c91669f3f49124aba05616",
+        "class_id": 3,
+        "support_patient": "15",
+        "query_patient": "34"
+      },
+      {
+        "index": 239,
+        "sha256": "7a50abbfc7d77341ee236cb3bb82430086be0e2bf9867e2588f881d94a2a5503",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "36"
+      },
+      {
+        "index": 240,
+        "sha256": "96cd2bd941c2b6cea8a04a59b7d7f847797e925c29d081b2de71da3fec17e60c",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "34"
+      },
+      {
+        "index": 241,
+        "sha256": "ea1a83d5857d0aaab5172505ac78a8f0fe565e0b3c525bacd9bd6ba36b31abf8",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "20"
+      },
+      {
+        "index": 242,
+        "sha256": "84a1ab9b314f4d5431fc1c4f5d04fcfab148d28d77336797f54870aaba5bae46",
+        "class_id": 1,
+        "support_patient": "10",
+        "query_patient": "33"
+      },
+      {
+        "index": 244,
+        "sha256": "1460603b6b068af68c9d14a3c0891449ec6d56bdc93d1ab4c305bcdb2c1c48ae",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "22"
+      },
+      {
+        "index": 247,
+        "sha256": "c0d3c794d25fc9c1773d92d1f6eee3e40d9d11b4d6c69e9f524886e764408a5d",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "33"
+      },
+      {
+        "index": 248,
+        "sha256": "5937a295464086e3d2c5798ce4ff0e09c8d8ec51a3250d1159969d1e795e82b5",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "36"
+      },
+      {
+        "index": 249,
+        "sha256": "288829016f5acd26f9a74f76df26204374f71e65cd45df87623f1576c3473ebc",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "10"
+      },
+      {
+        "index": 250,
+        "sha256": "5290d90520f71e9b18e91994b929714094db86b36fe5acb4a0a8fe6afaa7d00d",
+        "class_id": 3,
+        "support_patient": "38",
+        "query_patient": "20"
+      },
+      {
+        "index": 252,
+        "sha256": "df4cff796d0f3810d1909249321956bc131816ded7c7177422bc3789a7d05a36",
+        "class_id": 4,
+        "support_patient": "34",
+        "query_patient": "10"
+      },
+      {
+        "index": 253,
+        "sha256": "34ab87dd29271b694c06231c0711d4a1fc70f83ceb3da876017efc94fe5593d4",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "39"
+      },
+      {
+        "index": 255,
+        "sha256": "1cb689086778f297a0bd7fdbb932309c200aaafb9c3cda07678cb9169fa0a8de",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "13"
+      },
+      {
+        "index": 257,
+        "sha256": "07c252e862729ae52956c9132770c059e12bf86ef0519bf42cf3213778ce7a7e",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "33"
+      },
+      {
+        "index": 258,
+        "sha256": "09a48b0638e8988b4bf7a984d86abc5ecc3431e0fa09ba4da73ccff5cc7cb5e3",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "34"
+      },
+      {
+        "index": 259,
+        "sha256": "9df19fbfdeb9283759c1f3cc653d658a8be7f57d1b5741df74ef2e9f30588903",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "39"
+      },
+      {
+        "index": 262,
+        "sha256": "47fcbc1dc1b0fbafd60b6d08c52c9f1df94027652801633c245df414343fec39",
+        "class_id": 1,
+        "support_patient": "34",
+        "query_patient": "33"
+      },
+      {
+        "index": 263,
+        "sha256": "bbfec8216465b4d27e4a69a6ac39a47bf528e0eb80462c7dcc7ae7c9b23ada92",
+        "class_id": 4,
+        "support_patient": "39",
+        "query_patient": "38"
+      },
+      {
+        "index": 264,
+        "sha256": "ea57dc16081f4cc27014af2d7801bb3fd196c18ddce1994ce90c39d74285629c",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "33"
+      },
+      {
+        "index": 265,
+        "sha256": "c2890064c94a634c849241f9ca38e40b1b999086d67b31ee307a3b90d060a68c",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "33"
+      },
+      {
+        "index": 267,
+        "sha256": "145faf477c777e3c5a549f9194bd32c406be9b2df1777c85f589ca14a50b950d",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "36"
+      },
+      {
+        "index": 268,
+        "sha256": "78aeda48742ac60e53380ffc4e259c8f4893bf8662a7424bfd29a65e1072282c",
+        "class_id": 3,
+        "support_patient": "38",
+        "query_patient": "20"
+      },
+      {
+        "index": 271,
+        "sha256": "a6913662f59fffa221548411fd4a124ed6b5199f70cbb3259494cbbaff628083",
+        "class_id": 3,
+        "support_patient": "20",
+        "query_patient": "10"
+      },
+      {
+        "index": 272,
+        "sha256": "293ff941c3f1608dbe276f057e27c84486ec6c85d221cb474aecf19b4e82954a",
+        "class_id": 1,
+        "support_patient": "36",
+        "query_patient": "33"
+      },
+      {
+        "index": 273,
+        "sha256": "8ed8f44a6660e69f529b159f8851da687460164d66fdbe3b0ed9c7027152aa43",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "38"
+      },
+      {
+        "index": 274,
+        "sha256": "4d7487c73f6eed6c5a42e23d4dd7bc9bd68ce65c8e263420433bff4cfe2270a9",
+        "class_id": 4,
+        "support_patient": "34",
+        "query_patient": "33"
+      },
+      {
+        "index": 278,
+        "sha256": "1c44a0f4709256037d7bb22f44bc2182a4207b89e89d28bc8511a8891060107e",
+        "class_id": 1,
+        "support_patient": "34",
+        "query_patient": "10"
+      },
+      {
+        "index": 280,
+        "sha256": "56d229bb27291bba3058a1d5684b13b7e53743aa81a12894b1a279e39450f3dd",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "10"
+      },
+      {
+        "index": 281,
+        "sha256": "c10fae504b363d248abc1b1408d7634ede1301f58bdde360a08d76627f749ecd",
+        "class_id": 3,
+        "support_patient": "33",
+        "query_patient": "39"
+      },
+      {
+        "index": 285,
+        "sha256": "0c23f2dfe3f87601c7fbd0e8c120b491b40e69981a629f16eebcaba2c8fe4165",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "13"
+      },
+      {
+        "index": 287,
+        "sha256": "6ca348f57385cffb535b8dfd8d561f79d375ddd2eb6589bfdedfe660c252bc8a",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "34"
+      },
+      {
+        "index": 288,
+        "sha256": "d45563d93ac4fa15207abf0ba9bc223f021c5493ec6aecab1937a87f8c831458",
+        "class_id": 4,
+        "support_patient": "38",
+        "query_patient": "13"
+      },
+      {
+        "index": 291,
+        "sha256": "9dfb0406c5c737e802bfba23faf5c3c5cfb8cb378208fce9a64a8beeec0f3a1b",
+        "class_id": 1,
+        "support_patient": "20",
+        "query_patient": "15"
+      },
+      {
+        "index": 292,
+        "sha256": "904c29e72b497b504c482d6fe056931802955a3386a6fa825c1e42505fd6555b",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "36"
+      },
+      {
+        "index": 293,
+        "sha256": "092e99625a912b353021460e486269b80471a88c82c2896bea7e84c572e45e7a",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "34"
+      },
+      {
+        "index": 294,
+        "sha256": "1d1cfc127a81f7d8e3ad24560236cd1a4c4b85fe96b84f401f34ca49441d8471",
+        "class_id": 3,
+        "support_patient": "38",
+        "query_patient": "36"
+      },
+      {
+        "index": 295,
+        "sha256": "dd77ea6641bb2d1c460742f5923041dc937000459a1ffe4d198ad3aaa16f0f6b",
+        "class_id": 3,
+        "support_patient": "15",
+        "query_patient": "36"
+      },
+      {
+        "index": 296,
+        "sha256": "34da7d7c28417a6cbadcb3a032cfd0ac08f907b16f47a866307f08f0f33aaee7",
+        "class_id": 4,
+        "support_patient": "22",
+        "query_patient": "31"
+      },
+      {
+        "index": 300,
+        "sha256": "59983a84bb5a8cbc90bf619146e4bf5664ce0b381a00636f15ebf508bdb24e30",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "31"
+      },
+      {
+        "index": 301,
+        "sha256": "5212d695f32c7ceacfbc3e0d1d614ba1e344d4c561ad525bb8c6f1b9455a4d9d",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "34"
+      },
+      {
+        "index": 307,
+        "sha256": "41eb587f8bc4546eb6ba2829f5910859d6d19536e0b82e44891b21d388646b7e",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "13"
+      },
+      {
+        "index": 308,
+        "sha256": "0a437d710d7edc2b3f0c6dddc89cc7a3065ed31e42fbdef1aed07bb616d5d3d5",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "22"
+      },
+      {
+        "index": 309,
+        "sha256": "96624f0931651d73871f1a80abd0241600a88d00df15c1730685cbe4925b1937",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "36"
+      },
+      {
+        "index": 310,
+        "sha256": "3062f790f9b1ab55d6758a4b5704d7c2c2d808388b262321f5a5d8968a62727a",
+        "class_id": 4,
+        "support_patient": "34",
+        "query_patient": "33"
+      },
+      {
+        "index": 313,
+        "sha256": "e866ce1ddd9e845bd882e6330bca6da418afb6a076c496c3d2492ced58d43854",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "33"
+      },
+      {
+        "index": 315,
+        "sha256": "54fa025d885f5883068ff60203b88b2b5074442140c137f4d82fd636a0f780a2",
+        "class_id": 1,
+        "support_patient": "34",
+        "query_patient": "38"
+      },
+      {
+        "index": 316,
+        "sha256": "2e631e0d8a44dd1de95684bc664dee0975621924881d40b011d2c620cfc9d561",
+        "class_id": 3,
+        "support_patient": "34",
+        "query_patient": "31"
+      },
+      {
+        "index": 319,
+        "sha256": "440f050f08bb21d554b6b603aadb86b05507b7b338fb3efa894344511464d10a",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "36"
+      },
+      {
+        "index": 321,
+        "sha256": "a804cc19c5970b31fccdedf624be87b166c78afa0e4bd61976812292665ac686",
+        "class_id": 4,
+        "support_patient": "38",
+        "query_patient": "34"
+      },
+      {
+        "index": 323,
+        "sha256": "23e87a7c1ce63dec0bfc7e6327d4f32259d5ce3cc52e4eb1c79d963f5eb3b808",
+        "class_id": 3,
+        "support_patient": "34",
+        "query_patient": "15"
+      },
+      {
+        "index": 328,
+        "sha256": "e07a94740cb096503ca62db5c0f909a60a703eeb8f79318f0554864b13209c6b",
+        "class_id": 4,
+        "support_patient": "13",
+        "query_patient": "33"
+      },
+      {
+        "index": 329,
+        "sha256": "54d236ee0c5a1863256408110bbee2eb536bdc8c9c7102f36cb15a1776062932",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "13"
+      },
+      {
+        "index": 330,
+        "sha256": "6cf6c4520a0ebf8ad65de50bf1f9bf41f749d39416a4f696a8ae9af2b76b079c",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "33"
+      },
+      {
+        "index": 331,
+        "sha256": "7eb028a9c007b6bac4d269c0371c55fc102c4178a63b421c9bcc805ee842812b",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "20"
+      },
+      {
+        "index": 332,
+        "sha256": "0b08616e7dc76fba2f817e7396fa5a15fdbfd1ea56fc5cab18baa7ae0ec36a82",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "31"
+      },
+      {
+        "index": 333,
+        "sha256": "d68c4f82e07eb7238dcc761588aece694a2e70da85863cab4d05fa426a8ac19c",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "20"
+      },
+      {
+        "index": 335,
+        "sha256": "0dd2dd14a8436bc1d4a7acab4a57b86ce24e6ac1fb1a941c8ae7ea6a79a15ce6",
+        "class_id": 4,
+        "support_patient": "39",
+        "query_patient": "10"
+      },
+      {
+        "index": 339,
+        "sha256": "7c6f3f0e651d5f8211b90d5944305d729668cc8cd78e69cd0756fa24eff25fa4",
+        "class_id": 1,
+        "support_patient": "13",
+        "query_patient": "15"
+      },
+      {
+        "index": 341,
+        "sha256": "12d34fe16f9a76e2932875b452050f6109eae8b573d8725af999e815dd3fd894",
+        "class_id": 4,
+        "support_patient": "38",
+        "query_patient": "22"
+      },
+      {
+        "index": 342,
+        "sha256": "68a22939b725a44cae263772e8f2e67e6ad8d182fb7db8e1b7ffc6f1d8c15dea",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "36"
+      },
+      {
+        "index": 346,
+        "sha256": "68921020e266223efc9ae498d9864aa006f9d5cd1e9afb43f123c3b232b4a2aa",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "33"
+      },
+      {
+        "index": 349,
+        "sha256": "d8a1dd596712247f11233877a7e0132d6e18de0f1f92300d4972c227bf98b200",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "38"
+      },
+      {
+        "index": 351,
+        "sha256": "fb6e4229b0a111030fb32adf26d02e1b2888c95ee49c3efcce2e4ec9d01db34c",
+        "class_id": 1,
+        "support_patient": "20",
+        "query_patient": "10"
+      },
+      {
+        "index": 355,
+        "sha256": "3ea44d958d62015476a8ee47800b01951afc9b924a9427feb16e6bd1c6e88888",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "34"
+      },
+      {
+        "index": 356,
+        "sha256": "a541c5b36e9e83ccb39109546b4960b6bd4e6a631768e945c4714c4b6b0bc52d",
+        "class_id": 1,
+        "support_patient": "36",
+        "query_patient": "15"
+      },
+      {
+        "index": 357,
+        "sha256": "0eab03a39b5ad9b132b38c586cc8d98b4e8e5ae20a1bcf129e3587e2f0008252",
+        "class_id": 4,
+        "support_patient": "38",
+        "query_patient": "34"
+      },
+      {
+        "index": 358,
+        "sha256": "9ea67fd7642e0bb3318c2dea906f201af887fcf0a3d7be87bfbb55c1d0e6773c",
+        "class_id": 4,
+        "support_patient": "33",
+        "query_patient": "10"
+      },
+      {
+        "index": 360,
+        "sha256": "06258362bf5f478ba238dee28e6530fa35926d9a9a69090f5a07174614bc7026",
+        "class_id": 3,
+        "support_patient": "33",
+        "query_patient": "15"
+      },
+      {
+        "index": 361,
+        "sha256": "9a93ecfda9149800e0a89b82331cfa91e63a8edf4befc75c4e3fa0991240ec05",
+        "class_id": 1,
+        "support_patient": "39",
+        "query_patient": "31"
+      },
+      {
+        "index": 363,
+        "sha256": "b3bf2683a533905010261e636bcedf06e31e75d457335ee188e3a8fb6ed439cb",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "20"
+      },
+      {
+        "index": 365,
+        "sha256": "747cddf9c24d0c32a4b4e4bee62fe05edfd06915d9eca12e77a1da462001e9e8",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "36"
+      },
+      {
+        "index": 368,
+        "sha256": "ab9fbfb77dbd218510d3966d6f620c649b7711841cc99608104b2ea54d4463c6",
+        "class_id": 1,
+        "support_patient": "34",
+        "query_patient": "10"
+      },
+      {
+        "index": 369,
+        "sha256": "813ab9a1517ef80bf5689c32953b6f9cf16ad31bb34de4e972f9b7db409a9c08",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "39"
+      },
+      {
+        "index": 370,
+        "sha256": "12d1964d37d3806268574db6e8a357907d140d8adbd2be79cccebd13d280755f",
+        "class_id": 4,
+        "support_patient": "22",
+        "query_patient": "13"
+      },
+      {
+        "index": 373,
+        "sha256": "fad2340adbcc0b193098299c8bd836ba381e1441b1a4a632fbd11a4d6fd041c5",
+        "class_id": 4,
+        "support_patient": "34",
+        "query_patient": "15"
+      },
+      {
+        "index": 374,
+        "sha256": "8fec478ef1801ff18bc4c5996399100fc8e5e135df4a6f2cc3bbaffc79067670",
+        "class_id": 3,
+        "support_patient": "20",
+        "query_patient": "15"
+      },
+      {
+        "index": 376,
+        "sha256": "3d944424202bf6d88ddab72bd8d09c412234f6e3f0ede10d3a7d8d1481080f1b",
+        "class_id": 4,
+        "support_patient": "13",
+        "query_patient": "34"
+      },
+      {
+        "index": 379,
+        "sha256": "59236c5f58b7eb55dc72370d511ce6110759dbdb8136ac8d98af59e766f77d9c",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "38"
+      },
+      {
+        "index": 382,
+        "sha256": "367bf942ae44e5a5cb3187190416b119e864d96ed3169efc71a4fb2365d71861",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "15"
+      },
+      {
+        "index": 384,
+        "sha256": "965f4723cb0c87833840b0584d8f9cda42595d5db695df460056e4e0f4cc4034",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "34"
+      },
+      {
+        "index": 388,
+        "sha256": "df0f24fcaa56cdc9d98e7f3da0ae87231255642e5980011dbf3648d11218ac62",
+        "class_id": 4,
+        "support_patient": "34",
+        "query_patient": "15"
+      },
+      {
+        "index": 390,
+        "sha256": "bc9f4e2c33b89952457ce831aee18fa2c85000b6e6bb2ae4da0c70bfb6fcf6cd",
+        "class_id": 1,
+        "support_patient": "20",
+        "query_patient": "34"
+      },
+      {
+        "index": 393,
+        "sha256": "33e07baad53e4bea3d467ab995d970da80d0306467d54e95f43e19f8b231c923",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "20"
+      },
+      {
+        "index": 395,
+        "sha256": "b56e7a00f7fb9c13309958ef7c46bc25cb63bc977a6bd16d03ae9301afb0016e",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "36"
+      },
+      {
+        "index": 398,
+        "sha256": "cd6d1d009cbad0068c53d3fc4707f90f704a39cf1f1c940107b04c2590f6ce68",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "34"
+      },
+      {
+        "index": 400,
+        "sha256": "0289e843e2d7606ae973bb6df725115f8ea24b9caaa07dc189eeb29a774fa93c",
+        "class_id": 4,
+        "support_patient": "38",
+        "query_patient": "20"
+      },
+      {
+        "index": 402,
+        "sha256": "6a6e2e83438b20c23c1f4235da5d1e3daa538c1c6d212642dc17d04a662f3df8",
+        "class_id": 1,
+        "support_patient": "13",
+        "query_patient": "22"
+      },
+      {
+        "index": 403,
+        "sha256": "f578592f9a7b6be3c11cf1b9b12e8f5c66f82269a5dd14bfe02501c7a9e18e01",
+        "class_id": 4,
+        "support_patient": "31",
+        "query_patient": "15"
+      },
+      {
+        "index": 406,
+        "sha256": "acbf5009ed4aaaff8227a1c9a6c8cc8bdc75c5555b00d5c83f7edae88f969486",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "33"
+      },
+      {
+        "index": 408,
+        "sha256": "eade29c35b8fbffdb461fbd91def5061742c51b5dab3e3adcae7f2ee13fc8396",
+        "class_id": 1,
+        "support_patient": "39",
+        "query_patient": "13"
+      },
+      {
+        "index": 409,
+        "sha256": "942e9260201978a38fcbcb28bc2c4a45365ec9b774a7d8304e9709bf0186b6c1",
+        "class_id": 3,
+        "support_patient": "33",
+        "query_patient": "31"
+      },
+      {
+        "index": 412,
+        "sha256": "8d35968c570558bfd1fd73798d6c5a1e49b8ea6fd44bae7aaa53a9b7123224ef",
+        "class_id": 4,
+        "support_patient": "22",
+        "query_patient": "34"
+      },
+      {
+        "index": 413,
+        "sha256": "3e599a6bb2bb3254513911d408ec8c56828bf4c17170ef8275ca87cef51acbb3",
+        "class_id": 3,
+        "support_patient": "34",
+        "query_patient": "38"
+      },
+      {
+        "index": 416,
+        "sha256": "e9e677fc9581a191365339df1e10c80e301c54680d4d9fcbb22290673bf79e4d",
+        "class_id": 1,
+        "support_patient": "13",
+        "query_patient": "39"
+      },
+      {
+        "index": 417,
+        "sha256": "87d59febfc8f81763c4b6b3665f9eb05cbd6c9232ae00d50e7a1841a707ba201",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "39"
+      },
+      {
+        "index": 418,
+        "sha256": "7c26db3d8e93e6543c1e5e3d8979f39e9d081d2b92c8ba044a6aacd504837eb1",
+        "class_id": 3,
+        "support_patient": "34",
+        "query_patient": "15"
+      },
+      {
+        "index": 419,
+        "sha256": "79bca522aa2105ab3503a8d524b5328b4491288c3740ec1782de8315ad4730ae",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "10"
+      },
+      {
+        "index": 421,
+        "sha256": "942bdcb2615778e4e96b3bbe7956e86541a2d2b4e846e80f1b848943c1b5ff69",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "20"
+      },
+      {
+        "index": 423,
+        "sha256": "0709518e8fee515ced03bf8dd728cb13781909fbd2d6f140c5c63cf7f41c7a96",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "22"
+      },
+      {
+        "index": 424,
+        "sha256": "9cf6406354cba132f7ac109bd01b1a3ee16b3c120195c3be12cf3d5f6e2b99de",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "10"
+      },
+      {
+        "index": 425,
+        "sha256": "83ea9a01f3a9b0e8fe48c830db27ef36e60cfa1f779101cf25ca5008f404d006",
+        "class_id": 4,
+        "support_patient": "22",
+        "query_patient": "38"
+      },
+      {
+        "index": 427,
+        "sha256": "b9a0ba5ad7b95ba7985f4ede28b77eff969e27cad67e66144331e2689962f32b",
+        "class_id": 4,
+        "support_patient": "39",
+        "query_patient": "20"
+      },
+      {
+        "index": 430,
+        "sha256": "0f3fd14acf792ec6df9d3fdfb018fbfa814bbd68e628f235fc4dc7d3d05dd5be",
+        "class_id": 3,
+        "support_patient": "20",
+        "query_patient": "22"
+      },
+      {
+        "index": 432,
+        "sha256": "19406d49f22998bd477135418ce52a2086d40b9e5b8373f80e26978067cc3316",
+        "class_id": 1,
+        "support_patient": "39",
+        "query_patient": "20"
+      },
+      {
+        "index": 433,
+        "sha256": "8cdf98d412cd18dc295634758660afcffe574a34ff6f84ab0d92d4e039b1f17e",
+        "class_id": 3,
+        "support_patient": "15",
+        "query_patient": "10"
+      },
+      {
+        "index": 435,
+        "sha256": "d1799d4f0b6342ea79a5c8eac4d9de779972aee3d6b7c2c169bf37624a5d9830",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "20"
+      },
+      {
+        "index": 437,
+        "sha256": "eaba391b73cd6396f4719d6ab702e6ae55d5496ba585e471dc9aad23aefb112d",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "38"
+      },
+      {
+        "index": 440,
+        "sha256": "57462ceb0bb41a63fe8a505f086dccc695f9527cb7a498816c83926a72d3562e",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "36"
+      },
+      {
+        "index": 441,
+        "sha256": "aea5ffa1def63e9843eb3b81fbe359ab7c4ff0f6ffea55ba739088aa19adce72",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "33"
+      },
+      {
+        "index": 442,
+        "sha256": "dcd3440efb247367fbd3439bb9fee2ddb2718c9883c69fc761c2e4fe310975f8",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "31"
+      },
+      {
+        "index": 443,
+        "sha256": "2d559b60af8746f940c3cf4e96010236edd83914476e9d914645023c117af6bc",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "22"
+      },
+      {
+        "index": 445,
+        "sha256": "befac531bae725d22c1f945575cd57064a41e5c86ec4a28ef5618710a41564d9",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "10"
+      },
+      {
+        "index": 446,
+        "sha256": "f7997126dabc1f239084610bc41341a7a9dd3fa21bb6411af3c07ad3d5fe4276",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "36"
+      },
+      {
+        "index": 447,
+        "sha256": "9ef5d3c118d2dd9a8a4b2ea32387f81bd48d271785766f3ef2e3cc2c667bba5b",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "15"
+      },
+      {
+        "index": 448,
+        "sha256": "dd78488e0d036efd4378b4fc9978184e93d24ebf6de4d1a43abbb2e5ea706709",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "39"
+      },
+      {
+        "index": 449,
+        "sha256": "4e45c8b8406ed3fc38af3f7fd2c3e2de4be7955b1cbed95d99d41f6176ce7ae4",
+        "class_id": 3,
+        "support_patient": "33",
+        "query_patient": "38"
+      },
+      {
+        "index": 452,
+        "sha256": "04a85bfc35b4d2bd695e4951e2b178b3e32abcbef89949c14d89f2154000e65c",
+        "class_id": 1,
+        "support_patient": "34",
+        "query_patient": "31"
+      },
+      {
+        "index": 453,
+        "sha256": "05a70a46e075de3879dcae7e8e39c19c48939397af09dcd9b90b8abd9042e7d5",
+        "class_id": 1,
+        "support_patient": "10",
+        "query_patient": "33"
+      },
+      {
+        "index": 454,
+        "sha256": "21fb766998a30c50670c43afb7fa522b303a139f9b07dee8ce19fdfd1197d040",
+        "class_id": 3,
+        "support_patient": "34",
+        "query_patient": "31"
+      },
+      {
+        "index": 455,
+        "sha256": "f6bdc0e20a3adcbd258a048391e5b4704fc0e16f9fd36d4ca4a7967cd4001263",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "34"
+      },
+      {
+        "index": 458,
+        "sha256": "10da93b23baf2e5548292d6988b70195a66de11957fbe256da493a67e715a836",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "34"
+      },
+      {
+        "index": 459,
+        "sha256": "ba86a798d25686bfcae2c7e2ac2a720d4c10ddd1214c7bb627a7c72d42c510bf",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "34"
+      },
+      {
+        "index": 460,
+        "sha256": "365435e9e39265feb43504680ba769712c344f5f723ffeeb33e1490e79bd6329",
+        "class_id": 1,
+        "support_patient": "33",
+        "query_patient": "39"
+      },
+      {
+        "index": 462,
+        "sha256": "e15cca91178926693085b6454411c354beae07c824d58814bbd3a1941cb2e64a",
+        "class_id": 4,
+        "support_patient": "13",
+        "query_patient": "39"
+      },
+      {
+        "index": 463,
+        "sha256": "bc558c56419763583fa7fc4086e0de52ff068bee73063949b3d202b92a96a3da",
+        "class_id": 4,
+        "support_patient": "13",
+        "query_patient": "15"
+      },
+      {
+        "index": 466,
+        "sha256": "b042f3387150cc651cbc5dd6ec55969bd13387508611d9cf2e43ea293afe2f51",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "20"
+      },
+      {
+        "index": 470,
+        "sha256": "dc23a58526c961e93ac294f2eb16905925b8f5beead0ef6b44b61715396df870",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "33"
+      },
+      {
+        "index": 471,
+        "sha256": "bbf98c1951704a6d945049c2adc6ae109cf64427aacfdf55af7f17df3015d75f",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "10"
+      },
+      {
+        "index": 475,
+        "sha256": "c936a62186a1d98423ee34f35f807f31703f0463e205ac86307904a6baf8d300",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "39"
+      },
+      {
+        "index": 476,
+        "sha256": "6acc127c9d57308675ef35f9a7f46f4cea420257c7331650ed1387e94e4d6d35",
+        "class_id": 1,
+        "support_patient": "10",
+        "query_patient": "22"
+      },
+      {
+        "index": 479,
+        "sha256": "feb5d7e602b766a5604be49ae40fab920369b4c37fc97e4ec40e3de4fc976cd7",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "22"
+      },
+      {
+        "index": 480,
+        "sha256": "9de91a4ba186347970c72ee72926647532d7d7ee8b6a91ccfb386824efd8d6b4",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "39"
+      },
+      {
+        "index": 481,
+        "sha256": "0a808a09d29adc3e50b7a4e4d0f77ed56744c5d69cdcfd72ece33152ab380c33",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "36"
+      },
+      {
+        "index": 482,
+        "sha256": "a9641d7e02a4f36c904f3bec4d6225080c167661dbe8e36093c546f8d95296c0",
+        "class_id": 3,
+        "support_patient": "15",
+        "query_patient": "20"
+      },
+      {
+        "index": 483,
+        "sha256": "55bd2910eac808d079628e23617373dac71502a16f94830853525aa11375b166",
+        "class_id": 4,
+        "support_patient": "22",
+        "query_patient": "13"
+      },
+      {
+        "index": 484,
+        "sha256": "51dffa8d2a11c9ab6f7f7386b48b10a1ea5c26d978f945a33c3ab83a70dc9ad9",
+        "class_id": 1,
+        "support_patient": "36",
+        "query_patient": "10"
+      },
+      {
+        "index": 485,
+        "sha256": "b550395d3238660bc915ec05966512d1fea410dd55ca2d61bebcedcde06ea9d3",
+        "class_id": 1,
+        "support_patient": "13",
+        "query_patient": "38"
+      },
+      {
+        "index": 487,
+        "sha256": "5150b89710850c25d6b7aa5de5c0a94a2625e4dba2f83cb85e5bd25fc9c1c5c0",
+        "class_id": 3,
+        "support_patient": "34",
+        "query_patient": "33"
+      },
+      {
+        "index": 488,
+        "sha256": "743a1e1c6f6eb5e7721144eaf694bb5ad407ceaa0e8c804a1fd70cb5403679a1",
+        "class_id": 1,
+        "support_patient": "34",
+        "query_patient": "36"
+      },
+      {
+        "index": 490,
+        "sha256": "ebf1fea995adf31037a9dde1adb4fb79edf9bd30bac3b57bbcb69c296bd44eb7",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "34"
+      },
+      {
+        "index": 492,
+        "sha256": "832c3c31f0f1ba0f7b419c1f15b8ed18b2bbea90735c3536e45ffd0bdf9ebd07",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "31"
+      },
+      {
+        "index": 501,
+        "sha256": "102f3de21a0163422d5b037ab350b6d55354672f12251006233d9d00c3099696",
+        "class_id": 4,
+        "support_patient": "38",
+        "query_patient": "13"
+      },
+      {
+        "index": 502,
+        "sha256": "32195119182f2e3ce3c432cf1cc83b05df93bebf30a1f3fd568d1ca177e5b93a",
+        "class_id": 1,
+        "support_patient": "20",
+        "query_patient": "15"
+      },
+      {
+        "index": 505,
+        "sha256": "549ce4c021e41fd265bbdce021c1332f0bcb7bc0da39162188f47ad0cdacb833",
+        "class_id": 3,
+        "support_patient": "20",
+        "query_patient": "31"
+      },
+      {
+        "index": 510,
+        "sha256": "88ca611eff90723f08df4bdafb3ad534f22fa47b303dd1d8402571b23fdf3b09",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "20"
+      },
+      {
+        "index": 511,
+        "sha256": "216f38cb7d06faf4ac78725d2a1208f6dc55d13b2ce9172b71543a70fffe93c0",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "15"
+      },
+      {
+        "index": 512,
+        "sha256": "fd719017d0cdb4b3c0cbd3efdbc74e75a52798761b0b9b91cbb11a334dbc9a70",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "15"
+      },
+      {
+        "index": 513,
+        "sha256": "12d51b735add1be7232501b34ed60647638dab5d8d6d50fb488a678f105e0332",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "34"
+      },
+      {
+        "index": 514,
+        "sha256": "e29bbcee77a89a3114b5e20759360fbf705036f3bab4db8362a7512fe633028d",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "38"
+      },
+      {
+        "index": 519,
+        "sha256": "ebc3795c12b1b7a40b7fde7ef8f368bbdbc5a240ffedffd1245bbb0f61159c46",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "38"
+      },
+      {
+        "index": 521,
+        "sha256": "aa7122bd276cb9e45f0082b527e7a7274991ce5647fb29a0dad3dc464ab6b3bd",
+        "class_id": 1,
+        "support_patient": "36",
+        "query_patient": "15"
+      },
+      {
+        "index": 526,
+        "sha256": "47b64e7e60a849eaae5e9795673b024107d702e7170c6e67e79ea4429155ba27",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "20"
+      },
+      {
+        "index": 527,
+        "sha256": "f0c5b591bc2f6833d3bc23dc96ba8601f1f4c2bee9bfc0f2672b69beef0adddd",
+        "class_id": 1,
+        "support_patient": "13",
+        "query_patient": "34"
+      },
+      {
+        "index": 529,
+        "sha256": "da152917ffc395b78d030a96b35ea0a277cb1dba0b443b7b1a9f0d150ecf3950",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "10"
+      },
+      {
+        "index": 532,
+        "sha256": "b965f482381daae6a9b084bfe27afb8f716d1fb5c8c439a956eea7bd3b07ae16",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "13"
+      },
+      {
+        "index": 535,
+        "sha256": "be75355e653b181eb1fefa639ac8d60d3352cc9c8e251911ee46b0a0e5ad67ed",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "34"
+      },
+      {
+        "index": 538,
+        "sha256": "2f90d86e8b9e1c93480f2d588cc3c5a7d12206597c5918f22435e411d98e7a6c",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "22"
+      },
+      {
+        "index": 543,
+        "sha256": "a3d669a7d68c684672fd3c83d89f34658a49a5cf1994c0907103199547121f0a",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "36"
+      },
+      {
+        "index": 544,
+        "sha256": "7a0cca7a6f3ae20aed7b4efe4af8a8caf29500f5278ddea8e94b84a4025f17b9",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "31"
+      },
+      {
+        "index": 545,
+        "sha256": "eea49cf771ba1ad52661f076df79e2b4088a90a1ad3d0bb6e43ca5e4f868fe28",
+        "class_id": 4,
+        "support_patient": "31",
+        "query_patient": "39"
+      },
+      {
+        "index": 547,
+        "sha256": "85547806c18df5561f959b84491f38f0124a037d6189088262059b402819e830",
+        "class_id": 1,
+        "support_patient": "13",
+        "query_patient": "34"
+      },
+      {
+        "index": 548,
+        "sha256": "1a27fce396b69d5c53ab003d5f3a9f5be5a7ce7f052c651e4ad6f6398f5662a9",
+        "class_id": 3,
+        "support_patient": "38",
+        "query_patient": "15"
+      },
+      {
+        "index": 549,
+        "sha256": "25f313f3e936f7d19295a5604bd72b4df33c9e9dce41ec451e210493e4982f72",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "34"
+      },
+      {
+        "index": 553,
+        "sha256": "8935599e730957a60784432d35d8a5ea0067e99e77f4253cd80bea64d5a1714a",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "13"
+      },
+      {
+        "index": 554,
+        "sha256": "5e1a2f065a78e74357947ea240afc8b8d6d2c132f66ff9103fd744baee55eb7f",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "33"
+      },
+      {
+        "index": 557,
+        "sha256": "ae8d98e16c0948b255baa135129540a521aa3f6c32147af97d5934ec9fadb762",
+        "class_id": 3,
+        "support_patient": "33",
+        "query_patient": "39"
+      },
+      {
+        "index": 558,
+        "sha256": "738e90557ad09184e946c33bbee199d7137aeac3d592145a81bbde4d73911714",
+        "class_id": 4,
+        "support_patient": "34",
+        "query_patient": "33"
+      },
+      {
+        "index": 559,
+        "sha256": "eab7a80d49a43065a64bf2a87c087a7aff866ea2dccbfbbf8f85f0856eb1d141",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "15"
+      },
+      {
+        "index": 564,
+        "sha256": "6d0be8da88dff02850af3fd009da17564ec24adbb4fb0fec032f184281c0aa55",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "33"
+      },
+      {
+        "index": 567,
+        "sha256": "ab1990f75b3604a844e2ec07f2f5a0bf66c65cf82cb43fe85cb6772d9b71c38d",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "20"
+      },
+      {
+        "index": 571,
+        "sha256": "4e28ef28ff2df7e4ae57209c45e6e8696cd2da236e03e89061b5ae25d842f94e",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "36"
+      },
+      {
+        "index": 572,
+        "sha256": "5fd324f4cabfa0f42bf16f7abd625c5214b7779db184210ba3beb3b9187d2ff3",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "34"
+      },
+      {
+        "index": 573,
+        "sha256": "9a58363e9c9f240c76c357d95be1ae6f34c9c35318d7e325154649f022511028",
+        "class_id": 4,
+        "support_patient": "22",
+        "query_patient": "31"
+      },
+      {
+        "index": 576,
+        "sha256": "cfcdc0727067350458740f7482b3978aa73afa1700c34f53ca8d24fc70b2d360",
+        "class_id": 4,
+        "support_patient": "34",
+        "query_patient": "33"
+      },
+      {
+        "index": 578,
+        "sha256": "31a405c02f0275299dd8535eff6d2a9a16e88b1488a9849c5bdb519de50900fb",
+        "class_id": 1,
+        "support_patient": "36",
+        "query_patient": "39"
+      },
+      {
+        "index": 580,
+        "sha256": "1f1a9880515a2f56987cbcc9371a7fc650c616a49df2855b26cec4e37ef0610d",
+        "class_id": 1,
+        "support_patient": "39",
+        "query_patient": "15"
+      },
+      {
+        "index": 582,
+        "sha256": "90aa60b61d2d2f7d7a3adae0a31b0226c5783be1200f83c1fbe0c8d35092940d",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "15"
+      },
+      {
+        "index": 584,
+        "sha256": "eb8b494b0e1323a8871af79ec1f2c74fc71a991debc1b485afe31509e70ace61",
+        "class_id": 4,
+        "support_patient": "33",
+        "query_patient": "13"
+      },
+      {
+        "index": 585,
+        "sha256": "eaa29705fbae57d49f9c83d3cb8e915efdce6d29e8dfb3b4595f7781ef0a6c57",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "38"
+      },
+      {
+        "index": 587,
+        "sha256": "2f48043253f40167102b0f41b26f9e9af2b9ccd455ea834d42d2a27a673bda3f",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "34"
+      },
+      {
+        "index": 588,
+        "sha256": "b91e9446fb27ef5468002121d132cba65040bfc3995973de7de9ea618690f298",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "15"
+      },
+      {
+        "index": 590,
+        "sha256": "9efbbf7811d52f23df368a1eb56fda4c5dc1e89201c155bf4330d01bbbaec311",
+        "class_id": 1,
+        "support_patient": "36",
+        "query_patient": "33"
+      },
+      {
+        "index": 593,
+        "sha256": "4e6efcbdaab62ce79e11ab3ab676cf4dc0bce71b54e81afa0f49866916383f59",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "38"
+      },
+      {
+        "index": 599,
+        "sha256": "36405676499d5175d74ede00fd67b75e19ce371a08fb167a1db6305aed1a597c",
+        "class_id": 3,
+        "support_patient": "20",
+        "query_patient": "38"
+      },
+      {
+        "index": 600,
+        "sha256": "b4eabddbd9d491b58b73175fda16296d7b2cc274ef5d42ad12d7ddced5c0070d",
+        "class_id": 1,
+        "support_patient": "13",
+        "query_patient": "36"
+      },
+      {
+        "index": 601,
+        "sha256": "925d51adc6ddd08471e420ed0cd27768908a1951956dac7b41087c8914f933ee",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "36"
+      },
+      {
+        "index": 602,
+        "sha256": "96435c942f84db6281bc83827c73c3de882e4f8467e291a36a2d1aa9e5208cca",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "34"
+      },
+      {
+        "index": 604,
+        "sha256": "53bcf2badc13873a89b8e83ce0bd6af636b65e25dc991422cc854ad9af37fd43",
+        "class_id": 3,
+        "support_patient": "20",
+        "query_patient": "15"
+      },
+      {
+        "index": 605,
+        "sha256": "0856cb3da8ce5d6f90cbacc6dc15566d5cd80785b1f7221b8f8f1d8417dfa006",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "34"
+      },
+      {
+        "index": 606,
+        "sha256": "2bec0c1d64556a12099b26f69fe18bbd2035c8baae019aafa5956ce92217606b",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "15"
+      },
+      {
+        "index": 607,
+        "sha256": "4f6742a9a1d31cbd9eb083e01c8c70b285044a627dc7ef94151bbf75f203ed37",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "36"
+      },
+      {
+        "index": 613,
+        "sha256": "bdf8d388888bb12be3989c68d3641974d850c703799d26b9d1c824ce2ba53cf8",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "22"
+      },
+      {
+        "index": 616,
+        "sha256": "761319fc30bc4fd6958c53e12a4b2445dbee197a6296f72a230c05bfe17c6363",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "34"
+      },
+      {
+        "index": 617,
+        "sha256": "c0faeecbf38b7dc14b45f9df58c2d5898af79d6e40cd76bacc5dbf3eb1a0c3dd",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "22"
+      },
+      {
+        "index": 619,
+        "sha256": "2a38563396e706eaf7a0119004dbd10b5973b5fb2882d6cc7508ac2e9f87c38c",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "33"
+      },
+      {
+        "index": 620,
+        "sha256": "8082328333c25a6d4afe96dc6185328d3aa7559710a30ed7a34ba14587358d5e",
+        "class_id": 4,
+        "support_patient": "38",
+        "query_patient": "22"
+      },
+      {
+        "index": 621,
+        "sha256": "3152195bc31e33581f0d6b571d31b1f4744bfae7ff364ad0debcf93ea1af6ab6",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "10"
+      },
+      {
+        "index": 622,
+        "sha256": "b1754d93dce597b2bcf1e9c92ba76f090886d84ef996b32b66352b7693623909",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "33"
+      },
+      {
+        "index": 623,
+        "sha256": "6a95b71ac5e31d74c9569088fce2b26a4eb95fb71e187097d9ab66f10c1d41a2",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "38"
+      },
+      {
+        "index": 624,
+        "sha256": "e55c33055b2e90ae87c6f395bdaacd71257acfc5053bdf4adbb382325cf48ce8",
+        "class_id": 1,
+        "support_patient": "13",
+        "query_patient": "31"
+      },
+      {
+        "index": 627,
+        "sha256": "8ca4e68603fddd78d88ddefdbc08b4762647e626e19c7cefe56d206957fedf9c",
+        "class_id": 1,
+        "support_patient": "10",
+        "query_patient": "15"
+      },
+      {
+        "index": 629,
+        "sha256": "c018cdbbbfc4e47603b5f55b2f5302afbdc5a393ecab36e2d0a34a7178595caa",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "31"
+      },
+      {
+        "index": 630,
+        "sha256": "668bd0998db3df52eadfd5757fa21448a03322b29e8b7a3a93863c8b77240232",
+        "class_id": 3,
+        "support_patient": "13",
+        "query_patient": "10"
+      },
+      {
+        "index": 631,
+        "sha256": "b86f302e6db1ac7891db5101cc96af77d662e52238e4445f646dd31a25d7fc56",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "15"
+      },
+      {
+        "index": 632,
+        "sha256": "451ee1a31f6a9266b53ce60df9af28c83bcb4e1b7063f9a8d153b6b0bcc5a4d4",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "10"
+      },
+      {
+        "index": 635,
+        "sha256": "6fa8e7bcc8ee5b3df342271472c80805f85313552dd47576d442632c479e0861",
+        "class_id": 3,
+        "support_patient": "20",
+        "query_patient": "15"
+      },
+      {
+        "index": 637,
+        "sha256": "3298fa67e0ac78fa18d9c5848a61be5b0395bd747f6f692905d0062689d564ef",
+        "class_id": 1,
+        "support_patient": "10",
+        "query_patient": "38"
+      },
+      {
+        "index": 639,
+        "sha256": "43ebe5d40c884a586fa071db153374e8569f8fe733deb4c7299f4c657b2a6be2",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "20"
+      },
+      {
+        "index": 640,
+        "sha256": "6a723046257152b5fade86e0997c93f7ba8f46ecb9e25db6164f9cc60bc938be",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "31"
+      },
+      {
+        "index": 641,
+        "sha256": "729f4fd3073ffc59bb63236b35d4c1c3b3e22b1e1adb84e147736eef5019003b",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "10"
+      },
+      {
+        "index": 643,
+        "sha256": "b9a1270fa42a3c9b3682a01b2a385c741b4303abaa23b31bcb4bf1a74f7d60e0",
+        "class_id": 3,
+        "support_patient": "33",
+        "query_patient": "39"
+      },
+      {
+        "index": 644,
+        "sha256": "65d4c318e6053803012cc9543e04456dcd1b4db91423f0b46f48eba66fa5946f",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "22"
+      },
+      {
+        "index": 645,
+        "sha256": "bb5c48fb29ad26e3260ead26c0e05386fca9954078f6e4922efe7cbbc5631488",
+        "class_id": 4,
+        "support_patient": "36",
+        "query_patient": "22"
+      },
+      {
+        "index": 647,
+        "sha256": "c851b084bdac61eacfd5029e453e4cf63b57aa163b9967424a06791a44824bf1",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "39"
+      },
+      {
+        "index": 651,
+        "sha256": "a81bc8bf21081c13af3a2575a9edf151bb077031edeff2a5351100c9b9d190b4",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "20"
+      },
+      {
+        "index": 659,
+        "sha256": "2f0229688523a28b813e0a296dc675090c82d2a7965e788b16f4108d9cc7a90b",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "10"
+      },
+      {
+        "index": 660,
+        "sha256": "8348eabde68632e22c76a7c3dcf8b29eb067cad1cb68bd029ecb2cdc9b9e3270",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "15"
+      },
+      {
+        "index": 661,
+        "sha256": "eec029d0391631c96cc3948aa67e13764446893ec0f4a563934dfe3d8a879a17",
+        "class_id": 4,
+        "support_patient": "13",
+        "query_patient": "36"
+      },
+      {
+        "index": 664,
+        "sha256": "c291e71bd071a8a9d8e5e509115e3ef459fa516b9151a99323a289432c8a6733",
+        "class_id": 4,
+        "support_patient": "38",
+        "query_patient": "39"
+      },
+      {
+        "index": 671,
+        "sha256": "84a75d87a1a8bf909540813d0b4a1e31aa4b1633261d6277fa284acf9606a5a1",
+        "class_id": 3,
+        "support_patient": "38",
+        "query_patient": "34"
+      },
+      {
+        "index": 672,
+        "sha256": "36e65f3af53da9068a994293b1706c38ba028d5eb49557a00582a6fd2b05aa97",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "38"
+      },
+      {
+        "index": 673,
+        "sha256": "1182231d685dc4709e2293bf98e8e7b0ebd61e8ce3939bbc2797ce64cdffb21b",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "34"
+      },
+      {
+        "index": 674,
+        "sha256": "3ad6664a896c2f4383ca2079405ada9d32ad33f2907f58e8546a2b81c9e7129e",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "20"
+      },
+      {
+        "index": 675,
+        "sha256": "8fe4c6a0e73b1812d3c07d3488dabd7a63f8f3ae6775870409fda75b5d88bec6",
+        "class_id": 4,
+        "support_patient": "34",
+        "query_patient": "38"
+      },
+      {
+        "index": 676,
+        "sha256": "588f9a56bf0ab6466290eb88c0a56d50717b0b149aae4522a546520df3ee573e",
+        "class_id": 4,
+        "support_patient": "13",
+        "query_patient": "38"
+      },
+      {
+        "index": 678,
+        "sha256": "a840128fcf9908a32623bacb05f653652cbf3976425cc75951e0a56823ee29e1",
+        "class_id": 4,
+        "support_patient": "39",
+        "query_patient": "20"
+      },
+      {
+        "index": 680,
+        "sha256": "df12246795f267c73ccc8d3f6115ce746695bde2ca47dbe37318490896a16e60",
+        "class_id": 1,
+        "support_patient": "13",
+        "query_patient": "33"
+      },
+      {
+        "index": 681,
+        "sha256": "511788ef2924f42a2b3cf9d14c115a729ea8928b660ec89d89d6fcfe85bb17db",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "36"
+      },
+      {
+        "index": 682,
+        "sha256": "b82f9382af60f3599354d341fb1d3d17348921cc9d360361efae2f04789f6fe2",
+        "class_id": 4,
+        "support_patient": "13",
+        "query_patient": "34"
+      },
+      {
+        "index": 687,
+        "sha256": "2c67f78ff071bdf069c397132243e684d0244f3bb4223aab6e62d57d5534bf37",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "33"
+      },
+      {
+        "index": 689,
+        "sha256": "a9bf305e80478ab1df014e237c6a60cae00502b50a104c68fb53584800c89809",
+        "class_id": 3,
+        "support_patient": "34",
+        "query_patient": "33"
+      },
+      {
+        "index": 690,
+        "sha256": "e2ec9cc6c2623ec1688d2f576a6de5fc5d45af82b27307502da3257f6a352db6",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "36"
+      },
+      {
+        "index": 691,
+        "sha256": "a504af79ec7e75372aaa7f65dfda825abb8b4a531761a7e456021634e45c6a26",
+        "class_id": 4,
+        "support_patient": "38",
+        "query_patient": "34"
+      },
+      {
+        "index": 692,
+        "sha256": "5fab44e7b6e867ecd59ab14d956050ac4376b6e55ebc951b018923b87cb4ec98",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "15"
+      },
+      {
+        "index": 694,
+        "sha256": "be406e7c395652a4d235f7122262dd77f8a74f1061a090a85a018c381a08f240",
+        "class_id": 3,
+        "support_patient": "10",
+        "query_patient": "22"
+      },
+      {
+        "index": 695,
+        "sha256": "dc403e7712d815a0cc02f96c7e0cb3dafcc6d6533300ac4e2d87c7c1266bc12e",
+        "class_id": 4,
+        "support_patient": "31",
+        "query_patient": "33"
+      },
+      {
+        "index": 696,
+        "sha256": "0d339dd99e22ae75186d6058c1a2825264c08e055b113ddcab86fcc2f99b161b",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "20"
+      },
+      {
+        "index": 697,
+        "sha256": "8ced4ee597a91e7b06cf81dfb375d6a516cc33a1b560dc317191911941e10716",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "22"
+      },
+      {
+        "index": 698,
+        "sha256": "3af12c12cb295c0813fafeda45179a019b06f924f6d9f72bf84ed51bac47f4c1",
+        "class_id": 4,
+        "support_patient": "33",
+        "query_patient": "36"
+      },
+      {
+        "index": 699,
+        "sha256": "6b023e0a3ba787cc261e9963e1952c8f56f4a7cc77cc6bb465bdbd993381714a",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "36"
+      },
+      {
+        "index": 700,
+        "sha256": "848ea3e567d1df43f1feeb193a21558c1a167deeaf2911a464742a5e9f7b9e39",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "20"
+      },
+      {
+        "index": 701,
+        "sha256": "be3959e5ac48a199311fc71c2d2ec12383b4c4ed29003768ce038f499a1808f1",
+        "class_id": 1,
+        "support_patient": "36",
+        "query_patient": "15"
+      },
+      {
+        "index": 704,
+        "sha256": "504102bd13e710687ad6cf34fc910266fafeebded55db9b494ded3885738a152",
+        "class_id": 1,
+        "support_patient": "33",
+        "query_patient": "20"
+      },
+      {
+        "index": 705,
+        "sha256": "508ce18341adc25288a8ba505fc08f869d75b0f515e257fed7cfbd9ad37e2385",
+        "class_id": 3,
+        "support_patient": "34",
+        "query_patient": "36"
+      },
+      {
+        "index": 708,
+        "sha256": "08a6e1c3edc070c39fe4d91d2ee2bd1f9d81049cf2c738d4ce1b50e991c42ae4",
+        "class_id": 3,
+        "support_patient": "34",
+        "query_patient": "22"
+      },
+      {
+        "index": 712,
+        "sha256": "a7de08467225f81a5e6eb8aaf251c950ac1fcf09db3d6ce371ebea5f02de25df",
+        "class_id": 4,
+        "support_patient": "31",
+        "query_patient": "33"
+      },
+      {
+        "index": 715,
+        "sha256": "487b102d8f424c2ebac4996e1698ccb253b330953e354689dc2903a22242c02b",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "10"
+      },
+      {
+        "index": 719,
+        "sha256": "630f665d496df2349971f92c77212a4a99deea1dd1ea24365d665bef890833a9",
+        "class_id": 4,
+        "support_patient": "22",
+        "query_patient": "36"
+      },
+      {
+        "index": 721,
+        "sha256": "6bd6d5cc9093687e5f26417c091fb5fa2a908ef1cde19e5df45b21adee2ebdf2",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "34"
+      },
+      {
+        "index": 722,
+        "sha256": "d1d74c4c2e5c488a0b75599c850821bbc642b4bccaeaf1459d2aed509c8315da",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "39"
+      },
+      {
+        "index": 724,
+        "sha256": "f911745d575ef12015794128032df068c76ec178c94e86d9c2da50505f0bb164",
+        "class_id": 4,
+        "support_patient": "10",
+        "query_patient": "22"
+      },
+      {
+        "index": 726,
+        "sha256": "0e716ef4d50381937cc61aef3cd4ba3f61300c0079fe5f91c1fd875c944653f1",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "13"
+      },
+      {
+        "index": 727,
+        "sha256": "f81f9eea82510882d683d31e75a453670ab20be4b7e61453db74e6f775cd1c1e",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "39"
+      },
+      {
+        "index": 728,
+        "sha256": "46bfce64637261460c872cffd41beb037a1aedd22e3f19c4cff7a715f2b8c18d",
+        "class_id": 1,
+        "support_patient": "20",
+        "query_patient": "15"
+      },
+      {
+        "index": 732,
+        "sha256": "9551af7e3b9aef9a4eed9eec23d01bdd02993c0e4a3d330e8c47fb8be6f1f9be",
+        "class_id": 3,
+        "support_patient": "20",
+        "query_patient": "31"
+      },
+      {
+        "index": 733,
+        "sha256": "73256b135e7c50e07e181855b1b7a74c314841948edb9ae4f480d7bac0b60246",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "38"
+      },
+      {
+        "index": 734,
+        "sha256": "5b0764a8aa4c6d224b92618131ca7a81f7637481348850e9dd16305d711bafe5",
+        "class_id": 1,
+        "support_patient": "33",
+        "query_patient": "34"
+      },
+      {
+        "index": 737,
+        "sha256": "d3af25db9fc91cbc583be6de89901880cdc8080aa54d9e83fa193bab6831d16e",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "20"
+      },
+      {
+        "index": 739,
+        "sha256": "2878537ec0a46858936f5e1fbaacc0f6f986bfbebcf0207a7cf80617601c1586",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "38"
+      },
+      {
+        "index": 741,
+        "sha256": "09fc9a3b7c83b68f60f87012bd782a913557f627d2b7cca9477e541a8f9c6cd3",
+        "class_id": 4,
+        "support_patient": "39",
+        "query_patient": "38"
+      },
+      {
+        "index": 744,
+        "sha256": "ac267fb0ba06e900f6266bff55c624ff5220c376d6ec09e0bf0cc4be7db492b4",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "13"
+      },
+      {
+        "index": 745,
+        "sha256": "8cf5ff95880ed86f64ff33a92b73fa1267c819d3b256c6947fe2d46325479d03",
+        "class_id": 3,
+        "support_patient": "33",
+        "query_patient": "36"
+      },
+      {
+        "index": 746,
+        "sha256": "c3ecb41de447693a3789e779c72efccfdd0168599633bf52fc9f331a8c5af004",
+        "class_id": 3,
+        "support_patient": "38",
+        "query_patient": "15"
+      },
+      {
+        "index": 747,
+        "sha256": "6b83a8eaf79c597e0f4791a69436a77f77b426b805d9497bd65ffed8a57825e1",
+        "class_id": 3,
+        "support_patient": "20",
+        "query_patient": "33"
+      },
+      {
+        "index": 748,
+        "sha256": "76ffcf2d696b8214c6ca17cceb52078b9c988639116702b18cfac0930044c2e3",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "33"
+      },
+      {
+        "index": 753,
+        "sha256": "241448fb5ff497359291aab6b2afd78aff5bb1267b11d08054999c83f7a798b6",
+        "class_id": 3,
+        "support_patient": "36",
+        "query_patient": "15"
+      },
+      {
+        "index": 756,
+        "sha256": "addf633a3c08b4abf652be6d6b3cb115672d4d254e68427db2fc4a935906d4fc",
+        "class_id": 3,
+        "support_patient": "39",
+        "query_patient": "22"
+      },
+      {
+        "index": 758,
+        "sha256": "504fee21fabe67bba29fc806debd9bcb1849eb6cc27377360ab53b7069c4f847",
+        "class_id": 3,
+        "support_patient": "38",
+        "query_patient": "36"
+      },
+      {
+        "index": 760,
+        "sha256": "371ee2739da68cdf6aa908ce3b53890d3d3ec5c468608185f427f3831ab9ab78",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "22"
+      },
+      {
+        "index": 762,
+        "sha256": "ff41769515d3437eb886bb49816cf250ad0121cc1558a3c243218fd2ead46939",
+        "class_id": 4,
+        "support_patient": "31",
+        "query_patient": "36"
+      },
+      {
+        "index": 764,
+        "sha256": "6cc5a31fbffc8779542292ad6ff69f7a77e8492126210ec2676c011dd229cf6c",
+        "class_id": 1,
+        "support_patient": "22",
+        "query_patient": "15"
+      },
+      {
+        "index": 765,
+        "sha256": "f613f401352c1c4b285e750f1f79680f691925837f14b6cb724f1961ca06b40c",
+        "class_id": 3,
+        "support_patient": "33",
+        "query_patient": "10"
+      },
+      {
+        "index": 766,
+        "sha256": "edbaca99fb92c36d0400b80b4ad828ce1d4c297d044729fdb6b9ef7485568d00",
+        "class_id": 4,
+        "support_patient": "15",
+        "query_patient": "10"
+      },
+      {
+        "index": 767,
+        "sha256": "dc36f23ea73b70a6b4e7ad2232a142742939ac17e4ff47c1d29bdf5754a56a6c",
+        "class_id": 3,
+        "support_patient": "31",
+        "query_patient": "39"
+      },
+      {
+        "index": 769,
+        "sha256": "f43abf6f98c6b82604d1e9348fc3606023f4c15d4aff896e351a914a29ae1e7c",
+        "class_id": 1,
+        "support_patient": "33",
+        "query_patient": "34"
+      },
+      {
+        "index": 770,
+        "sha256": "0c7fa8c4cf21f5705d7a8886544cdc5535e3f8de3d2a229eb419427bac3d26b8",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "33"
+      },
+      {
+        "index": 771,
+        "sha256": "fec7933086f71c733a2c5467aed745c844a575f5eaf250b41013269a0b173a34",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "36"
+      },
+      {
+        "index": 772,
+        "sha256": "26f13599f1ec853888a1fbdc80b069e7df71c6e831de9b5e0653d700c9f866e2",
+        "class_id": 4,
+        "support_patient": "39",
+        "query_patient": "31"
+      },
+      {
+        "index": 776,
+        "sha256": "5909877ad1de0dcd0dfcbbb600ce9fded4696551647c217a9641a3326c5c7670",
+        "class_id": 1,
+        "support_patient": "20",
+        "query_patient": "22"
+      },
+      {
+        "index": 777,
+        "sha256": "12d83cff114dc96fb9bcc788e97609f3cb1e3395eaa40a664d7ba326798bec56",
+        "class_id": 3,
+        "support_patient": "33",
+        "query_patient": "15"
+      },
+      {
+        "index": 778,
+        "sha256": "ffd54e52bada2d2cb0ab4fe3bdda01f67a4c2b5f8cd207b5eed3fbcb34d1379d",
+        "class_id": 4,
+        "support_patient": "20",
+        "query_patient": "10"
+      },
+      {
+        "index": 780,
+        "sha256": "dc3b5a547a4c4807cb5dc2ff01ad4997e461856a6b3e2744b132257fbda16a74",
+        "class_id": 4,
+        "support_patient": "34",
+        "query_patient": "36"
+      },
+      {
+        "index": 781,
+        "sha256": "48afbf564264ca09b68cd21a5103755e174e6c709df44a8d909f7add047098b3",
+        "class_id": 3,
+        "support_patient": "33",
+        "query_patient": "22"
+      },
+      {
+        "index": 782,
+        "sha256": "668665dd76789a240a8d6486f468e27593da771e750183911651ecf858e51067",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "10"
+      },
+      {
+        "index": 783,
+        "sha256": "cc1c40e7efdad50e5b8b10e7ba17bf26f3dcfef8ba3df688854cd6ac26fd5474",
+        "class_id": 1,
+        "support_patient": "15",
+        "query_patient": "10"
+      },
+      {
+        "index": 784,
+        "sha256": "173f0d07dd7788508ab8feb4270681e6a1ca2be85289cc296281e6c130e008a8",
+        "class_id": 3,
+        "support_patient": "38",
+        "query_patient": "20"
+      },
+      {
+        "index": 788,
+        "sha256": "f5701f4d53ed0171e9ee26d02c15ff0b434c36c39507d7f956e26ef3a36589ff",
+        "class_id": 1,
+        "support_patient": "38",
+        "query_patient": "34"
+      },
+      {
+        "index": 789,
+        "sha256": "b716fd0205cabf87234e3f8b1d80bae7586905d18627f87b17ac159c34ca3e10",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "36"
+      },
+      {
+        "index": 793,
+        "sha256": "938e3dc11ba9986ea4c7dec002f50afda05a2a7dc6e9cfb2aa428d4702921edd",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "33"
+      },
+      {
+        "index": 796,
+        "sha256": "8a9e3ba34815839ce1e8bfe9314fe62cd0a6ccdd533e8eecee6acbe43d35439a",
+        "class_id": 1,
+        "support_patient": "10",
+        "query_patient": "33"
+      },
+      {
+        "index": 797,
+        "sha256": "db847d5fece1a5779f89e940924fc54db8de76776df9d4ec0d22c3d4cb8641e3",
+        "class_id": 1,
+        "support_patient": "20",
+        "query_patient": "39"
+      },
+      {
+        "index": 798,
+        "sha256": "6c877075005ed1e01bc9a267f2d73d5d145c6be2e68d7c37a1df4e4ee8447abf",
+        "class_id": 1,
+        "support_patient": "31",
+        "query_patient": "13"
+      },
+      {
+        "index": 799,
+        "sha256": "889604885477ba1f7d6e8d7246635794073caabcd979affb42be545f9fb8131e",
+        "class_id": 3,
+        "support_patient": "22",
+        "query_patient": "31"
+      }
+    ],
+    "development": [
+      {
+        "index": 0,
+        "sha256": "e9d28ea4151cf0d773db21fa4f56160de5ef1a8d4ad0ce77fb29094b8ecb9073",
+        "class_id": 4,
+        "support_patient": "21",
+        "query_patient": "32"
+      },
+      {
+        "index": 2,
+        "sha256": "48ae60e1c2d459662feee34f74dfeff4dddc134c0d793f54da5db9f2e74b1a76",
+        "class_id": 1,
+        "support_patient": "19",
+        "query_patient": "21"
+      },
+      {
+        "index": 52,
+        "sha256": "6accb2765cb27e3810be52627506fc21e5d0232c5e8e1b84b384a7fd64f054d4",
+        "class_id": 4,
+        "support_patient": "19",
+        "query_patient": "37"
+      },
+      {
+        "index": 64,
+        "sha256": "f27b9acc57e15763da1c546c838827e84e8647d595cd3b91b78e8822ade98085",
+        "class_id": 3,
+        "support_patient": "19",
+        "query_patient": "21"
+      },
+      {
+        "index": 70,
+        "sha256": "ca667d2a421e372a8d1bf7cffbaf6aeb4ffdc6ed70015bc7fb4ff8067f516205",
+        "class_id": 3,
+        "support_patient": "37",
+        "query_patient": "19"
+      },
+      {
+        "index": 79,
+        "sha256": "be721e306c20450c3917b3ac10d49411cd18abd6b005cc56a501c763d5c6275b",
+        "class_id": 1,
+        "support_patient": "37",
+        "query_patient": "19"
+      },
+      {
+        "index": 107,
+        "sha256": "9b5ebf4c3d4e73fe535354b823501c134a27a6931889fc97c6719cf03a34226f",
+        "class_id": 3,
+        "support_patient": "37",
+        "query_patient": "21"
+      },
+      {
+        "index": 112,
+        "sha256": "bfa9b8e87966d09e3dd98c2d5930f92f22b66d501b4dd2c7a1b8a92742d35210",
+        "class_id": 1,
+        "support_patient": "19",
+        "query_patient": "37"
+      },
+      {
+        "index": 115,
+        "sha256": "cfc28ab1f4b0b437385e77660b61cf661781a321f325063e0a23a69e0790e44b",
+        "class_id": 1,
+        "support_patient": "21",
+        "query_patient": "37"
+      },
+      {
+        "index": 143,
+        "sha256": "650657251729c7917788d873d910a4a26dd16e793028dada526deaedacb36eb7",
+        "class_id": 4,
+        "support_patient": "37",
+        "query_patient": "32"
+      },
+      {
+        "index": 149,
+        "sha256": "3fb8b31171fed447bc962545b073fe68db4a065f03bc55af9af49378231f5128",
+        "class_id": 4,
+        "support_patient": "19",
+        "query_patient": "37"
+      },
+      {
+        "index": 327,
+        "sha256": "0dd9c6855ec0c5dd7916c8fcf0da64b4c69307d13843f0b7697423140e615704",
+        "class_id": 3,
+        "support_patient": "21",
+        "query_patient": "37"
+      }
+    ],
+    "sources": {
+      "equation_pmcr/__init__.py": "35c069b49845ff9e3a7dd5a8ba80e5dd7a31ec4274bd99e2cecfe251e17db9e5",
+      "equation_pmcr/cli.py": "174864edd2dcb5047e5e3def6329073ef2b9ef0d1e8e40354c3b72a3e5236624",
+      "equation_pmcr/crr.py": "f4ecc42b12e3d5b8aa7835063cfb3e479671ae51661bbd1b35a938f36d72203f",
+      "equation_pmcr/data_upstream.py": "14832a40f154a8031ee45c03b29a729f98747bc110fbe5679ed8551e27215bd8",
+      "equation_pmcr/episodes.py": "937230451c2d3e5e3c26268e84b5e7803276dbc15efa3fae6d1fe62bff7bf686",
+      "equation_pmcr/evaluation_episodes.py": "6ab2b2ff9370adcd728395f98127c674a69472e20fb1ebc28eb713d446ba8f66",
+      "equation_pmcr/factory.py": "67f1e166012a37858b04399b7651cdca6611d4c3770f5d6f6e997840cb1167f5",
+      "equation_pmcr/losses.py": "f9547210f53b6093dc43d6a5a8106df0ea4733f88f6c8bb6e08f72a33eda3842",
+      "equation_pmcr/model.py": "48f2f1c2bcb5061c1c16252ad7a5a5ff498de872484dd7ea510b2f9b770cd99e",
+      "equation_pmcr/pcm.py": "43fa53e9cc02d1e31ceb00b3ec240cc3fceaca4323e6dab1811b7fb84cc09c23",
+      "equation_pmcr/protocol.py": "96704dc6ee39ed5f9be7c4ed1f9e5c1a96ef130dde947a802c7deeadb20c36a2",
+      "equation_pmcr/registry.py": "6e4c274e2103a88c28050f4e1d0c3ed2951c094b807654ca9d72cddfb05cf4a1",
+      "equation_pmcr/runner.py": "8d44ab5349f43411231fdfcec05b04082a0a3ebc58ae0f7060c01cc95510fd0c",
+      "equation_pmcr/safety.py": "8ae8797ca955f1aaaa6c82e3df6061ba2f3baccbe6bb2d2e1e78c23f5ea61bcb",
+      "equation_pmcr/transport.py": "d1054a4022c307053fbc23acc655c86d2693da85ce305b7d06a3e94509fe7ac7",
+      "equation_pmcr/upstream.py": "af197414d7b0e10fc39c8cd48d1d25b38fa9a6ff56da0702bd7da9d88c8084db",
+      "experiments/adapted-pcm-v1/adapted_pcm_loss.py": "bf08f1930691fcfb2b7fe45fdcb7798f8669147cab4dcb7c33caa574d08eef85",
+      "experiments/frozen-prototype-probe-v1/cluster_objective.py": "9c51e329d02eb12c5d733bb045ca83452f56cb9bfef49c0ff9605952b6ea8b58",
+      "experiments/frozen-prototype-probe-v1/geometry.py": "257b13f5d116f76ecea0de8529d36aa0ce64110cfd7740c5a264fa10e0266544",
+      "experiments/frozen-prototype-probe-v1/probe.py": "7ae6bf56297d06c0b9b6deb4c2dd0a5e62ab1ebe3c4d68f4da51b98dd44b209d",
+      "experiments/paired-gt-v1/training.py": "5d429d9bb66f8a0ee367bd33e0175be7150de7a231edc6a3a03fbfb0a055f439",
+      "experiments/pcm-ambiguity-probes-v1/precision_policy.py": "81421392932a1bbf90347bf2bfa31ca0a42fbce36785188af32535db1d7a5ad8",
+      "upstream/ssl-alpnet/config_ssl_upload.py": "faeca72ba4943ae0aadda7f13c3b479fbd41f911a13086a13c2d538c1239d6c4",
+      "upstream/ssl-alpnet/dataloaders/GenericSuperDatasetv2.py": "d3c6fe2fea1d80690ae3fa4f0d2a8ccf1c1ca8d2cae4436668f319dd1b1bf699",
+      "upstream/ssl-alpnet/dataloaders/ManualAnnoDatasetv2.py": "78290e06f179bd6a22a98e85c580d47676bdab3e5dd813b9e30ed0a5c21f1b82",
+      "upstream/ssl-alpnet/dataloaders/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/ssl-alpnet/dataloaders/augutils.py": "ec41150a76a64fa63e94a3f04ce382738f9974b51bd6dceeadd96af3cd49bc27",
+      "upstream/ssl-alpnet/dataloaders/common.py": "11e66a2882281c9dccf91d22e7a5087f1c62b10e7caf4fa07ca0f68f5834d4dc",
+      "upstream/ssl-alpnet/dataloaders/dataset_utils.py": "949571397513db582fa22f46a2e3555b7344fce739856e7c1c0e37472927ba55",
+      "upstream/ssl-alpnet/dataloaders/dev_customized_med.py": "09b2f7c7cb173f696eb37068c29a2bcf25e685b2b68592bafe49dcfc0f063c00",
+      "upstream/ssl-alpnet/dataloaders/image_transforms.py": "485dddca89eed732ab5489366f8cbf534f4829127548ef738fc2df5fc22558aa",
+      "upstream/ssl-alpnet/dataloaders/niftiio.py": "2503b0b7ff6abbb2e932a5b287446de7c93e2fe8e9f688ef62be42d254ad3c92",
+      "upstream/ssl-alpnet/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/ssl-alpnet/models/alpmodule.py": "d4af49543cedc737aff74f95f4fcf4a4edde4c1fce543058a2c03ffc38f447ec",
+      "upstream/ssl-alpnet/models/backbone/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/ssl-alpnet/models/backbone/torchvision_backbones.py": "59cd057a05493c9ab738ded68d74cea1cbe5b74d0c379bea4a5b478b7b36b882",
+      "upstream/ssl-alpnet/models/grid_proto_fewshot.py": "91617fab056a8d184843cf735bd240198ac2cc02865ae318895e168ebf3f5708",
+      "upstream/ssl-alpnet/training.py": "2d2df14d98a6f0d9eef1b92e0f96ed3dd4cc3bdc33ec3c5c6a837858089e318f",
+      "upstream/ssl-alpnet/util/__init__.py": "85ca049315a26d23050b2e233235aad2a2470e381606c0b7fcf630a772efab40",
+      "upstream/ssl-alpnet/util/metric.py": "c68ecc0169a2b3a403291db001c2515b2c3aa22729054b202e908d3f9a5e7ec9",
+      "upstream/ssl-alpnet/util/utils.py": "8ce41ea3f4211cdc8a01373b0df0e7256659d5e875379b46ae47f903cedca94f",
+      "upstream/ssl-alpnet/validation.py": "9ed9da52e8ccf1adf78838f7654c6533df7c76d143185274147d44df490dc987",
+      "experiments/nearest-centroid-aux-v1/affinity_pilot.py": "89ec682a89bd1c8ab4b89c8deda11bbab6067ee24940904224c1f4569907ce28",
+      "experiments/nearest-centroid-aux-v1/foreground_control.py": "dd33dc9b076c09e07fb4d22c88b0f95062d6453467fb9f2376f15ddd01068727",
+      "experiments/nearest-centroid-aux-v1/one_step.py": "5d9591db8f053043bf6332180939cc307bd5b2a0cb19bd52775a4b9ae2f33282",
+      "experiments/nearest-centroid-aux-v1/support_mix.py": "766a3fa72377f2a898062a8b6d8578d37e8a437ea8c5f1015533e07e7c6fc777",
+      "experiments/nearest-centroid-aux-v1/pilot.py": "4b3994bc491d90c270a00ae7b4a5842a7be1441ec2318b064aaa753172ee5a65",
+      "experiments/nearest-centroid-aux-v1/long_auxiliary_pilot.py": "26e4b35b0104231c5ba4c7b3cc4c47e9fba46c21893024e027c58e2a52b356e3",
+      "experiments/nearest-centroid-aux-v1/adaptive_centers.py": "99059c88cac9523ede1855dda8ca56da7896e0471b5bad42077b5ff41b8793b7",
+      "experiments/nearest-centroid-aux-v1/adaptive_probe.py": "7415ce864f5d6a8c93f02a2089faf31cd3ad70d5f040054a393725049c728065",
+      "experiments/nearest-centroid-aux-v1/objective.py": "59e22cc4241e17d6ccae8a68cd576847111791116215f840e23f62bf5b4d99f3",
+      "experiments/nearest-centroid-aux-v1/foreground_pcm_ablation.py": "c3e29e2e2ccfd8abc67c7148227ab2c5a7e126a98038b0c317cf67a920017442"
+    },
+    "checkpoint_sha256": "8adb3157b79e8b46795511af0b1fbf4520c3d16e4510b27da036f416eb456096",
+    "manifest_sha256": "cd10d4817c664a9dd840f08cbfb86011b3fc277885523d1e7fde20852842ab3c",
+    "protocol_sha256": "4ca3606051d5baa5dd2b973c1028c10b17cc42413d9da15afdfeccd768706785",
+    "aux_gradient_ratio": 0.25,
+    "rank": 16,
+    "foreground_policy": "raw paired SVD; detached query foreground shares; live cosine; detached CPU64 cosine-cost or matched product plan; original sigmoid attention",
+    "sham_policy": "cyclic target shift; report unchanged controls on rank-one or identical targets",
+    "seed_policy": "restore checkpoint RNG, optimizer, scheduler for each arm; factory seed 1234",
+    "endpoint": "fixed update 400; development-only 2D Dice, CE/C, TP/FN/FP and signed ALP margins on starting ALP error groups",
+    "failure_policy": "stop each arm at first failed gate; log partial result, no skipping, repair or retry; other arms independent"
+  },
+  "frozen_plan_sha256": "274c8d89b4b5ab6f052346ece0d5b8e19d58969e8802b0bc46ebf01466a029c4",
+  "checkpoint_sha256": "8adb3157b79e8b46795511af0b1fbf4520c3d16e4510b27da036f416eb456096",
+  "manifest_sha256": "cd10d4817c664a9dd840f08cbfb86011b3fc277885523d1e7fde20852842ab3c",
+  "protocol_sha256": "4ca3606051d5baa5dd2b973c1028c10b17cc42413d9da15afdfeccd768706785",
+  "auxiliary_scale_policy": "per_update_primary_parameter_gradient_norm",
+  "target_auxiliary_gradient_ratio": 0.25,
+  "updates": [
+    {
+      "index": 5,
+      "sha256": "fc9d5f05a945d10733344551fafc622fc195e5711dbdc466d49a247c7bdd1b08",
+      "class_id": 1,
+      "support_patient": "34",
+      "query_patient": "31"
+    },
+    {
+      "index": 6,
+      "sha256": "07687cfa32aa4566181d884e45fbd32eefdd216c0e448c9598e77083bdb23a84",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "13"
+    },
+    {
+      "index": 9,
+      "sha256": "a86a1c1d9a67e79377b30cc57cd11701f5c100f97a1964a94c199b27fa4c3731",
+      "class_id": 3,
+      "support_patient": "15",
+      "query_patient": "22"
+    },
+    {
+      "index": 11,
+      "sha256": "b2f085d780680061789e2c5d5d9b204f2d873e826dd8692d6a7e5bde68dadb27",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "36"
+    },
+    {
+      "index": 12,
+      "sha256": "7bc89e526786066b2e16efd869128e8d31673ebad87b48cdc0d5987e9f0f3129",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "36"
+    },
+    {
+      "index": 13,
+      "sha256": "4267ac1a3ab2132931762d7fa610162f8c3411b3df55cf90e0013b6ec05eb4ec",
+      "class_id": 1,
+      "support_patient": "36",
+      "query_patient": "15"
+    },
+    {
+      "index": 15,
+      "sha256": "78e06c911f104ab580cf7ad9def0a945b48dfe7740445bd272ae525ef7061a91",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "33"
+    },
+    {
+      "index": 19,
+      "sha256": "f322c5fbd1fd93579abda88bdbd742543e7bff1acd4868d07679e74e6a4b1457",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "33"
+    },
+    {
+      "index": 20,
+      "sha256": "658d6b7e210e161ce74da9b637b0acc964fc3dd0e11f19932520c38436d2549a",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "13"
+    },
+    {
+      "index": 23,
+      "sha256": "bd4fd64133e91f5e332a818999417fd830bf2f05cc83e10844820316b85c8a0e",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "15"
+    },
+    {
+      "index": 25,
+      "sha256": "38f5dea63b3c59710377c5f1f18001ae3a3fd59132a55fcf548f81fbc36a9681",
+      "class_id": 4,
+      "support_patient": "33",
+      "query_patient": "39"
+    },
+    {
+      "index": 26,
+      "sha256": "d0c5e5548b7cfaccb2cf2b64bf7c7cd3870ef756c6c70a7f38947191e8e79863",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "38"
+    },
+    {
+      "index": 30,
+      "sha256": "cd383ffd162f554d58ec48388bb9e79b2966c2636d62c1de4200e54c7536ad62",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "31"
+    },
+    {
+      "index": 31,
+      "sha256": "2d53b37f3f49529c71b4b53851b972cfa5d747ca6bda94a45fc2da5dac2e9aeb",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "10"
+    },
+    {
+      "index": 37,
+      "sha256": "3d3173b3d8f6e484ffc85cfa8781dd4db91075a866408b3bc17c77ba1552b318",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "22"
+    },
+    {
+      "index": 38,
+      "sha256": "47e34ac4785f317fa6eb474183737079fc551f50b004ec1f5c9e6bc9adf38eae",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "34"
+    },
+    {
+      "index": 40,
+      "sha256": "5e55f7ff609de34a746561a641384476c1da182ab03f3ab25be16e26ea219b57",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "33"
+    },
+    {
+      "index": 46,
+      "sha256": "17b3639e1364022171e976376cdf4f26d2e0bd9d9217c91114206e91fb06f97e",
+      "class_id": 1,
+      "support_patient": "33",
+      "query_patient": "20"
+    },
+    {
+      "index": 47,
+      "sha256": "999f13d35507ae44f4056b567c6166b18b6bb48ebaa8e7e4a683cbd244761b2e",
+      "class_id": 1,
+      "support_patient": "20",
+      "query_patient": "34"
+    },
+    {
+      "index": 48,
+      "sha256": "063163fe73989d839bf8b1a881dfe0e48a4a5d7b3b877c6c1f36a1b3fa6b1cab",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "10"
+    },
+    {
+      "index": 55,
+      "sha256": "5225c443d58135094901de8731c994c444cde30422014b3078b8123ecb4039e8",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "39"
+    },
+    {
+      "index": 56,
+      "sha256": "3be77005a174f9d38d3db2d65ccfe930f75e8ba6f3aa0f53006c748f7985c6cf",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "22"
+    },
+    {
+      "index": 57,
+      "sha256": "c3a658bb91fdfe3d630bea8d1ce4d392be21517680ea85a9553f1342e41f4f4e",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "31"
+    },
+    {
+      "index": 61,
+      "sha256": "1fe351eeefd1d9943cc292651b7ab3a64b65d94ee920adddf10434d0ad9a2740",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "34"
+    },
+    {
+      "index": 62,
+      "sha256": "f077cc91ad46959606e509701d3bd9a0a790494bf2c6ce6944958e1d402c09b5",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "34"
+    },
+    {
+      "index": 65,
+      "sha256": "6c3ef68061e359a2f183848a6175c6cf2cb42ef5825e8d931ce2905ad610c11e",
+      "class_id": 3,
+      "support_patient": "15",
+      "query_patient": "31"
+    },
+    {
+      "index": 67,
+      "sha256": "c798717dd4e692325807f9ce095e76e40f5fc44ec7bc92d454fb4648466bb9f8",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "34"
+    },
+    {
+      "index": 68,
+      "sha256": "a9fe019aa2d6fc19089f5e8879818be59bf1b0f3a8b478f407b2e66a0a412194",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "38"
+    },
+    {
+      "index": 72,
+      "sha256": "58e22eb8ebe728d47a3ce4b88d6132b5dcaf4981751032d77b2ec6a7807ca833",
+      "class_id": 4,
+      "support_patient": "22",
+      "query_patient": "20"
+    },
+    {
+      "index": 74,
+      "sha256": "4f3a557cf8292ee979ce93c75438bb773fe85af2cb5fce5e2c1e0e97c981e016",
+      "class_id": 1,
+      "support_patient": "34",
+      "query_patient": "39"
+    },
+    {
+      "index": 76,
+      "sha256": "06a711a29c133425c4eb3c642d41faabe97da3e69d9cfbacce843d1f929ba402",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "15"
+    },
+    {
+      "index": 80,
+      "sha256": "d0c78230b9de418a377faea65101ba1c70c09ebc7c86f92942e1e90a05fd5c46",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "34"
+    },
+    {
+      "index": 82,
+      "sha256": "2254e865b62e0e7cb983a28c43942337d5499c8c67bfcec8336ec9294a2ce5c5",
+      "class_id": 4,
+      "support_patient": "13",
+      "query_patient": "15"
+    },
+    {
+      "index": 83,
+      "sha256": "b6237224e8ab90cd2d0d775820e2474592d92585699ff0b786ad0d520f20b1ad",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "33"
+    },
+    {
+      "index": 88,
+      "sha256": "fb92d0a780868138f0fa398aa141a16f7a27c8cbff9a21e4c2ca0093c526ff35",
+      "class_id": 4,
+      "support_patient": "22",
+      "query_patient": "20"
+    },
+    {
+      "index": 90,
+      "sha256": "06572f311d6154c24f9d67df7dab14eb648e18331b60cb24d3b3d1b3f7dba074",
+      "class_id": 3,
+      "support_patient": "34",
+      "query_patient": "22"
+    },
+    {
+      "index": 91,
+      "sha256": "71c2ba9f818f3fed9c173f5958fd5fce65ed3a9763c07f8790ffcc3bd7fa328e",
+      "class_id": 4,
+      "support_patient": "33",
+      "query_patient": "22"
+    },
+    {
+      "index": 95,
+      "sha256": "33af065bf3e7f148d209eddcedc11a54ae33b545917c3131993c80481c110cd5",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "13"
+    },
+    {
+      "index": 96,
+      "sha256": "ac3dae7f8b4d87ccc1336b25feef5b815346f501bd995d527cc0790689495643",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "22"
+    },
+    {
+      "index": 97,
+      "sha256": "95499b90b109094bb4ce60d48b910a41786c3b35c2041040b68be867c418698e",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "33"
+    },
+    {
+      "index": 99,
+      "sha256": "305f44521f7b76de0330777514b1355ed4ad6b5856485729c2325cb2ef10ef3a",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "22"
+    },
+    {
+      "index": 100,
+      "sha256": "7652cdb4ae46615e02c08de01330398947a2962e519ffe0baa6e785f41358377",
+      "class_id": 1,
+      "support_patient": "33",
+      "query_patient": "13"
+    },
+    {
+      "index": 102,
+      "sha256": "23b07d3efa0442e9253d10ef0985c1dcbd5718e5f592a9bff9c0293d8f44c8f2",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "33"
+    },
+    {
+      "index": 106,
+      "sha256": "180bf9723a79c5d58664b6cc2f8652f30902de5970b17c3ab599d073e29e1e8e",
+      "class_id": 1,
+      "support_patient": "33",
+      "query_patient": "36"
+    },
+    {
+      "index": 108,
+      "sha256": "c92538f19fcd3f2e747fe1bff0929d2a32c3de4495d46c9d4bc3ae3f32b3c2a7",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "22"
+    },
+    {
+      "index": 110,
+      "sha256": "031b9d4c95c99ff2edbd306c4432acbbce6a57c9d6b74b5a691d167626f9d5a8",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "10"
+    },
+    {
+      "index": 113,
+      "sha256": "a06dfb5840e834ea8fc1344faea1b8f8b69ca7c1cfbcd3618970562afc7bfc38",
+      "class_id": 1,
+      "support_patient": "39",
+      "query_patient": "36"
+    },
+    {
+      "index": 114,
+      "sha256": "8f610f50836d3ba2c177e8c2083887ffa316e1e28c961969949a1d47c9e98c7f",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "13"
+    },
+    {
+      "index": 116,
+      "sha256": "7521aa22bb36b24800050b648b2a8d6851b5488452acd29337d32c4ce1268385",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "38"
+    },
+    {
+      "index": 117,
+      "sha256": "96144538dff70dbbf4b6e8b49062492747e05fa7b0c7263aabbc65cfa48fc9a7",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "38"
+    },
+    {
+      "index": 119,
+      "sha256": "4c6d04809524ed3aca5b05885d605b562811a2a3fd344d05e5ef0080978d29af",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "33"
+    },
+    {
+      "index": 120,
+      "sha256": "874c8ebff9b18760d00554d5a440164bf18cc7025d3be4664b3a664b388a2e17",
+      "class_id": 3,
+      "support_patient": "15",
+      "query_patient": "13"
+    },
+    {
+      "index": 122,
+      "sha256": "5d72d24394fe17105155530811d69a063f51d5e6985db9c5c07bd0356e0cc0fc",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "13"
+    },
+    {
+      "index": 125,
+      "sha256": "39c7e13b53ed0fc070f980cc8c292532c60d4a3493081e30466ceea82d06b4cd",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "13"
+    },
+    {
+      "index": 126,
+      "sha256": "78c5c5e42a98365e3495d00efa390d804a6828c40175ca0e7e1a2e30c3d87540",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "38"
+    },
+    {
+      "index": 134,
+      "sha256": "fa6d12dff3b076af3886611c9ef6537d278a3cbb95895cb439f899b9f38afc2a",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "36"
+    },
+    {
+      "index": 135,
+      "sha256": "54363480482851f207b9e922bbfe7e8e9d4d91314e30483ffaa6108b0f9222f3",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "38"
+    },
+    {
+      "index": 136,
+      "sha256": "b23b89ff259aeb83a5fcf24bec772b52c2cd1a62e070475203e5482ed15b07ca",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "13"
+    },
+    {
+      "index": 138,
+      "sha256": "c9604f363044a7948b9f3a8b1be71e589f99e0ecdec7dd8983c722c9f377d275",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "39"
+    },
+    {
+      "index": 139,
+      "sha256": "bb64aadd46fc8810a46d1df3d270de0916bb6a5ec88222ff50b01ee978ba018c",
+      "class_id": 1,
+      "support_patient": "20",
+      "query_patient": "36"
+    },
+    {
+      "index": 141,
+      "sha256": "daaacc08a42ac5d7bb8465ad25439825999075ba19f861957a3ebe9229071bdd",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "34"
+    },
+    {
+      "index": 147,
+      "sha256": "59b0d675c7e4c7d9da07d84ff194cfd716786fd0338d6b31da9605e2662e91b4",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "20"
+    },
+    {
+      "index": 151,
+      "sha256": "6836a0052248dd4f99bc4a62b09a7e46ddbaf5b90e50bdd2c0750dcd9a054b3c",
+      "class_id": 4,
+      "support_patient": "13",
+      "query_patient": "20"
+    },
+    {
+      "index": 152,
+      "sha256": "3dcb0113fcc71e1849552f2d313c7a0af69a2c88f9a815cedcb7bec0eaabd900",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "22"
+    },
+    {
+      "index": 154,
+      "sha256": "941ea96e7ff441ef760c29e38fb680467df401718e19c3d9219ae5e8fe531e3c",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "39"
+    },
+    {
+      "index": 155,
+      "sha256": "4c39201aa78f44c4ccb0339c9fe57b35a317af7d74ad99ee8c36d3cba2716344",
+      "class_id": 1,
+      "support_patient": "34",
+      "query_patient": "15"
+    },
+    {
+      "index": 156,
+      "sha256": "75e3d60a3b3a5b5bd1003ee8d5206e8eff8ed736de3f42216fc9a6b567d3885b",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "15"
+    },
+    {
+      "index": 157,
+      "sha256": "632e87781721bb556ab2f1660c63d775d42a56f8e0f9255d9a46b0f9051109ac",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "39"
+    },
+    {
+      "index": 158,
+      "sha256": "57acf59bc263cfd521235b04e822e703eb6c933f52d77e005893875dbef055a6",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "34"
+    },
+    {
+      "index": 159,
+      "sha256": "7738fe945ce63d66165f5ffed8acd5e3582bc31107575d85b980ad35725b961c",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "22"
+    },
+    {
+      "index": 161,
+      "sha256": "b01df81d15c14e35f1296d5d78be8f962eec44dc177d75b4cae1fd5e844fbb48",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "39"
+    },
+    {
+      "index": 163,
+      "sha256": "a03010d241b29d1302d5539c3ef321e159af4314749a183ad42128cc1123fc0f",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "22"
+    },
+    {
+      "index": 165,
+      "sha256": "42773577fd46ba6f5491f0e91b938dc5edad41ee5a9bcddea416320c936c736d",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "20"
+    },
+    {
+      "index": 166,
+      "sha256": "6d09860b31c4ffd2264d3bd2b17f467358101e32576e94d4123ffd74a058786b",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "15"
+    },
+    {
+      "index": 167,
+      "sha256": "40a42fdb3bea6e90756d5478b3d09e2542a5b07ae446b99951342c75ceb88fe1",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "15"
+    },
+    {
+      "index": 171,
+      "sha256": "0dcd2cc2ccbb20b9b8d0f8d5bbc6f3d7eeafcb901f5a63140c0cc786a7f6117e",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "33"
+    },
+    {
+      "index": 174,
+      "sha256": "aba62edfae5ad67a1032a2c268625067903eb2a9992e830bb3059917829143ac",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "10"
+    },
+    {
+      "index": 176,
+      "sha256": "075b1202a5e574c4fd7b23e85dd84e63a9faa597d194fbb0ceeb6924a1c53df6",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "10"
+    },
+    {
+      "index": 177,
+      "sha256": "49aad0f2dac3146c4ac2e0e8852d34f51f9c2cda55b1d7bf379e7a78d4625bed",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "36"
+    },
+    {
+      "index": 178,
+      "sha256": "bc8322483e0c3bf480c8b2ce6b1c7a43b9753b98240031d707a8540c81c1ec9d",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "33"
+    },
+    {
+      "index": 182,
+      "sha256": "02f6ade0beb8cf183075ae871a80b5b448a71c62b384dde16fdccbc9590d1750",
+      "class_id": 1,
+      "support_patient": "10",
+      "query_patient": "15"
+    },
+    {
+      "index": 184,
+      "sha256": "0c15d436c77dd318190c31313b13014ef0737f7a3f91e4bb0f6861793d4c9b84",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "33"
+    },
+    {
+      "index": 187,
+      "sha256": "9a6db79f8882b3fbd10f00efff2b081e1deb27a3759b23fb5b441b6074252d03",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "13"
+    },
+    {
+      "index": 188,
+      "sha256": "13d97b1b0e2e63c4a5bf66ec6eb722bcec1b1f7341520ec2f8943fea5d57bde7",
+      "class_id": 3,
+      "support_patient": "33",
+      "query_patient": "31"
+    },
+    {
+      "index": 189,
+      "sha256": "7f3d90f5c0991ac520fc348ed4c162aaa1b6562b333d7fe2cb7c083eedfbe446",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "33"
+    },
+    {
+      "index": 190,
+      "sha256": "b9a93a1b0e55a72fcafef57ad4138c10152d53073ed2d778382f34dc174819c8",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "39"
+    },
+    {
+      "index": 196,
+      "sha256": "aa1a918c396d5ac8aca198e1d05274e4a35442c5d8dc74bc1b0dc3cab68f87b7",
+      "class_id": 1,
+      "support_patient": "36",
+      "query_patient": "31"
+    },
+    {
+      "index": 197,
+      "sha256": "93c9d7524f525a62d82552e404aced14d8d66fae146587d2ccccec1fad547aaf",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "13"
+    },
+    {
+      "index": 198,
+      "sha256": "c4e2d4478c82937ca925954f2ff4953dfe3c13e637553979bb56e89f570cae32",
+      "class_id": 4,
+      "support_patient": "38",
+      "query_patient": "10"
+    },
+    {
+      "index": 204,
+      "sha256": "61d2fae06e13229e2e23708a05f5430829ba865d43ad217073a9d36d9617e605",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "20"
+    },
+    {
+      "index": 206,
+      "sha256": "f7106298b9e1e6fd91930a3405da7b21e5c3911f3bcc63641d448d69461a3f93",
+      "class_id": 4,
+      "support_patient": "33",
+      "query_patient": "38"
+    },
+    {
+      "index": 207,
+      "sha256": "4564dbb59b50d1e6a56268e97d54fb99eb04dff6856f0192732c41fd526f3390",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "31"
+    },
+    {
+      "index": 209,
+      "sha256": "e11e35a1fc8d30822decc9e8ceba712b6ab218a79fcd6a18a4e2c8bc1f2cbe4f",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "33"
+    },
+    {
+      "index": 210,
+      "sha256": "01e514ff0220455bc09228780280bf288e732f36125034123f05d354bee4a106",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "34"
+    },
+    {
+      "index": 212,
+      "sha256": "629ffe9172a60c8e19e08eafc420e836f22dc281639819bc63f592e8bb0b7021",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "22"
+    },
+    {
+      "index": 214,
+      "sha256": "918da71b5209c6bfaf5f425377d33a3d2fa4efc555971381c27d5ec8fc21860a",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "13"
+    },
+    {
+      "index": 215,
+      "sha256": "7930f5550fddee86bc4e6ad8ef010a948da00bf105a0da3b27e791ae5b201cf7",
+      "class_id": 4,
+      "support_patient": "33",
+      "query_patient": "22"
+    },
+    {
+      "index": 216,
+      "sha256": "e37afdf458239129be6b70e794eec62d2191c86b6526915298fce54f1ac1b987",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "10"
+    },
+    {
+      "index": 217,
+      "sha256": "5c289d791a61f192c9fcaa114b2caa582b23798b6de1fcfbcbcc6d334940040c",
+      "class_id": 3,
+      "support_patient": "15",
+      "query_patient": "31"
+    },
+    {
+      "index": 218,
+      "sha256": "789b54bca4509979508efa1d856c1aec73d2284021660a1d11849649a7e2a793",
+      "class_id": 1,
+      "support_patient": "39",
+      "query_patient": "22"
+    },
+    {
+      "index": 223,
+      "sha256": "8a58a8c6f925e3f042769b878fabf29c6002d4e4ea4873b77bb2376f11ad7507",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "33"
+    },
+    {
+      "index": 224,
+      "sha256": "d292e9f00f98ea16fb52638b9a92f67fff782fe18750b1704f42dc390ef41fda",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "31"
+    },
+    {
+      "index": 226,
+      "sha256": "225beb0d0ada0af811d832881a4ede3f94f78a12f4c4f9ac90e4f768daa03257",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "33"
+    },
+    {
+      "index": 228,
+      "sha256": "cdbd8292d589f67baedc27ec31dd29ae312c51b77836c6a0cdd99a4505c640e4",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "34"
+    },
+    {
+      "index": 234,
+      "sha256": "2d04be79ad29ce059de585a323ac3e45c5f13d09477dcc17bd7017a55fc33a27",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "33"
+    },
+    {
+      "index": 236,
+      "sha256": "a9f07afe6bf768393368dd291fd4b56b9557d0a876f09a375cf12f7758eaad0b",
+      "class_id": 1,
+      "support_patient": "10",
+      "query_patient": "13"
+    },
+    {
+      "index": 237,
+      "sha256": "dbc94294097efc975b14e5a8b78cec4b02ac9288fa79fbdc6bdd0bfc389cdeda",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "13"
+    },
+    {
+      "index": 238,
+      "sha256": "77bd7bc79aaf5ad36046125097f7f88bc94a3b5b40c91669f3f49124aba05616",
+      "class_id": 3,
+      "support_patient": "15",
+      "query_patient": "34"
+    },
+    {
+      "index": 239,
+      "sha256": "7a50abbfc7d77341ee236cb3bb82430086be0e2bf9867e2588f881d94a2a5503",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "36"
+    },
+    {
+      "index": 240,
+      "sha256": "96cd2bd941c2b6cea8a04a59b7d7f847797e925c29d081b2de71da3fec17e60c",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "34"
+    },
+    {
+      "index": 241,
+      "sha256": "ea1a83d5857d0aaab5172505ac78a8f0fe565e0b3c525bacd9bd6ba36b31abf8",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "20"
+    },
+    {
+      "index": 242,
+      "sha256": "84a1ab9b314f4d5431fc1c4f5d04fcfab148d28d77336797f54870aaba5bae46",
+      "class_id": 1,
+      "support_patient": "10",
+      "query_patient": "33"
+    },
+    {
+      "index": 244,
+      "sha256": "1460603b6b068af68c9d14a3c0891449ec6d56bdc93d1ab4c305bcdb2c1c48ae",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "22"
+    },
+    {
+      "index": 247,
+      "sha256": "c0d3c794d25fc9c1773d92d1f6eee3e40d9d11b4d6c69e9f524886e764408a5d",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "33"
+    },
+    {
+      "index": 248,
+      "sha256": "5937a295464086e3d2c5798ce4ff0e09c8d8ec51a3250d1159969d1e795e82b5",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "36"
+    },
+    {
+      "index": 249,
+      "sha256": "288829016f5acd26f9a74f76df26204374f71e65cd45df87623f1576c3473ebc",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "10"
+    },
+    {
+      "index": 250,
+      "sha256": "5290d90520f71e9b18e91994b929714094db86b36fe5acb4a0a8fe6afaa7d00d",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "20"
+    },
+    {
+      "index": 252,
+      "sha256": "df4cff796d0f3810d1909249321956bc131816ded7c7177422bc3789a7d05a36",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "10"
+    },
+    {
+      "index": 253,
+      "sha256": "34ab87dd29271b694c06231c0711d4a1fc70f83ceb3da876017efc94fe5593d4",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "39"
+    },
+    {
+      "index": 255,
+      "sha256": "1cb689086778f297a0bd7fdbb932309c200aaafb9c3cda07678cb9169fa0a8de",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "13"
+    },
+    {
+      "index": 257,
+      "sha256": "07c252e862729ae52956c9132770c059e12bf86ef0519bf42cf3213778ce7a7e",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "33"
+    },
+    {
+      "index": 258,
+      "sha256": "09a48b0638e8988b4bf7a984d86abc5ecc3431e0fa09ba4da73ccff5cc7cb5e3",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "34"
+    },
+    {
+      "index": 259,
+      "sha256": "9df19fbfdeb9283759c1f3cc653d658a8be7f57d1b5741df74ef2e9f30588903",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "39"
+    },
+    {
+      "index": 262,
+      "sha256": "47fcbc1dc1b0fbafd60b6d08c52c9f1df94027652801633c245df414343fec39",
+      "class_id": 1,
+      "support_patient": "34",
+      "query_patient": "33"
+    },
+    {
+      "index": 263,
+      "sha256": "bbfec8216465b4d27e4a69a6ac39a47bf528e0eb80462c7dcc7ae7c9b23ada92",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "38"
+    },
+    {
+      "index": 264,
+      "sha256": "ea57dc16081f4cc27014af2d7801bb3fd196c18ddce1994ce90c39d74285629c",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "33"
+    },
+    {
+      "index": 265,
+      "sha256": "c2890064c94a634c849241f9ca38e40b1b999086d67b31ee307a3b90d060a68c",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "33"
+    },
+    {
+      "index": 267,
+      "sha256": "145faf477c777e3c5a549f9194bd32c406be9b2df1777c85f589ca14a50b950d",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "36"
+    },
+    {
+      "index": 268,
+      "sha256": "78aeda48742ac60e53380ffc4e259c8f4893bf8662a7424bfd29a65e1072282c",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "20"
+    },
+    {
+      "index": 271,
+      "sha256": "a6913662f59fffa221548411fd4a124ed6b5199f70cbb3259494cbbaff628083",
+      "class_id": 3,
+      "support_patient": "20",
+      "query_patient": "10"
+    },
+    {
+      "index": 272,
+      "sha256": "293ff941c3f1608dbe276f057e27c84486ec6c85d221cb474aecf19b4e82954a",
+      "class_id": 1,
+      "support_patient": "36",
+      "query_patient": "33"
+    },
+    {
+      "index": 273,
+      "sha256": "8ed8f44a6660e69f529b159f8851da687460164d66fdbe3b0ed9c7027152aa43",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "38"
+    },
+    {
+      "index": 274,
+      "sha256": "4d7487c73f6eed6c5a42e23d4dd7bc9bd68ce65c8e263420433bff4cfe2270a9",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "33"
+    },
+    {
+      "index": 278,
+      "sha256": "1c44a0f4709256037d7bb22f44bc2182a4207b89e89d28bc8511a8891060107e",
+      "class_id": 1,
+      "support_patient": "34",
+      "query_patient": "10"
+    },
+    {
+      "index": 280,
+      "sha256": "56d229bb27291bba3058a1d5684b13b7e53743aa81a12894b1a279e39450f3dd",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "10"
+    },
+    {
+      "index": 281,
+      "sha256": "c10fae504b363d248abc1b1408d7634ede1301f58bdde360a08d76627f749ecd",
+      "class_id": 3,
+      "support_patient": "33",
+      "query_patient": "39"
+    },
+    {
+      "index": 285,
+      "sha256": "0c23f2dfe3f87601c7fbd0e8c120b491b40e69981a629f16eebcaba2c8fe4165",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "13"
+    },
+    {
+      "index": 287,
+      "sha256": "6ca348f57385cffb535b8dfd8d561f79d375ddd2eb6589bfdedfe660c252bc8a",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "34"
+    },
+    {
+      "index": 288,
+      "sha256": "d45563d93ac4fa15207abf0ba9bc223f021c5493ec6aecab1937a87f8c831458",
+      "class_id": 4,
+      "support_patient": "38",
+      "query_patient": "13"
+    },
+    {
+      "index": 291,
+      "sha256": "9dfb0406c5c737e802bfba23faf5c3c5cfb8cb378208fce9a64a8beeec0f3a1b",
+      "class_id": 1,
+      "support_patient": "20",
+      "query_patient": "15"
+    },
+    {
+      "index": 292,
+      "sha256": "904c29e72b497b504c482d6fe056931802955a3386a6fa825c1e42505fd6555b",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "36"
+    },
+    {
+      "index": 293,
+      "sha256": "092e99625a912b353021460e486269b80471a88c82c2896bea7e84c572e45e7a",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "34"
+    },
+    {
+      "index": 294,
+      "sha256": "1d1cfc127a81f7d8e3ad24560236cd1a4c4b85fe96b84f401f34ca49441d8471",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "36"
+    },
+    {
+      "index": 295,
+      "sha256": "dd77ea6641bb2d1c460742f5923041dc937000459a1ffe4d198ad3aaa16f0f6b",
+      "class_id": 3,
+      "support_patient": "15",
+      "query_patient": "36"
+    },
+    {
+      "index": 296,
+      "sha256": "34da7d7c28417a6cbadcb3a032cfd0ac08f907b16f47a866307f08f0f33aaee7",
+      "class_id": 4,
+      "support_patient": "22",
+      "query_patient": "31"
+    },
+    {
+      "index": 300,
+      "sha256": "59983a84bb5a8cbc90bf619146e4bf5664ce0b381a00636f15ebf508bdb24e30",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "31"
+    },
+    {
+      "index": 301,
+      "sha256": "5212d695f32c7ceacfbc3e0d1d614ba1e344d4c561ad525bb8c6f1b9455a4d9d",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "34"
+    },
+    {
+      "index": 307,
+      "sha256": "41eb587f8bc4546eb6ba2829f5910859d6d19536e0b82e44891b21d388646b7e",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "13"
+    },
+    {
+      "index": 308,
+      "sha256": "0a437d710d7edc2b3f0c6dddc89cc7a3065ed31e42fbdef1aed07bb616d5d3d5",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "22"
+    },
+    {
+      "index": 309,
+      "sha256": "96624f0931651d73871f1a80abd0241600a88d00df15c1730685cbe4925b1937",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "36"
+    },
+    {
+      "index": 310,
+      "sha256": "3062f790f9b1ab55d6758a4b5704d7c2c2d808388b262321f5a5d8968a62727a",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "33"
+    },
+    {
+      "index": 313,
+      "sha256": "e866ce1ddd9e845bd882e6330bca6da418afb6a076c496c3d2492ced58d43854",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "33"
+    },
+    {
+      "index": 315,
+      "sha256": "54fa025d885f5883068ff60203b88b2b5074442140c137f4d82fd636a0f780a2",
+      "class_id": 1,
+      "support_patient": "34",
+      "query_patient": "38"
+    },
+    {
+      "index": 316,
+      "sha256": "2e631e0d8a44dd1de95684bc664dee0975621924881d40b011d2c620cfc9d561",
+      "class_id": 3,
+      "support_patient": "34",
+      "query_patient": "31"
+    },
+    {
+      "index": 319,
+      "sha256": "440f050f08bb21d554b6b603aadb86b05507b7b338fb3efa894344511464d10a",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "36"
+    },
+    {
+      "index": 321,
+      "sha256": "a804cc19c5970b31fccdedf624be87b166c78afa0e4bd61976812292665ac686",
+      "class_id": 4,
+      "support_patient": "38",
+      "query_patient": "34"
+    },
+    {
+      "index": 323,
+      "sha256": "23e87a7c1ce63dec0bfc7e6327d4f32259d5ce3cc52e4eb1c79d963f5eb3b808",
+      "class_id": 3,
+      "support_patient": "34",
+      "query_patient": "15"
+    },
+    {
+      "index": 328,
+      "sha256": "e07a94740cb096503ca62db5c0f909a60a703eeb8f79318f0554864b13209c6b",
+      "class_id": 4,
+      "support_patient": "13",
+      "query_patient": "33"
+    },
+    {
+      "index": 329,
+      "sha256": "54d236ee0c5a1863256408110bbee2eb536bdc8c9c7102f36cb15a1776062932",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "13"
+    },
+    {
+      "index": 330,
+      "sha256": "6cf6c4520a0ebf8ad65de50bf1f9bf41f749d39416a4f696a8ae9af2b76b079c",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "33"
+    },
+    {
+      "index": 331,
+      "sha256": "7eb028a9c007b6bac4d269c0371c55fc102c4178a63b421c9bcc805ee842812b",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "20"
+    },
+    {
+      "index": 332,
+      "sha256": "0b08616e7dc76fba2f817e7396fa5a15fdbfd1ea56fc5cab18baa7ae0ec36a82",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "31"
+    },
+    {
+      "index": 333,
+      "sha256": "d68c4f82e07eb7238dcc761588aece694a2e70da85863cab4d05fa426a8ac19c",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "20"
+    },
+    {
+      "index": 335,
+      "sha256": "0dd2dd14a8436bc1d4a7acab4a57b86ce24e6ac1fb1a941c8ae7ea6a79a15ce6",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "10"
+    },
+    {
+      "index": 339,
+      "sha256": "7c6f3f0e651d5f8211b90d5944305d729668cc8cd78e69cd0756fa24eff25fa4",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "15"
+    },
+    {
+      "index": 341,
+      "sha256": "12d34fe16f9a76e2932875b452050f6109eae8b573d8725af999e815dd3fd894",
+      "class_id": 4,
+      "support_patient": "38",
+      "query_patient": "22"
+    },
+    {
+      "index": 342,
+      "sha256": "68a22939b725a44cae263772e8f2e67e6ad8d182fb7db8e1b7ffc6f1d8c15dea",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "36"
+    },
+    {
+      "index": 346,
+      "sha256": "68921020e266223efc9ae498d9864aa006f9d5cd1e9afb43f123c3b232b4a2aa",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "33"
+    },
+    {
+      "index": 349,
+      "sha256": "d8a1dd596712247f11233877a7e0132d6e18de0f1f92300d4972c227bf98b200",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "38"
+    },
+    {
+      "index": 351,
+      "sha256": "fb6e4229b0a111030fb32adf26d02e1b2888c95ee49c3efcce2e4ec9d01db34c",
+      "class_id": 1,
+      "support_patient": "20",
+      "query_patient": "10"
+    },
+    {
+      "index": 355,
+      "sha256": "3ea44d958d62015476a8ee47800b01951afc9b924a9427feb16e6bd1c6e88888",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "34"
+    },
+    {
+      "index": 356,
+      "sha256": "a541c5b36e9e83ccb39109546b4960b6bd4e6a631768e945c4714c4b6b0bc52d",
+      "class_id": 1,
+      "support_patient": "36",
+      "query_patient": "15"
+    },
+    {
+      "index": 357,
+      "sha256": "0eab03a39b5ad9b132b38c586cc8d98b4e8e5ae20a1bcf129e3587e2f0008252",
+      "class_id": 4,
+      "support_patient": "38",
+      "query_patient": "34"
+    },
+    {
+      "index": 358,
+      "sha256": "9ea67fd7642e0bb3318c2dea906f201af887fcf0a3d7be87bfbb55c1d0e6773c",
+      "class_id": 4,
+      "support_patient": "33",
+      "query_patient": "10"
+    },
+    {
+      "index": 360,
+      "sha256": "06258362bf5f478ba238dee28e6530fa35926d9a9a69090f5a07174614bc7026",
+      "class_id": 3,
+      "support_patient": "33",
+      "query_patient": "15"
+    },
+    {
+      "index": 361,
+      "sha256": "9a93ecfda9149800e0a89b82331cfa91e63a8edf4befc75c4e3fa0991240ec05",
+      "class_id": 1,
+      "support_patient": "39",
+      "query_patient": "31"
+    },
+    {
+      "index": 363,
+      "sha256": "b3bf2683a533905010261e636bcedf06e31e75d457335ee188e3a8fb6ed439cb",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "20"
+    },
+    {
+      "index": 365,
+      "sha256": "747cddf9c24d0c32a4b4e4bee62fe05edfd06915d9eca12e77a1da462001e9e8",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "36"
+    },
+    {
+      "index": 368,
+      "sha256": "ab9fbfb77dbd218510d3966d6f620c649b7711841cc99608104b2ea54d4463c6",
+      "class_id": 1,
+      "support_patient": "34",
+      "query_patient": "10"
+    },
+    {
+      "index": 369,
+      "sha256": "813ab9a1517ef80bf5689c32953b6f9cf16ad31bb34de4e972f9b7db409a9c08",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "39"
+    },
+    {
+      "index": 370,
+      "sha256": "12d1964d37d3806268574db6e8a357907d140d8adbd2be79cccebd13d280755f",
+      "class_id": 4,
+      "support_patient": "22",
+      "query_patient": "13"
+    },
+    {
+      "index": 373,
+      "sha256": "fad2340adbcc0b193098299c8bd836ba381e1441b1a4a632fbd11a4d6fd041c5",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "15"
+    },
+    {
+      "index": 374,
+      "sha256": "8fec478ef1801ff18bc4c5996399100fc8e5e135df4a6f2cc3bbaffc79067670",
+      "class_id": 3,
+      "support_patient": "20",
+      "query_patient": "15"
+    },
+    {
+      "index": 376,
+      "sha256": "3d944424202bf6d88ddab72bd8d09c412234f6e3f0ede10d3a7d8d1481080f1b",
+      "class_id": 4,
+      "support_patient": "13",
+      "query_patient": "34"
+    },
+    {
+      "index": 379,
+      "sha256": "59236c5f58b7eb55dc72370d511ce6110759dbdb8136ac8d98af59e766f77d9c",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "38"
+    },
+    {
+      "index": 382,
+      "sha256": "367bf942ae44e5a5cb3187190416b119e864d96ed3169efc71a4fb2365d71861",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "15"
+    },
+    {
+      "index": 384,
+      "sha256": "965f4723cb0c87833840b0584d8f9cda42595d5db695df460056e4e0f4cc4034",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "34"
+    },
+    {
+      "index": 388,
+      "sha256": "df0f24fcaa56cdc9d98e7f3da0ae87231255642e5980011dbf3648d11218ac62",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "15"
+    },
+    {
+      "index": 390,
+      "sha256": "bc9f4e2c33b89952457ce831aee18fa2c85000b6e6bb2ae4da0c70bfb6fcf6cd",
+      "class_id": 1,
+      "support_patient": "20",
+      "query_patient": "34"
+    },
+    {
+      "index": 393,
+      "sha256": "33e07baad53e4bea3d467ab995d970da80d0306467d54e95f43e19f8b231c923",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "20"
+    },
+    {
+      "index": 395,
+      "sha256": "b56e7a00f7fb9c13309958ef7c46bc25cb63bc977a6bd16d03ae9301afb0016e",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "36"
+    },
+    {
+      "index": 398,
+      "sha256": "cd6d1d009cbad0068c53d3fc4707f90f704a39cf1f1c940107b04c2590f6ce68",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "34"
+    },
+    {
+      "index": 400,
+      "sha256": "0289e843e2d7606ae973bb6df725115f8ea24b9caaa07dc189eeb29a774fa93c",
+      "class_id": 4,
+      "support_patient": "38",
+      "query_patient": "20"
+    },
+    {
+      "index": 402,
+      "sha256": "6a6e2e83438b20c23c1f4235da5d1e3daa538c1c6d212642dc17d04a662f3df8",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "22"
+    },
+    {
+      "index": 403,
+      "sha256": "f578592f9a7b6be3c11cf1b9b12e8f5c66f82269a5dd14bfe02501c7a9e18e01",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "15"
+    },
+    {
+      "index": 406,
+      "sha256": "acbf5009ed4aaaff8227a1c9a6c8cc8bdc75c5555b00d5c83f7edae88f969486",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "33"
+    },
+    {
+      "index": 408,
+      "sha256": "eade29c35b8fbffdb461fbd91def5061742c51b5dab3e3adcae7f2ee13fc8396",
+      "class_id": 1,
+      "support_patient": "39",
+      "query_patient": "13"
+    },
+    {
+      "index": 409,
+      "sha256": "942e9260201978a38fcbcb28bc2c4a45365ec9b774a7d8304e9709bf0186b6c1",
+      "class_id": 3,
+      "support_patient": "33",
+      "query_patient": "31"
+    },
+    {
+      "index": 412,
+      "sha256": "8d35968c570558bfd1fd73798d6c5a1e49b8ea6fd44bae7aaa53a9b7123224ef",
+      "class_id": 4,
+      "support_patient": "22",
+      "query_patient": "34"
+    },
+    {
+      "index": 413,
+      "sha256": "3e599a6bb2bb3254513911d408ec8c56828bf4c17170ef8275ca87cef51acbb3",
+      "class_id": 3,
+      "support_patient": "34",
+      "query_patient": "38"
+    },
+    {
+      "index": 416,
+      "sha256": "e9e677fc9581a191365339df1e10c80e301c54680d4d9fcbb22290673bf79e4d",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "39"
+    },
+    {
+      "index": 417,
+      "sha256": "87d59febfc8f81763c4b6b3665f9eb05cbd6c9232ae00d50e7a1841a707ba201",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "39"
+    },
+    {
+      "index": 418,
+      "sha256": "7c26db3d8e93e6543c1e5e3d8979f39e9d081d2b92c8ba044a6aacd504837eb1",
+      "class_id": 3,
+      "support_patient": "34",
+      "query_patient": "15"
+    },
+    {
+      "index": 419,
+      "sha256": "79bca522aa2105ab3503a8d524b5328b4491288c3740ec1782de8315ad4730ae",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "10"
+    },
+    {
+      "index": 421,
+      "sha256": "942bdcb2615778e4e96b3bbe7956e86541a2d2b4e846e80f1b848943c1b5ff69",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "20"
+    },
+    {
+      "index": 423,
+      "sha256": "0709518e8fee515ced03bf8dd728cb13781909fbd2d6f140c5c63cf7f41c7a96",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "22"
+    },
+    {
+      "index": 424,
+      "sha256": "9cf6406354cba132f7ac109bd01b1a3ee16b3c120195c3be12cf3d5f6e2b99de",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "10"
+    },
+    {
+      "index": 425,
+      "sha256": "83ea9a01f3a9b0e8fe48c830db27ef36e60cfa1f779101cf25ca5008f404d006",
+      "class_id": 4,
+      "support_patient": "22",
+      "query_patient": "38"
+    },
+    {
+      "index": 427,
+      "sha256": "b9a0ba5ad7b95ba7985f4ede28b77eff969e27cad67e66144331e2689962f32b",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "20"
+    },
+    {
+      "index": 430,
+      "sha256": "0f3fd14acf792ec6df9d3fdfb018fbfa814bbd68e628f235fc4dc7d3d05dd5be",
+      "class_id": 3,
+      "support_patient": "20",
+      "query_patient": "22"
+    },
+    {
+      "index": 432,
+      "sha256": "19406d49f22998bd477135418ce52a2086d40b9e5b8373f80e26978067cc3316",
+      "class_id": 1,
+      "support_patient": "39",
+      "query_patient": "20"
+    },
+    {
+      "index": 433,
+      "sha256": "8cdf98d412cd18dc295634758660afcffe574a34ff6f84ab0d92d4e039b1f17e",
+      "class_id": 3,
+      "support_patient": "15",
+      "query_patient": "10"
+    },
+    {
+      "index": 435,
+      "sha256": "d1799d4f0b6342ea79a5c8eac4d9de779972aee3d6b7c2c169bf37624a5d9830",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "20"
+    },
+    {
+      "index": 437,
+      "sha256": "eaba391b73cd6396f4719d6ab702e6ae55d5496ba585e471dc9aad23aefb112d",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "38"
+    },
+    {
+      "index": 440,
+      "sha256": "57462ceb0bb41a63fe8a505f086dccc695f9527cb7a498816c83926a72d3562e",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "36"
+    },
+    {
+      "index": 441,
+      "sha256": "aea5ffa1def63e9843eb3b81fbe359ab7c4ff0f6ffea55ba739088aa19adce72",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "33"
+    },
+    {
+      "index": 442,
+      "sha256": "dcd3440efb247367fbd3439bb9fee2ddb2718c9883c69fc761c2e4fe310975f8",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "31"
+    },
+    {
+      "index": 443,
+      "sha256": "2d559b60af8746f940c3cf4e96010236edd83914476e9d914645023c117af6bc",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "22"
+    },
+    {
+      "index": 445,
+      "sha256": "befac531bae725d22c1f945575cd57064a41e5c86ec4a28ef5618710a41564d9",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "10"
+    },
+    {
+      "index": 446,
+      "sha256": "f7997126dabc1f239084610bc41341a7a9dd3fa21bb6411af3c07ad3d5fe4276",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "36"
+    },
+    {
+      "index": 447,
+      "sha256": "9ef5d3c118d2dd9a8a4b2ea32387f81bd48d271785766f3ef2e3cc2c667bba5b",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "15"
+    },
+    {
+      "index": 448,
+      "sha256": "dd78488e0d036efd4378b4fc9978184e93d24ebf6de4d1a43abbb2e5ea706709",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "39"
+    },
+    {
+      "index": 449,
+      "sha256": "4e45c8b8406ed3fc38af3f7fd2c3e2de4be7955b1cbed95d99d41f6176ce7ae4",
+      "class_id": 3,
+      "support_patient": "33",
+      "query_patient": "38"
+    },
+    {
+      "index": 452,
+      "sha256": "04a85bfc35b4d2bd695e4951e2b178b3e32abcbef89949c14d89f2154000e65c",
+      "class_id": 1,
+      "support_patient": "34",
+      "query_patient": "31"
+    },
+    {
+      "index": 453,
+      "sha256": "05a70a46e075de3879dcae7e8e39c19c48939397af09dcd9b90b8abd9042e7d5",
+      "class_id": 1,
+      "support_patient": "10",
+      "query_patient": "33"
+    },
+    {
+      "index": 454,
+      "sha256": "21fb766998a30c50670c43afb7fa522b303a139f9b07dee8ce19fdfd1197d040",
+      "class_id": 3,
+      "support_patient": "34",
+      "query_patient": "31"
+    },
+    {
+      "index": 455,
+      "sha256": "f6bdc0e20a3adcbd258a048391e5b4704fc0e16f9fd36d4ca4a7967cd4001263",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "34"
+    },
+    {
+      "index": 458,
+      "sha256": "10da93b23baf2e5548292d6988b70195a66de11957fbe256da493a67e715a836",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "34"
+    },
+    {
+      "index": 459,
+      "sha256": "ba86a798d25686bfcae2c7e2ac2a720d4c10ddd1214c7bb627a7c72d42c510bf",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "34"
+    },
+    {
+      "index": 460,
+      "sha256": "365435e9e39265feb43504680ba769712c344f5f723ffeeb33e1490e79bd6329",
+      "class_id": 1,
+      "support_patient": "33",
+      "query_patient": "39"
+    },
+    {
+      "index": 462,
+      "sha256": "e15cca91178926693085b6454411c354beae07c824d58814bbd3a1941cb2e64a",
+      "class_id": 4,
+      "support_patient": "13",
+      "query_patient": "39"
+    },
+    {
+      "index": 463,
+      "sha256": "bc558c56419763583fa7fc4086e0de52ff068bee73063949b3d202b92a96a3da",
+      "class_id": 4,
+      "support_patient": "13",
+      "query_patient": "15"
+    },
+    {
+      "index": 466,
+      "sha256": "b042f3387150cc651cbc5dd6ec55969bd13387508611d9cf2e43ea293afe2f51",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "20"
+    },
+    {
+      "index": 470,
+      "sha256": "dc23a58526c961e93ac294f2eb16905925b8f5beead0ef6b44b61715396df870",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "33"
+    },
+    {
+      "index": 471,
+      "sha256": "bbf98c1951704a6d945049c2adc6ae109cf64427aacfdf55af7f17df3015d75f",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "10"
+    },
+    {
+      "index": 475,
+      "sha256": "c936a62186a1d98423ee34f35f807f31703f0463e205ac86307904a6baf8d300",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "39"
+    },
+    {
+      "index": 476,
+      "sha256": "6acc127c9d57308675ef35f9a7f46f4cea420257c7331650ed1387e94e4d6d35",
+      "class_id": 1,
+      "support_patient": "10",
+      "query_patient": "22"
+    },
+    {
+      "index": 479,
+      "sha256": "feb5d7e602b766a5604be49ae40fab920369b4c37fc97e4ec40e3de4fc976cd7",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "22"
+    },
+    {
+      "index": 480,
+      "sha256": "9de91a4ba186347970c72ee72926647532d7d7ee8b6a91ccfb386824efd8d6b4",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "39"
+    },
+    {
+      "index": 481,
+      "sha256": "0a808a09d29adc3e50b7a4e4d0f77ed56744c5d69cdcfd72ece33152ab380c33",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "36"
+    },
+    {
+      "index": 482,
+      "sha256": "a9641d7e02a4f36c904f3bec4d6225080c167661dbe8e36093c546f8d95296c0",
+      "class_id": 3,
+      "support_patient": "15",
+      "query_patient": "20"
+    },
+    {
+      "index": 483,
+      "sha256": "55bd2910eac808d079628e23617373dac71502a16f94830853525aa11375b166",
+      "class_id": 4,
+      "support_patient": "22",
+      "query_patient": "13"
+    },
+    {
+      "index": 484,
+      "sha256": "51dffa8d2a11c9ab6f7f7386b48b10a1ea5c26d978f945a33c3ab83a70dc9ad9",
+      "class_id": 1,
+      "support_patient": "36",
+      "query_patient": "10"
+    },
+    {
+      "index": 485,
+      "sha256": "b550395d3238660bc915ec05966512d1fea410dd55ca2d61bebcedcde06ea9d3",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "38"
+    },
+    {
+      "index": 487,
+      "sha256": "5150b89710850c25d6b7aa5de5c0a94a2625e4dba2f83cb85e5bd25fc9c1c5c0",
+      "class_id": 3,
+      "support_patient": "34",
+      "query_patient": "33"
+    },
+    {
+      "index": 488,
+      "sha256": "743a1e1c6f6eb5e7721144eaf694bb5ad407ceaa0e8c804a1fd70cb5403679a1",
+      "class_id": 1,
+      "support_patient": "34",
+      "query_patient": "36"
+    },
+    {
+      "index": 490,
+      "sha256": "ebf1fea995adf31037a9dde1adb4fb79edf9bd30bac3b57bbcb69c296bd44eb7",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "34"
+    },
+    {
+      "index": 492,
+      "sha256": "832c3c31f0f1ba0f7b419c1f15b8ed18b2bbea90735c3536e45ffd0bdf9ebd07",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "31"
+    },
+    {
+      "index": 501,
+      "sha256": "102f3de21a0163422d5b037ab350b6d55354672f12251006233d9d00c3099696",
+      "class_id": 4,
+      "support_patient": "38",
+      "query_patient": "13"
+    },
+    {
+      "index": 502,
+      "sha256": "32195119182f2e3ce3c432cf1cc83b05df93bebf30a1f3fd568d1ca177e5b93a",
+      "class_id": 1,
+      "support_patient": "20",
+      "query_patient": "15"
+    },
+    {
+      "index": 505,
+      "sha256": "549ce4c021e41fd265bbdce021c1332f0bcb7bc0da39162188f47ad0cdacb833",
+      "class_id": 3,
+      "support_patient": "20",
+      "query_patient": "31"
+    },
+    {
+      "index": 510,
+      "sha256": "88ca611eff90723f08df4bdafb3ad534f22fa47b303dd1d8402571b23fdf3b09",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "20"
+    },
+    {
+      "index": 511,
+      "sha256": "216f38cb7d06faf4ac78725d2a1208f6dc55d13b2ce9172b71543a70fffe93c0",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "15"
+    },
+    {
+      "index": 512,
+      "sha256": "fd719017d0cdb4b3c0cbd3efdbc74e75a52798761b0b9b91cbb11a334dbc9a70",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "15"
+    },
+    {
+      "index": 513,
+      "sha256": "12d51b735add1be7232501b34ed60647638dab5d8d6d50fb488a678f105e0332",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "34"
+    },
+    {
+      "index": 514,
+      "sha256": "e29bbcee77a89a3114b5e20759360fbf705036f3bab4db8362a7512fe633028d",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "38"
+    },
+    {
+      "index": 519,
+      "sha256": "ebc3795c12b1b7a40b7fde7ef8f368bbdbc5a240ffedffd1245bbb0f61159c46",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "38"
+    },
+    {
+      "index": 521,
+      "sha256": "aa7122bd276cb9e45f0082b527e7a7274991ce5647fb29a0dad3dc464ab6b3bd",
+      "class_id": 1,
+      "support_patient": "36",
+      "query_patient": "15"
+    },
+    {
+      "index": 526,
+      "sha256": "47b64e7e60a849eaae5e9795673b024107d702e7170c6e67e79ea4429155ba27",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "20"
+    },
+    {
+      "index": 527,
+      "sha256": "f0c5b591bc2f6833d3bc23dc96ba8601f1f4c2bee9bfc0f2672b69beef0adddd",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "34"
+    },
+    {
+      "index": 529,
+      "sha256": "da152917ffc395b78d030a96b35ea0a277cb1dba0b443b7b1a9f0d150ecf3950",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "10"
+    },
+    {
+      "index": 532,
+      "sha256": "b965f482381daae6a9b084bfe27afb8f716d1fb5c8c439a956eea7bd3b07ae16",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "13"
+    },
+    {
+      "index": 535,
+      "sha256": "be75355e653b181eb1fefa639ac8d60d3352cc9c8e251911ee46b0a0e5ad67ed",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "34"
+    },
+    {
+      "index": 538,
+      "sha256": "2f90d86e8b9e1c93480f2d588cc3c5a7d12206597c5918f22435e411d98e7a6c",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "22"
+    },
+    {
+      "index": 543,
+      "sha256": "a3d669a7d68c684672fd3c83d89f34658a49a5cf1994c0907103199547121f0a",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "36"
+    },
+    {
+      "index": 544,
+      "sha256": "7a0cca7a6f3ae20aed7b4efe4af8a8caf29500f5278ddea8e94b84a4025f17b9",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "31"
+    },
+    {
+      "index": 545,
+      "sha256": "eea49cf771ba1ad52661f076df79e2b4088a90a1ad3d0bb6e43ca5e4f868fe28",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "39"
+    },
+    {
+      "index": 547,
+      "sha256": "85547806c18df5561f959b84491f38f0124a037d6189088262059b402819e830",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "34"
+    },
+    {
+      "index": 548,
+      "sha256": "1a27fce396b69d5c53ab003d5f3a9f5be5a7ce7f052c651e4ad6f6398f5662a9",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "15"
+    },
+    {
+      "index": 549,
+      "sha256": "25f313f3e936f7d19295a5604bd72b4df33c9e9dce41ec451e210493e4982f72",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "34"
+    },
+    {
+      "index": 553,
+      "sha256": "8935599e730957a60784432d35d8a5ea0067e99e77f4253cd80bea64d5a1714a",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "13"
+    },
+    {
+      "index": 554,
+      "sha256": "5e1a2f065a78e74357947ea240afc8b8d6d2c132f66ff9103fd744baee55eb7f",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "33"
+    },
+    {
+      "index": 557,
+      "sha256": "ae8d98e16c0948b255baa135129540a521aa3f6c32147af97d5934ec9fadb762",
+      "class_id": 3,
+      "support_patient": "33",
+      "query_patient": "39"
+    },
+    {
+      "index": 558,
+      "sha256": "738e90557ad09184e946c33bbee199d7137aeac3d592145a81bbde4d73911714",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "33"
+    },
+    {
+      "index": 559,
+      "sha256": "eab7a80d49a43065a64bf2a87c087a7aff866ea2dccbfbbf8f85f0856eb1d141",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "15"
+    },
+    {
+      "index": 564,
+      "sha256": "6d0be8da88dff02850af3fd009da17564ec24adbb4fb0fec032f184281c0aa55",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "33"
+    },
+    {
+      "index": 567,
+      "sha256": "ab1990f75b3604a844e2ec07f2f5a0bf66c65cf82cb43fe85cb6772d9b71c38d",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "20"
+    },
+    {
+      "index": 571,
+      "sha256": "4e28ef28ff2df7e4ae57209c45e6e8696cd2da236e03e89061b5ae25d842f94e",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "36"
+    },
+    {
+      "index": 572,
+      "sha256": "5fd324f4cabfa0f42bf16f7abd625c5214b7779db184210ba3beb3b9187d2ff3",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "34"
+    },
+    {
+      "index": 573,
+      "sha256": "9a58363e9c9f240c76c357d95be1ae6f34c9c35318d7e325154649f022511028",
+      "class_id": 4,
+      "support_patient": "22",
+      "query_patient": "31"
+    },
+    {
+      "index": 576,
+      "sha256": "cfcdc0727067350458740f7482b3978aa73afa1700c34f53ca8d24fc70b2d360",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "33"
+    },
+    {
+      "index": 578,
+      "sha256": "31a405c02f0275299dd8535eff6d2a9a16e88b1488a9849c5bdb519de50900fb",
+      "class_id": 1,
+      "support_patient": "36",
+      "query_patient": "39"
+    },
+    {
+      "index": 580,
+      "sha256": "1f1a9880515a2f56987cbcc9371a7fc650c616a49df2855b26cec4e37ef0610d",
+      "class_id": 1,
+      "support_patient": "39",
+      "query_patient": "15"
+    },
+    {
+      "index": 582,
+      "sha256": "90aa60b61d2d2f7d7a3adae0a31b0226c5783be1200f83c1fbe0c8d35092940d",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "15"
+    },
+    {
+      "index": 584,
+      "sha256": "eb8b494b0e1323a8871af79ec1f2c74fc71a991debc1b485afe31509e70ace61",
+      "class_id": 4,
+      "support_patient": "33",
+      "query_patient": "13"
+    },
+    {
+      "index": 585,
+      "sha256": "eaa29705fbae57d49f9c83d3cb8e915efdce6d29e8dfb3b4595f7781ef0a6c57",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "38"
+    },
+    {
+      "index": 587,
+      "sha256": "2f48043253f40167102b0f41b26f9e9af2b9ccd455ea834d42d2a27a673bda3f",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "34"
+    },
+    {
+      "index": 588,
+      "sha256": "b91e9446fb27ef5468002121d132cba65040bfc3995973de7de9ea618690f298",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "15"
+    },
+    {
+      "index": 590,
+      "sha256": "9efbbf7811d52f23df368a1eb56fda4c5dc1e89201c155bf4330d01bbbaec311",
+      "class_id": 1,
+      "support_patient": "36",
+      "query_patient": "33"
+    },
+    {
+      "index": 593,
+      "sha256": "4e6efcbdaab62ce79e11ab3ab676cf4dc0bce71b54e81afa0f49866916383f59",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "38"
+    },
+    {
+      "index": 599,
+      "sha256": "36405676499d5175d74ede00fd67b75e19ce371a08fb167a1db6305aed1a597c",
+      "class_id": 3,
+      "support_patient": "20",
+      "query_patient": "38"
+    },
+    {
+      "index": 600,
+      "sha256": "b4eabddbd9d491b58b73175fda16296d7b2cc274ef5d42ad12d7ddced5c0070d",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "36"
+    },
+    {
+      "index": 601,
+      "sha256": "925d51adc6ddd08471e420ed0cd27768908a1951956dac7b41087c8914f933ee",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "36"
+    },
+    {
+      "index": 602,
+      "sha256": "96435c942f84db6281bc83827c73c3de882e4f8467e291a36a2d1aa9e5208cca",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "34"
+    },
+    {
+      "index": 604,
+      "sha256": "53bcf2badc13873a89b8e83ce0bd6af636b65e25dc991422cc854ad9af37fd43",
+      "class_id": 3,
+      "support_patient": "20",
+      "query_patient": "15"
+    },
+    {
+      "index": 605,
+      "sha256": "0856cb3da8ce5d6f90cbacc6dc15566d5cd80785b1f7221b8f8f1d8417dfa006",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "34"
+    },
+    {
+      "index": 606,
+      "sha256": "2bec0c1d64556a12099b26f69fe18bbd2035c8baae019aafa5956ce92217606b",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "15"
+    },
+    {
+      "index": 607,
+      "sha256": "4f6742a9a1d31cbd9eb083e01c8c70b285044a627dc7ef94151bbf75f203ed37",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "36"
+    },
+    {
+      "index": 613,
+      "sha256": "bdf8d388888bb12be3989c68d3641974d850c703799d26b9d1c824ce2ba53cf8",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "22"
+    },
+    {
+      "index": 616,
+      "sha256": "761319fc30bc4fd6958c53e12a4b2445dbee197a6296f72a230c05bfe17c6363",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "34"
+    },
+    {
+      "index": 617,
+      "sha256": "c0faeecbf38b7dc14b45f9df58c2d5898af79d6e40cd76bacc5dbf3eb1a0c3dd",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "22"
+    },
+    {
+      "index": 619,
+      "sha256": "2a38563396e706eaf7a0119004dbd10b5973b5fb2882d6cc7508ac2e9f87c38c",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "33"
+    },
+    {
+      "index": 620,
+      "sha256": "8082328333c25a6d4afe96dc6185328d3aa7559710a30ed7a34ba14587358d5e",
+      "class_id": 4,
+      "support_patient": "38",
+      "query_patient": "22"
+    },
+    {
+      "index": 621,
+      "sha256": "3152195bc31e33581f0d6b571d31b1f4744bfae7ff364ad0debcf93ea1af6ab6",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "10"
+    },
+    {
+      "index": 622,
+      "sha256": "b1754d93dce597b2bcf1e9c92ba76f090886d84ef996b32b66352b7693623909",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "33"
+    },
+    {
+      "index": 623,
+      "sha256": "6a95b71ac5e31d74c9569088fce2b26a4eb95fb71e187097d9ab66f10c1d41a2",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "38"
+    },
+    {
+      "index": 624,
+      "sha256": "e55c33055b2e90ae87c6f395bdaacd71257acfc5053bdf4adbb382325cf48ce8",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "31"
+    },
+    {
+      "index": 627,
+      "sha256": "8ca4e68603fddd78d88ddefdbc08b4762647e626e19c7cefe56d206957fedf9c",
+      "class_id": 1,
+      "support_patient": "10",
+      "query_patient": "15"
+    },
+    {
+      "index": 629,
+      "sha256": "c018cdbbbfc4e47603b5f55b2f5302afbdc5a393ecab36e2d0a34a7178595caa",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "31"
+    },
+    {
+      "index": 630,
+      "sha256": "668bd0998db3df52eadfd5757fa21448a03322b29e8b7a3a93863c8b77240232",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "10"
+    },
+    {
+      "index": 631,
+      "sha256": "b86f302e6db1ac7891db5101cc96af77d662e52238e4445f646dd31a25d7fc56",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "15"
+    },
+    {
+      "index": 632,
+      "sha256": "451ee1a31f6a9266b53ce60df9af28c83bcb4e1b7063f9a8d153b6b0bcc5a4d4",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "10"
+    },
+    {
+      "index": 635,
+      "sha256": "6fa8e7bcc8ee5b3df342271472c80805f85313552dd47576d442632c479e0861",
+      "class_id": 3,
+      "support_patient": "20",
+      "query_patient": "15"
+    },
+    {
+      "index": 637,
+      "sha256": "3298fa67e0ac78fa18d9c5848a61be5b0395bd747f6f692905d0062689d564ef",
+      "class_id": 1,
+      "support_patient": "10",
+      "query_patient": "38"
+    },
+    {
+      "index": 639,
+      "sha256": "43ebe5d40c884a586fa071db153374e8569f8fe733deb4c7299f4c657b2a6be2",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "20"
+    },
+    {
+      "index": 640,
+      "sha256": "6a723046257152b5fade86e0997c93f7ba8f46ecb9e25db6164f9cc60bc938be",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "31"
+    },
+    {
+      "index": 641,
+      "sha256": "729f4fd3073ffc59bb63236b35d4c1c3b3e22b1e1adb84e147736eef5019003b",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "10"
+    },
+    {
+      "index": 643,
+      "sha256": "b9a1270fa42a3c9b3682a01b2a385c741b4303abaa23b31bcb4bf1a74f7d60e0",
+      "class_id": 3,
+      "support_patient": "33",
+      "query_patient": "39"
+    },
+    {
+      "index": 644,
+      "sha256": "65d4c318e6053803012cc9543e04456dcd1b4db91423f0b46f48eba66fa5946f",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "22"
+    },
+    {
+      "index": 645,
+      "sha256": "bb5c48fb29ad26e3260ead26c0e05386fca9954078f6e4922efe7cbbc5631488",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "22"
+    },
+    {
+      "index": 647,
+      "sha256": "c851b084bdac61eacfd5029e453e4cf63b57aa163b9967424a06791a44824bf1",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "39"
+    },
+    {
+      "index": 651,
+      "sha256": "a81bc8bf21081c13af3a2575a9edf151bb077031edeff2a5351100c9b9d190b4",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "20"
+    },
+    {
+      "index": 659,
+      "sha256": "2f0229688523a28b813e0a296dc675090c82d2a7965e788b16f4108d9cc7a90b",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "10"
+    },
+    {
+      "index": 660,
+      "sha256": "8348eabde68632e22c76a7c3dcf8b29eb067cad1cb68bd029ecb2cdc9b9e3270",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "15"
+    },
+    {
+      "index": 661,
+      "sha256": "eec029d0391631c96cc3948aa67e13764446893ec0f4a563934dfe3d8a879a17",
+      "class_id": 4,
+      "support_patient": "13",
+      "query_patient": "36"
+    },
+    {
+      "index": 664,
+      "sha256": "c291e71bd071a8a9d8e5e509115e3ef459fa516b9151a99323a289432c8a6733",
+      "class_id": 4,
+      "support_patient": "38",
+      "query_patient": "39"
+    },
+    {
+      "index": 671,
+      "sha256": "84a75d87a1a8bf909540813d0b4a1e31aa4b1633261d6277fa284acf9606a5a1",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "34"
+    },
+    {
+      "index": 672,
+      "sha256": "36e65f3af53da9068a994293b1706c38ba028d5eb49557a00582a6fd2b05aa97",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "38"
+    },
+    {
+      "index": 673,
+      "sha256": "1182231d685dc4709e2293bf98e8e7b0ebd61e8ce3939bbc2797ce64cdffb21b",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "34"
+    },
+    {
+      "index": 674,
+      "sha256": "3ad6664a896c2f4383ca2079405ada9d32ad33f2907f58e8546a2b81c9e7129e",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "20"
+    },
+    {
+      "index": 675,
+      "sha256": "8fe4c6a0e73b1812d3c07d3488dabd7a63f8f3ae6775870409fda75b5d88bec6",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "38"
+    },
+    {
+      "index": 676,
+      "sha256": "588f9a56bf0ab6466290eb88c0a56d50717b0b149aae4522a546520df3ee573e",
+      "class_id": 4,
+      "support_patient": "13",
+      "query_patient": "38"
+    },
+    {
+      "index": 678,
+      "sha256": "a840128fcf9908a32623bacb05f653652cbf3976425cc75951e0a56823ee29e1",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "20"
+    },
+    {
+      "index": 680,
+      "sha256": "df12246795f267c73ccc8d3f6115ce746695bde2ca47dbe37318490896a16e60",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "33"
+    },
+    {
+      "index": 681,
+      "sha256": "511788ef2924f42a2b3cf9d14c115a729ea8928b660ec89d89d6fcfe85bb17db",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "36"
+    },
+    {
+      "index": 682,
+      "sha256": "b82f9382af60f3599354d341fb1d3d17348921cc9d360361efae2f04789f6fe2",
+      "class_id": 4,
+      "support_patient": "13",
+      "query_patient": "34"
+    },
+    {
+      "index": 687,
+      "sha256": "2c67f78ff071bdf069c397132243e684d0244f3bb4223aab6e62d57d5534bf37",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "33"
+    },
+    {
+      "index": 689,
+      "sha256": "a9bf305e80478ab1df014e237c6a60cae00502b50a104c68fb53584800c89809",
+      "class_id": 3,
+      "support_patient": "34",
+      "query_patient": "33"
+    },
+    {
+      "index": 690,
+      "sha256": "e2ec9cc6c2623ec1688d2f576a6de5fc5d45af82b27307502da3257f6a352db6",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "36"
+    },
+    {
+      "index": 691,
+      "sha256": "a504af79ec7e75372aaa7f65dfda825abb8b4a531761a7e456021634e45c6a26",
+      "class_id": 4,
+      "support_patient": "38",
+      "query_patient": "34"
+    },
+    {
+      "index": 692,
+      "sha256": "5fab44e7b6e867ecd59ab14d956050ac4376b6e55ebc951b018923b87cb4ec98",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "15"
+    },
+    {
+      "index": 694,
+      "sha256": "be406e7c395652a4d235f7122262dd77f8a74f1061a090a85a018c381a08f240",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "22"
+    },
+    {
+      "index": 695,
+      "sha256": "dc403e7712d815a0cc02f96c7e0cb3dafcc6d6533300ac4e2d87c7c1266bc12e",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "33"
+    },
+    {
+      "index": 696,
+      "sha256": "0d339dd99e22ae75186d6058c1a2825264c08e055b113ddcab86fcc2f99b161b",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "20"
+    },
+    {
+      "index": 697,
+      "sha256": "8ced4ee597a91e7b06cf81dfb375d6a516cc33a1b560dc317191911941e10716",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "22"
+    },
+    {
+      "index": 698,
+      "sha256": "3af12c12cb295c0813fafeda45179a019b06f924f6d9f72bf84ed51bac47f4c1",
+      "class_id": 4,
+      "support_patient": "33",
+      "query_patient": "36"
+    },
+    {
+      "index": 699,
+      "sha256": "6b023e0a3ba787cc261e9963e1952c8f56f4a7cc77cc6bb465bdbd993381714a",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "36"
+    },
+    {
+      "index": 700,
+      "sha256": "848ea3e567d1df43f1feeb193a21558c1a167deeaf2911a464742a5e9f7b9e39",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "20"
+    },
+    {
+      "index": 701,
+      "sha256": "be3959e5ac48a199311fc71c2d2ec12383b4c4ed29003768ce038f499a1808f1",
+      "class_id": 1,
+      "support_patient": "36",
+      "query_patient": "15"
+    },
+    {
+      "index": 704,
+      "sha256": "504102bd13e710687ad6cf34fc910266fafeebded55db9b494ded3885738a152",
+      "class_id": 1,
+      "support_patient": "33",
+      "query_patient": "20"
+    },
+    {
+      "index": 705,
+      "sha256": "508ce18341adc25288a8ba505fc08f869d75b0f515e257fed7cfbd9ad37e2385",
+      "class_id": 3,
+      "support_patient": "34",
+      "query_patient": "36"
+    },
+    {
+      "index": 708,
+      "sha256": "08a6e1c3edc070c39fe4d91d2ee2bd1f9d81049cf2c738d4ce1b50e991c42ae4",
+      "class_id": 3,
+      "support_patient": "34",
+      "query_patient": "22"
+    },
+    {
+      "index": 712,
+      "sha256": "a7de08467225f81a5e6eb8aaf251c950ac1fcf09db3d6ce371ebea5f02de25df",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "33"
+    },
+    {
+      "index": 715,
+      "sha256": "487b102d8f424c2ebac4996e1698ccb253b330953e354689dc2903a22242c02b",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "10"
+    },
+    {
+      "index": 719,
+      "sha256": "630f665d496df2349971f92c77212a4a99deea1dd1ea24365d665bef890833a9",
+      "class_id": 4,
+      "support_patient": "22",
+      "query_patient": "36"
+    },
+    {
+      "index": 721,
+      "sha256": "6bd6d5cc9093687e5f26417c091fb5fa2a908ef1cde19e5df45b21adee2ebdf2",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "34"
+    },
+    {
+      "index": 722,
+      "sha256": "d1d74c4c2e5c488a0b75599c850821bbc642b4bccaeaf1459d2aed509c8315da",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "39"
+    },
+    {
+      "index": 724,
+      "sha256": "f911745d575ef12015794128032df068c76ec178c94e86d9c2da50505f0bb164",
+      "class_id": 4,
+      "support_patient": "10",
+      "query_patient": "22"
+    },
+    {
+      "index": 726,
+      "sha256": "0e716ef4d50381937cc61aef3cd4ba3f61300c0079fe5f91c1fd875c944653f1",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "13"
+    },
+    {
+      "index": 727,
+      "sha256": "f81f9eea82510882d683d31e75a453670ab20be4b7e61453db74e6f775cd1c1e",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "39"
+    },
+    {
+      "index": 728,
+      "sha256": "46bfce64637261460c872cffd41beb037a1aedd22e3f19c4cff7a715f2b8c18d",
+      "class_id": 1,
+      "support_patient": "20",
+      "query_patient": "15"
+    },
+    {
+      "index": 732,
+      "sha256": "9551af7e3b9aef9a4eed9eec23d01bdd02993c0e4a3d330e8c47fb8be6f1f9be",
+      "class_id": 3,
+      "support_patient": "20",
+      "query_patient": "31"
+    },
+    {
+      "index": 733,
+      "sha256": "73256b135e7c50e07e181855b1b7a74c314841948edb9ae4f480d7bac0b60246",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "38"
+    },
+    {
+      "index": 734,
+      "sha256": "5b0764a8aa4c6d224b92618131ca7a81f7637481348850e9dd16305d711bafe5",
+      "class_id": 1,
+      "support_patient": "33",
+      "query_patient": "34"
+    },
+    {
+      "index": 737,
+      "sha256": "d3af25db9fc91cbc583be6de89901880cdc8080aa54d9e83fa193bab6831d16e",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "20"
+    },
+    {
+      "index": 739,
+      "sha256": "2878537ec0a46858936f5e1fbaacc0f6f986bfbebcf0207a7cf80617601c1586",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "38"
+    },
+    {
+      "index": 741,
+      "sha256": "09fc9a3b7c83b68f60f87012bd782a913557f627d2b7cca9477e541a8f9c6cd3",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "38"
+    },
+    {
+      "index": 744,
+      "sha256": "ac267fb0ba06e900f6266bff55c624ff5220c376d6ec09e0bf0cc4be7db492b4",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "13"
+    },
+    {
+      "index": 745,
+      "sha256": "8cf5ff95880ed86f64ff33a92b73fa1267c819d3b256c6947fe2d46325479d03",
+      "class_id": 3,
+      "support_patient": "33",
+      "query_patient": "36"
+    },
+    {
+      "index": 746,
+      "sha256": "c3ecb41de447693a3789e779c72efccfdd0168599633bf52fc9f331a8c5af004",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "15"
+    },
+    {
+      "index": 747,
+      "sha256": "6b83a8eaf79c597e0f4791a69436a77f77b426b805d9497bd65ffed8a57825e1",
+      "class_id": 3,
+      "support_patient": "20",
+      "query_patient": "33"
+    },
+    {
+      "index": 748,
+      "sha256": "76ffcf2d696b8214c6ca17cceb52078b9c988639116702b18cfac0930044c2e3",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "33"
+    },
+    {
+      "index": 753,
+      "sha256": "241448fb5ff497359291aab6b2afd78aff5bb1267b11d08054999c83f7a798b6",
+      "class_id": 3,
+      "support_patient": "36",
+      "query_patient": "15"
+    },
+    {
+      "index": 756,
+      "sha256": "addf633a3c08b4abf652be6d6b3cb115672d4d254e68427db2fc4a935906d4fc",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "22"
+    },
+    {
+      "index": 758,
+      "sha256": "504fee21fabe67bba29fc806debd9bcb1849eb6cc27377360ab53b7069c4f847",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "36"
+    },
+    {
+      "index": 760,
+      "sha256": "371ee2739da68cdf6aa908ce3b53890d3d3ec5c468608185f427f3831ab9ab78",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "22"
+    },
+    {
+      "index": 762,
+      "sha256": "ff41769515d3437eb886bb49816cf250ad0121cc1558a3c243218fd2ead46939",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "36"
+    },
+    {
+      "index": 764,
+      "sha256": "6cc5a31fbffc8779542292ad6ff69f7a77e8492126210ec2676c011dd229cf6c",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "15"
+    },
+    {
+      "index": 765,
+      "sha256": "f613f401352c1c4b285e750f1f79680f691925837f14b6cb724f1961ca06b40c",
+      "class_id": 3,
+      "support_patient": "33",
+      "query_patient": "10"
+    },
+    {
+      "index": 766,
+      "sha256": "edbaca99fb92c36d0400b80b4ad828ce1d4c297d044729fdb6b9ef7485568d00",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "10"
+    },
+    {
+      "index": 767,
+      "sha256": "dc36f23ea73b70a6b4e7ad2232a142742939ac17e4ff47c1d29bdf5754a56a6c",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "39"
+    },
+    {
+      "index": 769,
+      "sha256": "f43abf6f98c6b82604d1e9348fc3606023f4c15d4aff896e351a914a29ae1e7c",
+      "class_id": 1,
+      "support_patient": "33",
+      "query_patient": "34"
+    },
+    {
+      "index": 770,
+      "sha256": "0c7fa8c4cf21f5705d7a8886544cdc5535e3f8de3d2a229eb419427bac3d26b8",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "33"
+    },
+    {
+      "index": 771,
+      "sha256": "fec7933086f71c733a2c5467aed745c844a575f5eaf250b41013269a0b173a34",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "36"
+    },
+    {
+      "index": 772,
+      "sha256": "26f13599f1ec853888a1fbdc80b069e7df71c6e831de9b5e0653d700c9f866e2",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "31"
+    },
+    {
+      "index": 776,
+      "sha256": "5909877ad1de0dcd0dfcbbb600ce9fded4696551647c217a9641a3326c5c7670",
+      "class_id": 1,
+      "support_patient": "20",
+      "query_patient": "22"
+    },
+    {
+      "index": 777,
+      "sha256": "12d83cff114dc96fb9bcc788e97609f3cb1e3395eaa40a664d7ba326798bec56",
+      "class_id": 3,
+      "support_patient": "33",
+      "query_patient": "15"
+    },
+    {
+      "index": 778,
+      "sha256": "ffd54e52bada2d2cb0ab4fe3bdda01f67a4c2b5f8cd207b5eed3fbcb34d1379d",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "10"
+    },
+    {
+      "index": 780,
+      "sha256": "dc3b5a547a4c4807cb5dc2ff01ad4997e461856a6b3e2744b132257fbda16a74",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "36"
+    },
+    {
+      "index": 781,
+      "sha256": "48afbf564264ca09b68cd21a5103755e174e6c709df44a8d909f7add047098b3",
+      "class_id": 3,
+      "support_patient": "33",
+      "query_patient": "22"
+    },
+    {
+      "index": 782,
+      "sha256": "668665dd76789a240a8d6486f468e27593da771e750183911651ecf858e51067",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "10"
+    },
+    {
+      "index": 783,
+      "sha256": "cc1c40e7efdad50e5b8b10e7ba17bf26f3dcfef8ba3df688854cd6ac26fd5474",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "10"
+    },
+    {
+      "index": 784,
+      "sha256": "173f0d07dd7788508ab8feb4270681e6a1ca2be85289cc296281e6c130e008a8",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "20"
+    },
+    {
+      "index": 788,
+      "sha256": "f5701f4d53ed0171e9ee26d02c15ff0b434c36c39507d7f956e26ef3a36589ff",
+      "class_id": 1,
+      "support_patient": "38",
+      "query_patient": "34"
+    },
+    {
+      "index": 789,
+      "sha256": "b716fd0205cabf87234e3f8b1d80bae7586905d18627f87b17ac159c34ca3e10",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "36"
+    },
+    {
+      "index": 793,
+      "sha256": "938e3dc11ba9986ea4c7dec002f50afda05a2a7dc6e9cfb2aa428d4702921edd",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "33"
+    },
+    {
+      "index": 796,
+      "sha256": "8a9e3ba34815839ce1e8bfe9314fe62cd0a6ccdd533e8eecee6acbe43d35439a",
+      "class_id": 1,
+      "support_patient": "10",
+      "query_patient": "33"
+    },
+    {
+      "index": 797,
+      "sha256": "db847d5fece1a5779f89e940924fc54db8de76776df9d4ec0d22c3d4cb8641e3",
+      "class_id": 1,
+      "support_patient": "20",
+      "query_patient": "39"
+    },
+    {
+      "index": 798,
+      "sha256": "6c877075005ed1e01bc9a267f2d73d5d145c6be2e68d7c37a1df4e4ee8447abf",
+      "class_id": 1,
+      "support_patient": "31",
+      "query_patient": "13"
+    },
+    {
+      "index": 799,
+      "sha256": "889604885477ba1f7d6e8d7246635794073caabcd979affb42be545f9fb8131e",
+      "class_id": 3,
+      "support_patient": "22",
+      "query_patient": "31"
+    }
+  ],
+  "development": [
+    {
+      "index": 0,
+      "sha256": "e9d28ea4151cf0d773db21fa4f56160de5ef1a8d4ad0ce77fb29094b8ecb9073",
+      "class_id": 4,
+      "support_patient": "21",
+      "query_patient": "32"
+    },
+    {
+      "index": 2,
+      "sha256": "48ae60e1c2d459662feee34f74dfeff4dddc134c0d793f54da5db9f2e74b1a76",
+      "class_id": 1,
+      "support_patient": "19",
+      "query_patient": "21"
+    },
+    {
+      "index": 52,
+      "sha256": "6accb2765cb27e3810be52627506fc21e5d0232c5e8e1b84b384a7fd64f054d4",
+      "class_id": 4,
+      "support_patient": "19",
+      "query_patient": "37"
+    },
+    {
+      "index": 64,
+      "sha256": "f27b9acc57e15763da1c546c838827e84e8647d595cd3b91b78e8822ade98085",
+      "class_id": 3,
+      "support_patient": "19",
+      "query_patient": "21"
+    },
+    {
+      "index": 70,
+      "sha256": "ca667d2a421e372a8d1bf7cffbaf6aeb4ffdc6ed70015bc7fb4ff8067f516205",
+      "class_id": 3,
+      "support_patient": "37",
+      "query_patient": "19"
+    },
+    {
+      "index": 79,
+      "sha256": "be721e306c20450c3917b3ac10d49411cd18abd6b005cc56a501c763d5c6275b",
+      "class_id": 1,
+      "support_patient": "37",
+      "query_patient": "19"
+    },
+    {
+      "index": 107,
+      "sha256": "9b5ebf4c3d4e73fe535354b823501c134a27a6931889fc97c6719cf03a34226f",
+      "class_id": 3,
+      "support_patient": "37",
+      "query_patient": "21"
+    },
+    {
+      "index": 112,
+      "sha256": "bfa9b8e87966d09e3dd98c2d5930f92f22b66d501b4dd2c7a1b8a92742d35210",
+      "class_id": 1,
+      "support_patient": "19",
+      "query_patient": "37"
+    },
+    {
+      "index": 115,
+      "sha256": "cfc28ab1f4b0b437385e77660b61cf661781a321f325063e0a23a69e0790e44b",
+      "class_id": 1,
+      "support_patient": "21",
+      "query_patient": "37"
+    },
+    {
+      "index": 143,
+      "sha256": "650657251729c7917788d873d910a4a26dd16e793028dada526deaedacb36eb7",
+      "class_id": 4,
+      "support_patient": "37",
+      "query_patient": "32"
+    },
+    {
+      "index": 149,
+      "sha256": "3fb8b31171fed447bc962545b073fe68db4a065f03bc55af9af49378231f5128",
+      "class_id": 4,
+      "support_patient": "19",
+      "query_patient": "37"
+    },
+    {
+      "index": 327,
+      "sha256": "0dd9c6855ec0c5dd7916c8fcf0da64b4c69307d13843f0b7697423140e615704",
+      "class_id": 3,
+      "support_patient": "21",
+      "query_patient": "37"
+    }
+  ],
+  "before": [
+    {
+      "episode": 0,
+      "ce_per_class": 0.029591437429189682,
+      "tp": 1754,
+      "fn": 197,
+      "fp": 1733,
+      "slice_dice": 0.6450901066568592,
+      "signed_alp_margin": {
+        "foreground": 1.8843958377838135,
+        "background": 12.654534339904785,
+        "baseline_fn": -0.7984998226165771,
+        "baseline_fp": -1.3721723556518555
+      }
+    },
+    {
+      "episode": 2,
+      "ce_per_class": 0.040383175015449524,
+      "tp": 4754,
+      "fn": 1648,
+      "fp": 802,
+      "slice_dice": 0.7951162401739421,
+      "signed_alp_margin": {
+        "foreground": 1.0771381855010986,
+        "background": 9.412915229797363,
+        "baseline_fn": -0.984180212020874,
+        "baseline_fp": -0.8678501844406128
+      }
+    },
+    {
+      "episode": 52,
+      "ce_per_class": 0.01950424164533615,
+      "tp": 1527,
+      "fn": 205,
+      "fp": 814,
+      "slice_dice": 0.7498158605450528,
+      "signed_alp_margin": {
+        "foreground": 3.1132752895355225,
+        "background": 12.045747756958008,
+        "baseline_fn": -1.7220745086669922,
+        "baseline_fp": -1.8593815565109253
+      }
+    },
+    {
+      "episode": 64,
+      "ce_per_class": 0.007111750077456236,
+      "tp": 1300,
+      "fn": 19,
+      "fp": 288,
+      "slice_dice": 0.8943928448572411,
+      "signed_alp_margin": {
+        "foreground": 3.759638786315918,
+        "background": 13.115116119384766,
+        "baseline_fn": -0.2611221671104431,
+        "baseline_fp": -0.8544700741767883
+      }
+    },
+    {
+      "episode": 70,
+      "ce_per_class": 0.0045339735224843025,
+      "tp": 825,
+      "fn": 232,
+      "fp": 2,
+      "slice_dice": 0.8757961783439491,
+      "signed_alp_margin": {
+        "foreground": 2.179966449737549,
+        "background": 16.61233139038086,
+        "baseline_fn": -1.1717381477355957,
+        "baseline_fp": -0.06414461135864258
+      }
+    },
+    {
+      "episode": 79,
+      "ce_per_class": 0.032344184815883636,
+      "tp": 3022,
+      "fn": 548,
+      "fp": 555,
+      "slice_dice": 0.8456695116832237,
+      "signed_alp_margin": {
+        "foreground": 1.808556318283081,
+        "background": 7.9782586097717285,
+        "baseline_fn": -1.1545356512069702,
+        "baseline_fp": -0.44774389266967773
+      }
+    },
+    {
+      "episode": 107,
+      "ce_per_class": 0.006121063604950905,
+      "tp": 499,
+      "fn": 245,
+      "fp": 39,
+      "slice_dice": 0.7784711388455539,
+      "signed_alp_margin": {
+        "foreground": 0.33076369762420654,
+        "background": 13.601781845092773,
+        "baseline_fn": -1.1648225784301758,
+        "baseline_fp": -0.2579672336578369
+      }
+    },
+    {
+      "episode": 112,
+      "ce_per_class": 0.03035927191376686,
+      "tp": 2985,
+      "fn": 1676,
+      "fp": 22,
+      "slice_dice": 0.7785602503912363,
+      "signed_alp_margin": {
+        "foreground": 0.5228560566902161,
+        "background": 8.302124977111816,
+        "baseline_fn": -1.4505435228347778,
+        "baseline_fp": -0.25151127576828003
+      }
+    },
+    {
+      "episode": 115,
+      "ce_per_class": 0.06436626613140106,
+      "tp": 4872,
+      "fn": 2301,
+      "fp": 1391,
+      "slice_dice": 0.7252158380470378,
+      "signed_alp_margin": {
+        "foreground": 0.6998139023780823,
+        "background": 10.31619644165039,
+        "baseline_fn": -1.8400427103042603,
+        "baseline_fp": -0.9552041888237
+      }
+    },
+    {
+      "episode": 143,
+      "ce_per_class": 0.013154149055480957,
+      "tp": 2549,
+      "fn": 87,
+      "fp": 542,
+      "slice_dice": 0.890169373144753,
+      "signed_alp_margin": {
+        "foreground": 2.3436403274536133,
+        "background": 11.055630683898926,
+        "baseline_fn": -0.7111721038818359,
+        "baseline_fp": -0.733472466468811
+      }
+    },
+    {
+      "episode": 149,
+      "ce_per_class": 0.013297028839588165,
+      "tp": 49,
+      "fn": 528,
+      "fp": 0,
+      "slice_dice": 0.15654952076677317,
+      "signed_alp_margin": {
+        "foreground": -2.4364070892333984,
+        "background": 13.235185623168945,
+        "baseline_fn": -2.705960988998413,
+        "baseline_fp": null
+      }
+    },
+    {
+      "episode": 327,
+      "ce_per_class": 0.004602680914103985,
+      "tp": 1341,
+      "fn": 195,
+      "fp": 65,
+      "slice_dice": 0.91162474507138,
+      "signed_alp_margin": {
+        "foreground": 3.4891574382781982,
+        "background": 17.152259826660156,
+        "baseline_fn": -1.4610189199447632,
+        "baseline_fp": -1.2227787971496582
+      }
+    }
+  ],
+  "error": "ValueError: nonfinite or zero gradient norm; cannot match this update",
+  "host_peak_rss_kib": 5829672
+}

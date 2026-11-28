@@ -1,0 +1,6204 @@
+{
+  "status": "completed",
+  "arms": {
+    "primary": {
+      "steps": [
+        {
+          "episode": 5,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01489889807999134,
+          "step_seconds": 9.35330265399989
+        },
+        {
+          "episode": 6,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.007509186863899231,
+          "step_seconds": 0.6342469299997902
+        },
+        {
+          "episode": 9,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.009558371268212795,
+          "step_seconds": 0.7484516840004289
+        },
+        {
+          "episode": 11,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006222886964678764,
+          "step_seconds": 1.2156770980000147
+        },
+        {
+          "episode": 12,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.020195502787828445,
+          "step_seconds": 1.0352406080000947
+        },
+        {
+          "episode": 13,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01635545678436756,
+          "step_seconds": 0.634142289999545
+        },
+        {
+          "episode": 15,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.005789983086287975,
+          "step_seconds": 1.3175616349999473
+        },
+        {
+          "episode": 19,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.005269204266369343,
+          "step_seconds": 1.0756326340006126
+        },
+        {
+          "episode": 20,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.005427731201052666,
+          "step_seconds": 0.8946698050003761
+        },
+        {
+          "episode": 23,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.015689518302679062,
+          "step_seconds": 1.1745823190003648
+        },
+        {
+          "episode": 25,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.00874888151884079,
+          "step_seconds": 0.9704690830003528
+        },
+        {
+          "episode": 26,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.007868836633861065,
+          "step_seconds": 0.9814270319993739
+        },
+        {
+          "episode": 30,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.0063404301181435585,
+          "step_seconds": 1.0232717299995784
+        },
+        {
+          "episode": 31,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.014041531831026077,
+          "step_seconds": 0.991089785999975
+        },
+        {
+          "episode": 37,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.009675787761807442,
+          "step_seconds": 1.174512503999722
+        },
+        {
+          "episode": 38,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.016858920454978943,
+          "step_seconds": 1.0363371630000984
+        },
+        {
+          "episode": 40,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.0204476248472929,
+          "step_seconds": 1.3999410100004752
+        },
+        {
+          "episode": 46,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.028763119131326675,
+          "step_seconds": 1.1749894320000749
+        },
+        {
+          "episode": 47,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01921287551522255,
+          "step_seconds": 1.0645154109997748
+        },
+        {
+          "episode": 48,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.04034517705440521,
+          "step_seconds": 1.015234597000017
+        },
+        {
+          "episode": 55,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.030943570658564568,
+          "step_seconds": 1.2683671840004536
+        },
+        {
+          "episode": 56,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.029405932873487473,
+          "step_seconds": 0.9233968199996525
+        },
+        {
+          "episode": 57,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.0020958215463906527,
+          "step_seconds": 1.0770493080008237
+        },
+        {
+          "episode": 61,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.0463511161506176,
+          "step_seconds": 1.0560810779998064
+        },
+        {
+          "episode": 62,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.00881043542176485,
+          "step_seconds": 1.00973326500025
+        },
+        {
+          "episode": 65,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006826484575867653,
+          "step_seconds": 1.0081269500005874
+        },
+        {
+          "episode": 67,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.022551454603672028,
+          "step_seconds": 1.0315110659994389
+        },
+        {
+          "episode": 68,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.03590298444032669,
+          "step_seconds": 1.0245308789999399
+        },
+        {
+          "episode": 72,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.014341464266180992,
+          "step_seconds": 1.0628604739995353
+        },
+        {
+          "episode": 74,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01745764911174774,
+          "step_seconds": 1.1384642130005886
+        },
+        {
+          "episode": 76,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.038242802023887634,
+          "step_seconds": 1.0284672790003242
+        },
+        {
+          "episode": 80,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.021163664758205414,
+          "step_seconds": 1.1217607159996987
+        },
+        {
+          "episode": 82,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.011642585508525372,
+          "step_seconds": 1.0222746640001787
+        },
+        {
+          "episode": 83,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.010617971420288086,
+          "step_seconds": 1.1006714719997035
+        },
+        {
+          "episode": 88,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.017429910600185394,
+          "step_seconds": 1.125464624000415
+        },
+        {
+          "episode": 90,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006935505662113428,
+          "step_seconds": 1.086539205999543
+        },
+        {
+          "episode": 91,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.005851232912391424,
+          "step_seconds": 1.06647091800005
+        },
+        {
+          "episode": 95,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006344164721667767,
+          "step_seconds": 1.1314746219995868
+        },
+        {
+          "episode": 96,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.008804529905319214,
+          "step_seconds": 0.9769719940004506
+        },
+        {
+          "episode": 97,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.010610345751047134,
+          "step_seconds": 0.9983076680000522
+        }
+      ],
+      "completed": true,
+      "after": [
+        {
+          "episode": 0,
+          "ce_per_class": 0.027911115437746048,
+          "tp": 1756,
+          "fn": 195,
+          "fp": 1579,
+          "slice_dice": 0.6643965191070753
+        },
+        {
+          "episode": 2,
+          "ce_per_class": 0.04687829315662384,
+          "tp": 4325,
+          "fn": 2077,
+          "fp": 787,
+          "slice_dice": 0.7512593364599618
+        },
+        {
+          "episode": 52,
+          "ce_per_class": 0.020007779821753502,
+          "tp": 1515,
+          "fn": 217,
+          "fp": 804,
+          "slice_dice": 0.7479634658109109
+        },
+        {
+          "episode": 64,
+          "ce_per_class": 0.007054420653730631,
+          "tp": 1289,
+          "fn": 30,
+          "fp": 277,
+          "slice_dice": 0.8935875216637782
+        },
+        {
+          "episode": 70,
+          "ce_per_class": 0.004108071327209473,
+          "tp": 840,
+          "fn": 217,
+          "fp": 2,
+          "slice_dice": 0.8846761453396524
+        },
+        {
+          "episode": 79,
+          "ce_per_class": 0.029639529064297676,
+          "tp": 2881,
+          "fn": 689,
+          "fp": 185,
+          "slice_dice": 0.8682941531042797
+        },
+        {
+          "episode": 107,
+          "ce_per_class": 0.005904105491936207,
+          "tp": 613,
+          "fn": 131,
+          "fp": 117,
+          "slice_dice": 0.8317503392130258
+        },
+        {
+          "episode": 112,
+          "ce_per_class": 0.04164465144276619,
+          "tp": 2452,
+          "fn": 2209,
+          "fp": 21,
+          "slice_dice": 0.687412391365293
+        },
+        {
+          "episode": 115,
+          "ce_per_class": 0.05987823009490967,
+          "tp": 4916,
+          "fn": 2257,
+          "fp": 1363,
+          "slice_dice": 0.7308950341956586
+        },
+        {
+          "episode": 143,
+          "ce_per_class": 0.011168844066560268,
+          "tp": 2508,
+          "fn": 128,
+          "fp": 386,
+          "slice_dice": 0.9070524412296564
+        },
+        {
+          "episode": 149,
+          "ce_per_class": 0.011428840458393097,
+          "tp": 225,
+          "fn": 352,
+          "fp": 168,
+          "slice_dice": 0.4639175257731959
+        },
+        {
+          "episode": 327,
+          "ce_per_class": 0.0049143387004733086,
+          "tp": 1304,
+          "fn": 232,
+          "fp": 53,
+          "slice_dice": 0.9014863463532665
+        }
+      ],
+      "terminal_model_sha256": "32ad155fd8810e50975d7c138b7413aec9c0f628b14dca742473553267607287"
+    },
+    "foreground_ce": {
+      "steps": [
+        {
+          "episode": 5,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01489889807999134,
+          "auxiliary": 0.04255891218781471,
+          "primary_gradient_norm": 0.826702892780304,
+          "auxiliary_gradient_norm": 4.901977062225342,
+          "coefficient": 0.02529702451540054,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.5788897479997104
+        },
+        {
+          "episode": 6,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.007508785929530859,
+          "auxiliary": 0.16067342460155487,
+          "primary_gradient_norm": 0.2773842215538025,
+          "auxiliary_gradient_norm": 13.551373481750488,
+          "coefficient": 0.0030703628151864453,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.572730212999886
+        },
+        {
+          "episode": 9,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.009557755663990974,
+          "auxiliary": 0.007763265632092953,
+          "primary_gradient_norm": 0.596404492855072,
+          "auxiliary_gradient_norm": 1.4109208583831787,
+          "coefficient": 0.0634058766632572,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.3379774969998834
+        },
+        {
+          "episode": 11,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006221926771104336,
+          "auxiliary": 0.634269118309021,
+          "primary_gradient_norm": 0.47783583402633667,
+          "auxiliary_gradient_norm": 61.31975173950195,
+          "coefficient": 0.0011688790817099394,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.677852120999887
+        },
+        {
+          "episode": 12,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.020178548991680145,
+          "auxiliary": 0.38215172290802,
+          "primary_gradient_norm": 1.4246208667755127,
+          "auxiliary_gradient_norm": 28.858314514160156,
+          "coefficient": 0.0074049068219653735,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.7606957790003435
+        },
+        {
+          "episode": 13,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01632511056959629,
+          "auxiliary": 0.1497366577386856,
+          "primary_gradient_norm": 0.4343324601650238,
+          "auxiliary_gradient_norm": 11.601097106933594,
+          "coefficient": 0.005615836883721596,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.9923652020006557
+        },
+        {
+          "episode": 15,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.005803556181490421,
+          "auxiliary": 0.10749408602714539,
+          "primary_gradient_norm": 0.48848867416381836,
+          "auxiliary_gradient_norm": 18.418447494506836,
+          "coefficient": 0.003978256101467074,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.8588459359998524
+        },
+        {
+          "episode": 19,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.005278477445244789,
+          "auxiliary": 0.0401424914598465,
+          "primary_gradient_norm": 0.27214884757995605,
+          "auxiliary_gradient_norm": 5.388164520263672,
+          "coefficient": 0.00757629559815218,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.5937541349994717
+        },
+        {
+          "episode": 20,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.005423955153673887,
+          "auxiliary": 0.1268802136182785,
+          "primary_gradient_norm": 0.20563241839408875,
+          "auxiliary_gradient_norm": 9.009562492370605,
+          "coefficient": 0.0034235694336137933,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.5595441920004305
+        },
+        {
+          "episode": 23,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.015778064727783203,
+          "auxiliary": 0.7092718482017517,
+          "primary_gradient_norm": 0.6622539162635803,
+          "auxiliary_gradient_norm": 53.828067779541016,
+          "coefficient": 0.0018454700593450151,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.389183090000188
+        },
+        {
+          "episode": 25,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.008706731721758842,
+          "auxiliary": 0.13398808240890503,
+          "primary_gradient_norm": 0.3403300344944,
+          "auxiliary_gradient_norm": 7.727325916290283,
+          "coefficient": 0.00660636107848648,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.1812997469996844
+        },
+        {
+          "episode": 26,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.007869502529501915,
+          "auxiliary": 0.07736235857009888,
+          "primary_gradient_norm": 0.3207958936691284,
+          "auxiliary_gradient_norm": 7.00203800201416,
+          "coefficient": 0.0068721969284553375,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 3.029950944999655
+        },
+        {
+          "episode": 30,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006339141167700291,
+          "auxiliary": 0.19984307885169983,
+          "primary_gradient_norm": 0.20494312047958374,
+          "auxiliary_gradient_norm": 18.128448486328125,
+          "coefficient": 0.0016957583598575332,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.664108435000344
+        },
+        {
+          "episode": 31,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.013934701681137085,
+          "auxiliary": 0.472002238035202,
+          "primary_gradient_norm": 0.6095942854881287,
+          "auxiliary_gradient_norm": 31.338485717773438,
+          "coefficient": 0.0029177907205439773,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.9829574470004445
+        },
+        {
+          "episode": 37,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.009815712459385395,
+          "auxiliary": 0.09182589501142502,
+          "primary_gradient_norm": 0.5561971664428711,
+          "auxiliary_gradient_norm": 8.534523963928223,
+          "coefficient": 0.009775539364474426,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.343268452999837
+        },
+        {
+          "episode": 38,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.016865607351064682,
+          "auxiliary": 0.14227446913719177,
+          "primary_gradient_norm": 0.5643487572669983,
+          "auxiliary_gradient_norm": 11.679316520690918,
+          "coefficient": 0.007248053723013744,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.648867598000834
+        },
+        {
+          "episode": 40,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.020713016390800476,
+          "auxiliary": 0.09751885384321213,
+          "primary_gradient_norm": 1.0964303016662598,
+          "auxiliary_gradient_norm": 7.674405097961426,
+          "coefficient": 0.021430266339944205,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.6767118620000474
+        },
+        {
+          "episode": 46,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.028817689046263695,
+          "auxiliary": 0.11363035440444946,
+          "primary_gradient_norm": 1.447722315788269,
+          "auxiliary_gradient_norm": 11.565312385559082,
+          "coefficient": 0.0187766953566592,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.6554323500004102
+        },
+        {
+          "episode": 47,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01909700781106949,
+          "auxiliary": 0.06053869053721428,
+          "primary_gradient_norm": 0.7967535257339478,
+          "auxiliary_gradient_norm": 5.334209442138672,
+          "coefficient": 0.022405012430890825,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.726881556999615
+        },
+        {
+          "episode": 48,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.04044153541326523,
+          "auxiliary": 0.11803773790597916,
+          "primary_gradient_norm": 0.9326533675193787,
+          "auxiliary_gradient_norm": 6.168822288513184,
+          "coefficient": 0.022678235582893596,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.622735396999815
+        },
+        {
+          "episode": 55,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.03086000308394432,
+          "auxiliary": 0.2514393925666809,
+          "primary_gradient_norm": 0.5770664215087891,
+          "auxiliary_gradient_norm": 9.587835311889648,
+          "coefficient": 0.009028102841835152,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.680614324999624
+        },
+        {
+          "episode": 56,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.02941088378429413,
+          "auxiliary": 0.10215737670660019,
+          "primary_gradient_norm": 0.6877978444099426,
+          "auxiliary_gradient_norm": 5.256299018859863,
+          "coefficient": 0.019627817270538347,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.841458151999177
+        },
+        {
+          "episode": 57,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.002103980164974928,
+          "auxiliary": 0.06821446865797043,
+          "primary_gradient_norm": 0.11421732604503632,
+          "auxiliary_gradient_norm": 8.292618751525879,
+          "coefficient": 0.002066005856545976,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.776596429000165
+        },
+        {
+          "episode": 61,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.046826958656311035,
+          "auxiliary": 0.16262862086296082,
+          "primary_gradient_norm": 1.5756804943084717,
+          "auxiliary_gradient_norm": 9.31061840057373,
+          "coefficient": 0.02538521760613736,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.329960082999605
+        },
+        {
+          "episode": 62,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.00885695405304432,
+          "auxiliary": 0.32824501395225525,
+          "primary_gradient_norm": 0.26175668835639954,
+          "auxiliary_gradient_norm": 30.900196075439453,
+          "coefficient": 0.0012706554727873692,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.6210951359998944
+        },
+        {
+          "episode": 65,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006918452680110931,
+          "auxiliary": 0.04369315877556801,
+          "primary_gradient_norm": 0.36349937319755554,
+          "auxiliary_gradient_norm": 4.324195384979248,
+          "coefficient": 0.012609260480928754,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.857610205999663
+        },
+        {
+          "episode": 67,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.02258412353694439,
+          "auxiliary": 0.5153899788856506,
+          "primary_gradient_norm": 1.2167562246322632,
+          "auxiliary_gradient_norm": 41.31660842895508,
+          "coefficient": 0.004417435037260519,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.80851556000016
+        },
+        {
+          "episode": 68,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.03568703681230545,
+          "auxiliary": 0.19359557330608368,
+          "primary_gradient_norm": 1.490557312965393,
+          "auxiliary_gradient_norm": 10.745341300964355,
+          "coefficient": 0.02080749142186327,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 3.1570424600004117
+        },
+        {
+          "episode": 72,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.014272443018853664,
+          "auxiliary": 0.2000550776720047,
+          "primary_gradient_norm": 0.5014223456382751,
+          "auxiliary_gradient_norm": 12.783904075622559,
+          "coefficient": 0.005883441505882739,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.4277155639992998
+        },
+        {
+          "episode": 74,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.017383301630616188,
+          "auxiliary": 0.0632307231426239,
+          "primary_gradient_norm": 0.9978318214416504,
+          "auxiliary_gradient_norm": 6.011843204498291,
+          "coefficient": 0.024896652844215092,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.8670671829995626
+        },
+        {
+          "episode": 76,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.03795848786830902,
+          "auxiliary": 0.8600855469703674,
+          "primary_gradient_norm": 1.3422068357467651,
+          "auxiliary_gradient_norm": 35.39784622192383,
+          "coefficient": 0.0056876631448079295,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 3.0406382520004627
+        },
+        {
+          "episode": 80,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.020790141075849533,
+          "auxiliary": 0.5528978705406189,
+          "primary_gradient_norm": 1.158332347869873,
+          "auxiliary_gradient_norm": 38.58023452758789,
+          "coefficient": 0.00450359761437521,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.937372884999604
+        },
+        {
+          "episode": 82,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01159624569118023,
+          "auxiliary": 0.32106247544288635,
+          "primary_gradient_norm": 0.3938794732093811,
+          "auxiliary_gradient_norm": 26.80450439453125,
+          "coefficient": 0.0022041788242673594,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.9030064870003116
+        },
+        {
+          "episode": 83,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.0101134292781353,
+          "auxiliary": 0.18457278609275818,
+          "primary_gradient_norm": 0.42270177602767944,
+          "auxiliary_gradient_norm": 14.147611618041992,
+          "coefficient": 0.0044816940212928395,
+          "weighted_gradient_ratio": 0.14999999999999997,
+          "step_seconds": 2.834403043000748
+        },
+        {
+          "episode": 88,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01762830838561058,
+          "auxiliary": 0.17035043239593506,
+          "primary_gradient_norm": 0.7703381776809692,
+          "auxiliary_gradient_norm": 11.943855285644531,
+          "coefficient": 0.00967449151791275,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 3.0375214220002817
+        },
+        {
+          "episode": 90,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006805628538131714,
+          "auxiliary": 0.13975657522678375,
+          "primary_gradient_norm": 0.36653128266334534,
+          "auxiliary_gradient_norm": 13.613103866577148,
+          "coefficient": 0.004038733042688947,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.684359434999351
+        },
+        {
+          "episode": 91,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.0058372737839818,
+          "auxiliary": 0.727100670337677,
+          "primary_gradient_norm": 0.28443485498428345,
+          "auxiliary_gradient_norm": 54.702369689941406,
+          "coefficient": 0.0007799521024312725,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.6690490069995576
+        },
+        {
+          "episode": 95,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006359465420246124,
+          "auxiliary": 0.9060311317443848,
+          "primary_gradient_norm": 0.22299495339393616,
+          "auxiliary_gradient_norm": 64.78636932373047,
+          "coefficient": 0.0005163006255520846,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.8376348729998426
+        },
+        {
+          "episode": 96,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.008888019248843193,
+          "auxiliary": 0.11084099858999252,
+          "primary_gradient_norm": 0.26320144534111023,
+          "auxiliary_gradient_norm": 6.70751428604126,
+          "coefficient": 0.00588596835094742,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.872779927999545
+        },
+        {
+          "episode": 97,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01127613615244627,
+          "auxiliary": 0.039637912064790726,
+          "primary_gradient_norm": 0.8244094848632812,
+          "auxiliary_gradient_norm": 4.17975378036499,
+          "coefficient": 0.02958581515265563,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.26379205000012
+        }
+      ],
+      "completed": true,
+      "after": [
+        {
+          "episode": 0,
+          "ce_per_class": 0.028484690934419632,
+          "tp": 1760,
+          "fn": 191,
+          "fp": 1634,
+          "slice_dice": 0.6585594013096352
+        },
+        {
+          "episode": 2,
+          "ce_per_class": 0.046808190643787384,
+          "tp": 4356,
+          "fn": 2046,
+          "fp": 800,
+          "slice_dice": 0.7537636269250736
+        },
+        {
+          "episode": 52,
+          "ce_per_class": 0.020405463874340057,
+          "tp": 1518,
+          "fn": 214,
+          "fp": 831,
+          "slice_dice": 0.7439353099730458
+        },
+        {
+          "episode": 64,
+          "ce_per_class": 0.0070842113345861435,
+          "tp": 1289,
+          "fn": 30,
+          "fp": 278,
+          "slice_dice": 0.8932778932778933
+        },
+        {
+          "episode": 70,
+          "ce_per_class": 0.004126149695366621,
+          "tp": 839,
+          "fn": 218,
+          "fp": 1,
+          "slice_dice": 0.8845545598313126
+        },
+        {
+          "episode": 79,
+          "ce_per_class": 0.02950729802250862,
+          "tp": 2910,
+          "fn": 660,
+          "fp": 204,
+          "slice_dice": 0.8707360861759426
+        },
+        {
+          "episode": 107,
+          "ce_per_class": 0.005993441678583622,
+          "tp": 615,
+          "fn": 129,
+          "fp": 130,
+          "slice_dice": 0.8260577568838147
+        },
+        {
+          "episode": 112,
+          "ce_per_class": 0.040461860597133636,
+          "tp": 2522,
+          "fn": 2139,
+          "fp": 25,
+          "slice_dice": 0.6997780244173141
+        },
+        {
+          "episode": 115,
+          "ce_per_class": 0.059864774346351624,
+          "tp": 4922,
+          "fn": 2251,
+          "fp": 1361,
+          "slice_dice": 0.7315695600475625
+        },
+        {
+          "episode": 143,
+          "ce_per_class": 0.011457687243819237,
+          "tp": 2522,
+          "fn": 114,
+          "fp": 415,
+          "slice_dice": 0.9050780549075902
+        },
+        {
+          "episode": 149,
+          "ce_per_class": 0.011473877355456352,
+          "tp": 246,
+          "fn": 331,
+          "fp": 197,
+          "slice_dice": 0.4823529411764706
+        },
+        {
+          "episode": 327,
+          "ce_per_class": 0.004906517919152975,
+          "tp": 1303,
+          "fn": 233,
+          "fp": 53,
+          "slice_dice": 0.901106500691563
+        }
+      ],
+      "terminal_model_sha256": "bf92ca1fef7067502b5fb019bfe9c048e04a592bbe5db1fe2100896d4121031b"
+    },
+    "adaptive_distance": {
+      "steps": [
+        {
+          "episode": 5,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01489889807999134,
+          "support_fg_rows": 113,
+          "members": [
+            3,
+            4,
+            3,
+            3,
+            4,
+            7,
+            7,
+            5,
+            9,
+            8,
+            3,
+            4,
+            7,
+            4,
+            5,
+            3,
+            6,
+            4,
+            7,
+            4,
+            2,
+            3,
+            4,
+            4
+          ],
+          "groups_before_filter": 24,
+          "unsupported_rows": 0,
+          "member_indices": [
+            [
+              0,
+              5,
+              12
+            ],
+            [
+              1,
+              6,
+              7,
+              8
+            ],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              9,
+              10,
+              11
+            ],
+            [
+              13,
+              21,
+              31,
+              42
+            ],
+            [
+              14,
+              15,
+              22,
+              23,
+              32,
+              33,
+              43
+            ],
+            [
+              16,
+              17,
+              24,
+              25,
+              36,
+              37,
+              46
+            ],
+            [
+              18,
+              19,
+              20,
+              26,
+              27
+            ],
+            [
+              28,
+              29,
+              30,
+              39,
+              40,
+              41,
+              49,
+              50,
+              51
+            ],
+            [
+              34,
+              35,
+              44,
+              45,
+              55,
+              56,
+              57,
+              58
+            ],
+            [
+              38,
+              47,
+              48
+            ],
+            [
+              52,
+              53,
+              64,
+              65
+            ],
+            [
+              54,
+              67,
+              68,
+              69,
+              80,
+              81,
+              82
+            ],
+            [
+              59,
+              60,
+              72,
+              73
+            ],
+            [
+              61,
+              62,
+              63,
+              74,
+              75
+            ],
+            [
+              66,
+              78,
+              79
+            ],
+            [
+              70,
+              71,
+              83,
+              84,
+              94,
+              95
+            ],
+            [
+              76,
+              77,
+              89,
+              90
+            ],
+            [
+              85,
+              86,
+              87,
+              88,
+              96,
+              97,
+              98
+            ],
+            [
+              91,
+              92,
+              93,
+              108
+            ],
+            [
+              99,
+              100
+            ],
+            [
+              101,
+              102,
+              103
+            ],
+            [
+              104,
+              105,
+              106,
+              107
+            ],
+            [
+              109,
+              110,
+              111,
+              112
+            ]
+          ],
+          "centers": 24,
+          "linkage_merges": 112,
+          "fit_ms": 26.301575999241322,
+          "select_and_transfer_ms": 17.752560000189987,
+          "query_fg_rows": 6,
+          "query_fg_occupancy": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "auxiliary": 0.4565276503562927,
+          "primary_gradient_norm": 0.826702892780304,
+          "auxiliary_gradient_norm": 8.431178092956543,
+          "coefficient": 0.014707960447501457,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.9572789959993315
+        },
+        {
+          "episode": 6,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.007508791983127594,
+          "support_fg_rows": 27,
+          "members": [
+            2,
+            5,
+            2,
+            2,
+            2,
+            4,
+            5,
+            4
+          ],
+          "groups_before_filter": 9,
+          "unsupported_rows": 1,
+          "member_indices": [
+            [
+              0,
+              11
+            ],
+            [
+              2,
+              3,
+              8,
+              9,
+              15
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              10,
+              23
+            ],
+            [
+              12,
+              13,
+              18,
+              19
+            ],
+            [
+              14,
+              20,
+              24,
+              25,
+              26
+            ],
+            [
+              16,
+              17,
+              21,
+              22
+            ]
+          ],
+          "centers": 8,
+          "linkage_merges": 26,
+          "fit_ms": 45.96976999982871,
+          "select_and_transfer_ms": 9.974022999813315,
+          "query_fg_rows": 17,
+          "query_fg_occupancy": [
+            0,
+            0,
+            2,
+            0,
+            3,
+            5,
+            6,
+            1
+          ],
+          "auxiliary": 0.8214765191078186,
+          "primary_gradient_norm": 0.27743011713027954,
+          "auxiliary_gradient_norm": 10.906415939331055,
+          "coefficient": 0.0038155997168116767,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.9068375010001546
+        },
+        {
+          "episode": 9,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.009558847174048424,
+          "support_fg_rows": 27,
+          "members": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            3
+          ],
+          "groups_before_filter": 15,
+          "unsupported_rows": 6,
+          "member_indices": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              12,
+              13,
+              14
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              19,
+              21
+            ],
+            [
+              24,
+              25,
+              26
+            ]
+          ],
+          "centers": 9,
+          "linkage_merges": 26,
+          "fit_ms": 14.618297000197344,
+          "select_and_transfer_ms": 19.10138899984304,
+          "query_fg_rows": 14,
+          "query_fg_occupancy": [
+            0,
+            2,
+            1,
+            0,
+            0,
+            2,
+            2,
+            5,
+            2
+          ],
+          "auxiliary": 0.4552180767059326,
+          "primary_gradient_norm": 0.5962414741516113,
+          "auxiliary_gradient_norm": 10.539984703063965,
+          "coefficient": 0.008485422288776441,
+          "weighted_gradient_ratio": 0.15000000000000002,
+          "step_seconds": 2.937730372999795
+        },
+        {
+          "episode": 11,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006220540031790733,
+          "support_fg_rows": 12,
+          "members": [
+            2,
+            3,
+            3
+          ],
+          "groups_before_filter": 7,
+          "unsupported_rows": 4,
+          "member_indices": [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              8,
+              9,
+              10
+            ]
+          ],
+          "centers": 3,
+          "linkage_merges": 11,
+          "fit_ms": 1.05048900059046,
+          "select_and_transfer_ms": 3.0108490000202437,
+          "query_fg_rows": 10,
+          "query_fg_occupancy": [
+            4,
+            6,
+            0
+          ],
+          "auxiliary": 0.9739903807640076,
+          "primary_gradient_norm": 0.47781920433044434,
+          "auxiliary_gradient_norm": 17.284605026245117,
+          "coefficient": 0.004146631094013304,
+          "weighted_gradient_ratio": 0.14999999999999997,
+          "step_seconds": 2.8895329079996372
+        },
+        {
+          "episode": 12,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.020199105143547058,
+          "support_fg_rows": 23,
+          "members": [
+            2,
+            3,
+            2,
+            3,
+            4,
+            2,
+            2,
+            2,
+            3
+          ],
+          "groups_before_filter": 9,
+          "unsupported_rows": 0,
+          "member_indices": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              6,
+              13
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              11,
+              12
+            ],
+            [
+              7,
+              8,
+              14,
+              15
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              20,
+              21,
+              22
+            ]
+          ],
+          "centers": 9,
+          "linkage_merges": 22,
+          "fit_ms": 3.8408870004786877,
+          "select_and_transfer_ms": 13.922573999479937,
+          "query_fg_rows": 51,
+          "query_fg_occupancy": [
+            9,
+            31,
+            0,
+            1,
+            2,
+            3,
+            0,
+            0,
+            5
+          ],
+          "auxiliary": 0.662585437297821,
+          "primary_gradient_norm": 1.4261943101882935,
+          "auxiliary_gradient_norm": 7.400013446807861,
+          "coefficient": 0.028909291593318183,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.7536208669998814
+        },
+        {
+          "episode": 13,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.016344118863344193,
+          "support_fg_rows": 26,
+          "members": [
+            4,
+            5,
+            7,
+            10
+          ],
+          "groups_before_filter": 4,
+          "unsupported_rows": 0,
+          "member_indices": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              9,
+              14
+            ],
+            [
+              7,
+              11,
+              15,
+              19,
+              22,
+              24,
+              25
+            ],
+            [
+              8,
+              10,
+              12,
+              13,
+              16,
+              17,
+              18,
+              20,
+              21,
+              23
+            ]
+          ],
+          "centers": 4,
+          "linkage_merges": 25,
+          "fit_ms": 5.654944000525575,
+          "select_and_transfer_ms": 14.745022999704815,
+          "query_fg_rows": 55,
+          "query_fg_occupancy": [
+            12,
+            11,
+            32,
+            0
+          ],
+          "auxiliary": 0.4696381986141205,
+          "primary_gradient_norm": 0.4347386062145233,
+          "auxiliary_gradient_norm": 6.52547025680542,
+          "coefficient": 0.009993270732353747,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.6979836519994933
+        },
+        {
+          "episode": 15,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.005809694528579712,
+          "support_fg_rows": 2,
+          "members": [
+            2
+          ],
+          "groups_before_filter": 1,
+          "unsupported_rows": 0,
+          "member_indices": [
+            [
+              0,
+              1
+            ]
+          ],
+          "centers": 1,
+          "linkage_merges": 1,
+          "fit_ms": 3.8841699997647083,
+          "select_and_transfer_ms": 2.217492000454513,
+          "query_fg_rows": 7,
+          "query_fg_occupancy": [
+            7
+          ],
+          "auxiliary": 0.7102585434913635,
+          "primary_gradient_norm": 0.48925426602363586,
+          "auxiliary_gradient_norm": 11.163330078125,
+          "coefficient": 0.006574036545542305,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.843009074999827
+        },
+        {
+          "episode": 19,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.005279781296849251,
+          "support_fg_rows": 9,
+          "members": [
+            3,
+            3,
+            2
+          ],
+          "groups_before_filter": 4,
+          "unsupported_rows": 1,
+          "member_indices": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "centers": 3,
+          "linkage_merges": 8,
+          "fit_ms": 13.054116000603244,
+          "select_and_transfer_ms": 10.987751998982276,
+          "query_fg_rows": 21,
+          "query_fg_occupancy": [
+            6,
+            12,
+            3
+          ],
+          "auxiliary": 0.4223320782184601,
+          "primary_gradient_norm": 0.2719612419605255,
+          "auxiliary_gradient_norm": 10.552414894104004,
+          "coefficient": 0.0038658626204009414,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.9998049079995326
+        },
+        {
+          "episode": 20,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.005419430788606405,
+          "support_fg_rows": 20,
+          "members": [
+            4,
+            4,
+            3,
+            2,
+            2
+          ],
+          "groups_before_filter": 10,
+          "unsupported_rows": 5,
+          "member_indices": [
+            [
+              1,
+              5,
+              6,
+              7
+            ],
+            [
+              2,
+              3,
+              4,
+              8
+            ],
+            [
+              10,
+              11,
+              12
+            ],
+            [
+              13,
+              18
+            ],
+            [
+              16,
+              17
+            ]
+          ],
+          "centers": 5,
+          "linkage_merges": 19,
+          "fit_ms": 9.032793999722344,
+          "select_and_transfer_ms": 49.49307700007921,
+          "query_fg_rows": 32,
+          "query_fg_occupancy": [
+            16,
+            2,
+            0,
+            4,
+            10
+          ],
+          "auxiliary": 0.5022705793380737,
+          "primary_gradient_norm": 0.20604486763477325,
+          "auxiliary_gradient_norm": 8.847640037536621,
+          "coefficient": 0.0034932174019390943,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.7929808259996207
+        },
+        {
+          "episode": 23,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.015764586627483368,
+          "support_fg_rows": 43,
+          "members": [
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            2,
+            2,
+            3,
+            2,
+            2,
+            3,
+            5
+          ],
+          "groups_before_filter": 17,
+          "unsupported_rows": 4,
+          "member_indices": [
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              2,
+              5,
+              8
+            ],
+            [
+              4,
+              7,
+              10,
+              14
+            ],
+            [
+              9,
+              13,
+              17,
+              25
+            ],
+            [
+              11,
+              12,
+              15
+            ],
+            [
+              16,
+              30,
+              31
+            ],
+            [
+              18,
+              32
+            ],
+            [
+              19,
+              20
+            ],
+            [
+              22,
+              28,
+              29
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              34,
+              35,
+              36
+            ],
+            [
+              37,
+              38,
+              40,
+              41,
+              42
+            ]
+          ],
+          "centers": 13,
+          "linkage_merges": 42,
+          "fit_ms": 15.158053999584808,
+          "select_and_transfer_ms": 27.63529000003473,
+          "query_fg_rows": 11,
+          "query_fg_occupancy": [
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "auxiliary": 0.5934349894523621,
+          "primary_gradient_norm": 0.6619464755058289,
+          "auxiliary_gradient_norm": 10.864522933959961,
+          "coefficient": 0.009139100900188706,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.909367377000308
+        },
+        {
+          "episode": 25,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.008719128556549549,
+          "support_fg_rows": 21,
+          "members": [
+            2,
+            3,
+            2,
+            3
+          ],
+          "groups_before_filter": 15,
+          "unsupported_rows": 11,
+          "member_indices": [
+            [
+              4,
+              9
+            ],
+            [
+              7,
+              8,
+              12
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              16,
+              17,
+              18
+            ]
+          ],
+          "centers": 4,
+          "linkage_merges": 20,
+          "fit_ms": 4.344227000729006,
+          "select_and_transfer_ms": 14.788850999138958,
+          "query_fg_rows": 55,
+          "query_fg_occupancy": [
+            9,
+            1,
+            20,
+            25
+          ],
+          "auxiliary": 0.47817084193229675,
+          "primary_gradient_norm": 0.3410314619541168,
+          "auxiliary_gradient_norm": 6.408870220184326,
+          "coefficient": 0.007981862252727324,
+          "weighted_gradient_ratio": 0.15000000000000002,
+          "step_seconds": 2.654113393999978
+        },
+        {
+          "episode": 26,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.007918805815279484,
+          "support_fg_rows": 30,
+          "members": [
+            2,
+            3,
+            3,
+            3,
+            2,
+            2,
+            3,
+            3,
+            2,
+            3
+          ],
+          "groups_before_filter": 14,
+          "unsupported_rows": 4,
+          "member_indices": [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              11,
+              12
+            ],
+            [
+              7,
+              8,
+              13
+            ],
+            [
+              14,
+              21
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              18,
+              19,
+              20
+            ],
+            [
+              22,
+              23,
+              24
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              27,
+              28,
+              29
+            ]
+          ],
+          "centers": 10,
+          "linkage_merges": 29,
+          "fit_ms": 4.52946699988388,
+          "select_and_transfer_ms": 14.5751290001499,
+          "query_fg_rows": 37,
+          "query_fg_occupancy": [
+            0,
+            0,
+            1,
+            4,
+            1,
+            5,
+            2,
+            18,
+            1,
+            5
+          ],
+          "auxiliary": 0.452525794506073,
+          "primary_gradient_norm": 0.32088547945022583,
+          "auxiliary_gradient_norm": 7.742893695831299,
+          "coefficient": 0.0062163867680952575,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.7788960520001638
+        },
+        {
+          "episode": 30,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006369114853441715,
+          "support_fg_rows": 32,
+          "members": [
+            2,
+            3,
+            5,
+            2,
+            5,
+            3,
+            2,
+            2,
+            3,
+            2
+          ],
+          "groups_before_filter": 13,
+          "unsupported_rows": 3,
+          "member_indices": [
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              6,
+              9
+            ],
+            [
+              5,
+              8,
+              11,
+              12,
+              15
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              14,
+              17,
+              18,
+              21,
+              22
+            ],
+            [
+              16,
+              19,
+              23
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              27,
+              28,
+              29
+            ],
+            [
+              30,
+              31
+            ]
+          ],
+          "centers": 10,
+          "linkage_merges": 31,
+          "fit_ms": 1.9396400002733571,
+          "select_and_transfer_ms": 2.785589999803051,
+          "query_fg_rows": 15,
+          "query_fg_occupancy": [
+            2,
+            2,
+            0,
+            0,
+            2,
+            0,
+            1,
+            1,
+            4,
+            3
+          ],
+          "auxiliary": 0.5754637122154236,
+          "primary_gradient_norm": 0.2072095423936844,
+          "auxiliary_gradient_norm": 9.648199081420898,
+          "coefficient": 0.0032214749194909094,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.803003606999482
+        },
+        {
+          "episode": 31,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.013983536511659622,
+          "support_fg_rows": 4,
+          "members": [
+            3
+          ],
+          "groups_before_filter": 2,
+          "unsupported_rows": 1,
+          "member_indices": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "centers": 1,
+          "linkage_merges": 3,
+          "fit_ms": 3.3080089997383766,
+          "select_and_transfer_ms": 20.407203999639023,
+          "query_fg_rows": 25,
+          "query_fg_occupancy": [
+            25
+          ],
+          "auxiliary": 0.8319994807243347,
+          "primary_gradient_norm": 0.6096324324607849,
+          "auxiliary_gradient_norm": 10.966519355773926,
+          "coefficient": 0.008338549534494878,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.986345025999981
+        },
+        {
+          "episode": 37,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.0097760409116745,
+          "support_fg_rows": 5,
+          "members": [
+            2
+          ],
+          "groups_before_filter": 4,
+          "unsupported_rows": 3,
+          "member_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "centers": 1,
+          "linkage_merges": 4,
+          "fit_ms": 1.4695730005769292,
+          "select_and_transfer_ms": 23.203724999802944,
+          "query_fg_rows": 21,
+          "query_fg_occupancy": [
+            21
+          ],
+          "auxiliary": 0.7029126882553101,
+          "primary_gradient_norm": 0.5489648580551147,
+          "auxiliary_gradient_norm": 10.727965354919434,
+          "coefficient": 0.007675707926341045,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.777334045000316
+        },
+        {
+          "episode": 38,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.016919318586587906,
+          "support_fg_rows": 55,
+          "members": [
+            2,
+            3,
+            2,
+            2,
+            4,
+            2,
+            2,
+            4,
+            2,
+            3,
+            3,
+            4,
+            3,
+            2,
+            2,
+            4,
+            3
+          ],
+          "groups_before_filter": 25,
+          "unsupported_rows": 8,
+          "member_indices": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              6,
+              16
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              8,
+              18,
+              27,
+              28
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              15,
+              33,
+              34,
+              35
+            ],
+            [
+              19,
+              20
+            ],
+            [
+              25,
+              26,
+              36
+            ],
+            [
+              29,
+              30,
+              46
+            ],
+            [
+              31,
+              32,
+              47,
+              48
+            ],
+            [
+              37,
+              44,
+              45
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              43,
+              49,
+              50,
+              51
+            ],
+            [
+              52,
+              53,
+              54
+            ]
+          ],
+          "centers": 17,
+          "linkage_merges": 54,
+          "fit_ms": 2.1294039997883374,
+          "select_and_transfer_ms": 2.5911100001394516,
+          "query_fg_rows": 28,
+          "query_fg_occupancy": [
+            0,
+            0,
+            0,
+            1,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            5,
+            1
+          ],
+          "auxiliary": 0.7147008776664734,
+          "primary_gradient_norm": 0.5656081438064575,
+          "auxiliary_gradient_norm": 8.938129425048828,
+          "coefficient": 0.009492055612128838,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 3.0434432949996335
+        },
+        {
+          "episode": 40,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.02066010981798172,
+          "support_fg_rows": 76,
+          "members": [
+            2,
+            4,
+            3,
+            5,
+            2,
+            5,
+            6,
+            8,
+            3,
+            6,
+            9,
+            5,
+            6,
+            4,
+            3,
+            3
+          ],
+          "groups_before_filter": 18,
+          "unsupported_rows": 2,
+          "member_indices": [
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              9,
+              10
+            ],
+            [
+              6,
+              13,
+              20
+            ],
+            [
+              7,
+              8,
+              14,
+              15,
+              16
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              17,
+              23,
+              24,
+              32,
+              40
+            ],
+            [
+              18,
+              19,
+              25,
+              26,
+              33,
+              41
+            ],
+            [
+              21,
+              22,
+              29,
+              30,
+              31,
+              37,
+              38,
+              39
+            ],
+            [
+              27,
+              35,
+              43
+            ],
+            [
+              28,
+              36,
+              45,
+              46,
+              53,
+              54
+            ],
+            [
+              34,
+              42,
+              49,
+              50,
+              51,
+              57,
+              58,
+              59,
+              65
+            ],
+            [
+              44,
+              52,
+              60,
+              61,
+              67
+            ],
+            [
+              47,
+              48,
+              55,
+              56,
+              63,
+              64
+            ],
+            [
+              62,
+              68,
+              69,
+              70
+            ],
+            [
+              66,
+              71,
+              72
+            ],
+            [
+              73,
+              74,
+              75
+            ]
+          ],
+          "centers": 16,
+          "linkage_merges": 75,
+          "fit_ms": 14.279228000305011,
+          "select_and_transfer_ms": 2.783512999485538,
+          "query_fg_rows": 22,
+          "query_fg_occupancy": [
+            2,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            12,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "auxiliary": 0.4227656126022339,
+          "primary_gradient_norm": 1.0947414636611938,
+          "auxiliary_gradient_norm": 7.320061206817627,
+          "coefficient": 0.022433039138557882,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 3.0595168099998773
+        },
+        {
+          "episode": 46,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.028790898621082306,
+          "support_fg_rows": 127,
+          "members": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            3,
+            3,
+            7,
+            3,
+            2,
+            12,
+            2,
+            12,
+            2,
+            3,
+            2,
+            12,
+            6,
+            7,
+            11,
+            4,
+            5,
+            2
+          ],
+          "groups_before_filter": 30,
+          "unsupported_rows": 3,
+          "member_indices": [
+            [
+              0,
+              1,
+              6
+            ],
+            [
+              2,
+              7,
+              8
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              10,
+              17,
+              22
+            ],
+            [
+              11,
+              18,
+              23
+            ],
+            [
+              12,
+              19,
+              24
+            ],
+            [
+              13,
+              20,
+              25
+            ],
+            [
+              14,
+              15,
+              21
+            ],
+            [
+              26,
+              29
+            ],
+            [
+              27,
+              30,
+              33
+            ],
+            [
+              28,
+              31,
+              36
+            ],
+            [
+              32,
+              34,
+              37,
+              38,
+              39,
+              44,
+              45
+            ],
+            [
+              35,
+              41,
+              49
+            ],
+            [
+              40,
+              46
+            ],
+            [
+              42,
+              43,
+              50,
+              51,
+              52,
+              53,
+              54,
+              59,
+              60,
+              61,
+              62,
+              72
+            ],
+            [
+              47,
+              66
+            ],
+            [
+              55,
+              63,
+              64,
+              65,
+              73,
+              74,
+              75,
+              83,
+              84,
+              85,
+              92,
+              94
+            ],
+            [
+              56,
+              57
+            ],
+            [
+              58,
+              69,
+              79
+            ],
+            [
+              67,
+              68
+            ],
+            [
+              70,
+              71,
+              80,
+              81,
+              82,
+              89,
+              90,
+              91,
+              98,
+              99,
+              105,
+              106
+            ],
+            [
+              76,
+              77,
+              78,
+              86,
+              87,
+              95
+            ],
+            [
+              88,
+              96,
+              97,
+              104,
+              110,
+              111,
+              117
+            ],
+            [
+              93,
+              100,
+              101,
+              102,
+              103,
+              107,
+              108,
+              109,
+              113,
+              114,
+              115
+            ],
+            [
+              112,
+              118,
+              119,
+              123
+            ],
+            [
+              116,
+              120,
+              121,
+              124,
+              125
+            ],
+            [
+              122,
+              126
+            ]
+          ],
+          "centers": 27,
+          "linkage_merges": 126,
+          "fit_ms": 3.009351000400784,
+          "select_and_transfer_ms": 3.344760999425489,
+          "query_fg_rows": 21,
+          "query_fg_occupancy": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            12,
+            0,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "auxiliary": 0.45939382910728455,
+          "primary_gradient_norm": 1.4454892873764038,
+          "auxiliary_gradient_norm": 9.562715530395508,
+          "coefficient": 0.022673830714432314,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 3.017017078000208
+        },
+        {
+          "episode": 47,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.019179558381438255,
+          "support_fg_rows": 81,
+          "members": [
+            2,
+            4,
+            6,
+            3,
+            5,
+            9,
+            4,
+            4,
+            2,
+            7,
+            2,
+            7,
+            3,
+            9,
+            8,
+            2,
+            3
+          ],
+          "groups_before_filter": 18,
+          "unsupported_rows": 1,
+          "member_indices": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              4,
+              10,
+              12
+            ],
+            [
+              3,
+              6,
+              7,
+              8,
+              11,
+              16
+            ],
+            [
+              5,
+              9,
+              14
+            ],
+            [
+              13,
+              19,
+              26,
+              34,
+              42
+            ],
+            [
+              15,
+              17,
+              21,
+              22,
+              23,
+              28,
+              29,
+              30,
+              36
+            ],
+            [
+              18,
+              24,
+              25,
+              31
+            ],
+            [
+              20,
+              27,
+              35,
+              43
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              37,
+              38,
+              39,
+              44,
+              45,
+              46,
+              47
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              48,
+              49,
+              50,
+              57,
+              58,
+              65,
+              66
+            ],
+            [
+              51,
+              59,
+              73
+            ],
+            [
+              52,
+              53,
+              54,
+              60,
+              61,
+              62,
+              67,
+              68,
+              69
+            ],
+            [
+              55,
+              56,
+              63,
+              64,
+              70,
+              71,
+              74,
+              76
+            ],
+            [
+              72,
+              79
+            ],
+            [
+              75,
+              77,
+              78
+            ]
+          ],
+          "centers": 17,
+          "linkage_merges": 80,
+          "fit_ms": 2.504578000298352,
+          "select_and_transfer_ms": 6.0545449996425305,
+          "query_fg_rows": 87,
+          "query_fg_occupancy": [
+            3,
+            23,
+            0,
+            0,
+            6,
+            1,
+            0,
+            3,
+            10,
+            2,
+            0,
+            3,
+            5,
+            12,
+            8,
+            2,
+            9
+          ],
+          "auxiliary": 0.4071669280529022,
+          "primary_gradient_norm": 0.7988628149032593,
+          "auxiliary_gradient_norm": 5.5259904861450195,
+          "coefficient": 0.021684695718519588,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.8735222850000355
+        },
+        {
+          "episode": 48,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.04040689766407013,
+          "support_fg_rows": 6,
+          "members": [
+            3,
+            3
+          ],
+          "groups_before_filter": 2,
+          "unsupported_rows": 0,
+          "member_indices": [
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              2,
+              3,
+              5
+            ]
+          ],
+          "centers": 2,
+          "linkage_merges": 5,
+          "fit_ms": 2.211805999650096,
+          "select_and_transfer_ms": 4.849685000408499,
+          "query_fg_rows": 170,
+          "query_fg_occupancy": [
+            18,
+            152
+          ],
+          "auxiliary": 0.5328212380409241,
+          "primary_gradient_norm": 0.9290911555290222,
+          "auxiliary_gradient_norm": 4.492812156677246,
+          "coefficient": 0.031019252189796124,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.840488789000119
+        },
+        {
+          "episode": 55,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.030812915414571762,
+          "support_fg_rows": 160,
+          "members": [
+            2,
+            3,
+            4,
+            4,
+            5,
+            3,
+            4,
+            3,
+            2,
+            4,
+            4,
+            3,
+            2,
+            6,
+            6,
+            4,
+            2,
+            3,
+            4,
+            3,
+            10,
+            3,
+            8,
+            4,
+            3,
+            3,
+            4,
+            6,
+            3,
+            8,
+            15,
+            4,
+            3,
+            6,
+            9
+          ],
+          "groups_before_filter": 35,
+          "unsupported_rows": 0,
+          "member_indices": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              5,
+              6,
+              18,
+              19
+            ],
+            [
+              7,
+              8,
+              20,
+              21
+            ],
+            [
+              9,
+              10,
+              22,
+              23,
+              31
+            ],
+            [
+              11,
+              12,
+              13
+            ],
+            [
+              14,
+              15,
+              16,
+              17
+            ],
+            [
+              24,
+              25,
+              32
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              28,
+              33,
+              34,
+              40
+            ],
+            [
+              29,
+              30,
+              35,
+              36
+            ],
+            [
+              37,
+              43,
+              44
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              41,
+              42,
+              45,
+              46,
+              53,
+              54
+            ],
+            [
+              47,
+              48,
+              49,
+              55,
+              56,
+              57
+            ],
+            [
+              50,
+              51,
+              58,
+              59
+            ],
+            [
+              52,
+              66
+            ],
+            [
+              60,
+              75,
+              76
+            ],
+            [
+              61,
+              62,
+              77,
+              78
+            ],
+            [
+              63,
+              64,
+              65
+            ],
+            [
+              67,
+              68,
+              69,
+              70,
+              83,
+              84,
+              85,
+              95,
+              96,
+              97
+            ],
+            [
+              71,
+              86,
+              87
+            ],
+            [
+              72,
+              73,
+              74,
+              88,
+              89,
+              99,
+              100,
+              101
+            ],
+            [
+              79,
+              80,
+              92,
+              105
+            ],
+            [
+              81,
+              93,
+              106
+            ],
+            [
+              82,
+              94,
+              107
+            ],
+            [
+              90,
+              91,
+              102,
+              103
+            ],
+            [
+              98,
+              109,
+              110,
+              111,
+              121,
+              122
+            ],
+            [
+              104,
+              117,
+              128
+            ],
+            [
+              108,
+              118,
+              119,
+              120,
+              130,
+              131,
+              140,
+              141
+            ],
+            [
+              112,
+              113,
+              114,
+              123,
+              124,
+              125,
+              132,
+              133,
+              134,
+              135,
+              136,
+              142,
+              143,
+              144,
+              145
+            ],
+            [
+              115,
+              116,
+              126,
+              127
+            ],
+            [
+              129,
+              139,
+              148
+            ],
+            [
+              137,
+              138,
+              146,
+              147,
+              153,
+              154
+            ],
+            [
+              149,
+              150,
+              151,
+              152,
+              155,
+              156,
+              157,
+              158,
+              159
+            ]
+          ],
+          "centers": 35,
+          "linkage_merges": 159,
+          "fit_ms": 2.8439830002753297,
+          "select_and_transfer_ms": 9.016712999255105,
+          "query_fg_rows": 91,
+          "query_fg_occupancy": [
+            1,
+            2,
+            0,
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            28,
+            0,
+            0,
+            10,
+            2,
+            0,
+            5,
+            0,
+            3,
+            5,
+            1,
+            4,
+            4,
+            5,
+            6
+          ],
+          "auxiliary": 0.32833001017570496,
+          "primary_gradient_norm": 0.5716248750686646,
+          "auxiliary_gradient_norm": 4.210944175720215,
+          "coefficient": 0.020362115402689843,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.9873559980005666
+        },
+        {
+          "episode": 56,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.029437687247991562,
+          "support_fg_rows": 59,
+          "members": [
+            2,
+            6,
+            3,
+            3,
+            3,
+            6,
+            2,
+            4,
+            3,
+            2,
+            2,
+            5,
+            4,
+            3,
+            5
+          ],
+          "groups_before_filter": 21,
+          "unsupported_rows": 6,
+          "member_indices": [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              5,
+              9,
+              10,
+              16
+            ],
+            [
+              7,
+              13,
+              21
+            ],
+            [
+              8,
+              14,
+              22
+            ],
+            [
+              11,
+              12,
+              18
+            ],
+            [
+              15,
+              17,
+              23,
+              24,
+              25,
+              31
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              28,
+              35,
+              41,
+              46
+            ],
+            [
+              29,
+              30,
+              37
+            ],
+            [
+              32,
+              45
+            ],
+            [
+              33,
+              40
+            ],
+            [
+              36,
+              42,
+              47,
+              48,
+              49
+            ],
+            [
+              38,
+              39,
+              44,
+              50
+            ],
+            [
+              51,
+              52,
+              55
+            ],
+            [
+              53,
+              54,
+              56,
+              57,
+              58
+            ]
+          ],
+          "centers": 15,
+          "linkage_merges": 58,
+          "fit_ms": 11.100308000095538,
+          "select_and_transfer_ms": 21.854351999536448,
+          "query_fg_rows": 158,
+          "query_fg_occupancy": [
+            9,
+            0,
+            3,
+            4,
+            1,
+            11,
+            10,
+            4,
+            68,
+            8,
+            1,
+            21,
+            10,
+            2,
+            6
+          ],
+          "auxiliary": 0.38183772563934326,
+          "primary_gradient_norm": 0.6863671541213989,
+          "auxiliary_gradient_norm": 4.489466190338135,
+          "coefficient": 0.022932586805037403,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.8771802549999848
+        },
+        {
+          "episode": 57,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.002114000730216503,
+          "support_fg_rows": 23,
+          "members": [
+            2,
+            2,
+            5,
+            3,
+            2,
+            2,
+            2
+          ],
+          "groups_before_filter": 12,
+          "unsupported_rows": 5,
+          "member_indices": [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              11,
+              12,
+              13,
+              14
+            ],
+            [
+              6,
+              7,
+              8
+            ],
+            [
+              9,
+              20
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              18,
+              19
+            ]
+          ],
+          "centers": 7,
+          "linkage_merges": 22,
+          "fit_ms": 1.9946339998568874,
+          "select_and_transfer_ms": 2.2169750000102795,
+          "query_fg_rows": 12,
+          "query_fg_occupancy": [
+            0,
+            3,
+            0,
+            0,
+            7,
+            0,
+            2
+          ],
+          "auxiliary": 0.4752006530761719,
+          "primary_gradient_norm": 0.11451222747564316,
+          "auxiliary_gradient_norm": 11.438444137573242,
+          "coefficient": 0.0015016757449488822,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.8898206809999465
+        },
+        {
+          "episode": 61,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.04694915935397148,
+          "support_fg_rows": 10,
+          "members": [
+            2,
+            7
+          ],
+          "groups_before_filter": 3,
+          "unsupported_rows": 1,
+          "member_indices": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "centers": 2,
+          "linkage_merges": 9,
+          "fit_ms": 0.9838599999056896,
+          "select_and_transfer_ms": 4.654285000469827,
+          "query_fg_rows": 164,
+          "query_fg_occupancy": [
+            16,
+            148
+          ],
+          "auxiliary": 0.554763674736023,
+          "primary_gradient_norm": 1.5804636478424072,
+          "auxiliary_gradient_norm": 4.434025287628174,
+          "coefficient": 0.05346598898247897,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 3.0827279350005483
+        },
+        {
+          "episode": 62,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.008917296305298805,
+          "support_fg_rows": 51,
+          "members": [
+            2,
+            2,
+            2,
+            3,
+            2,
+            3,
+            3,
+            4,
+            5,
+            2,
+            2,
+            3,
+            4,
+            3,
+            2,
+            5
+          ],
+          "groups_before_filter": 20,
+          "unsupported_rows": 4,
+          "member_indices": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              8,
+              13
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              11,
+              15,
+              16
+            ],
+            [
+              12,
+              18,
+              27
+            ],
+            [
+              14,
+              19,
+              20,
+              28
+            ],
+            [
+              17,
+              26,
+              33,
+              34,
+              35
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              30,
+              31,
+              32
+            ],
+            [
+              36,
+              37,
+              44,
+              45
+            ],
+            [
+              39,
+              40,
+              41
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              46,
+              47,
+              48,
+              49,
+              50
+            ]
+          ],
+          "centers": 16,
+          "linkage_merges": 50,
+          "fit_ms": 1.974375000827422,
+          "select_and_transfer_ms": 2.951658998426865,
+          "query_fg_rows": 13,
+          "query_fg_occupancy": [
+            5,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            3,
+            0,
+            1
+          ],
+          "auxiliary": 0.6368553042411804,
+          "primary_gradient_norm": 0.26449644565582275,
+          "auxiliary_gradient_norm": 9.24730110168457,
+          "coefficient": 0.004290383368304722,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.839776988000267
+        },
+        {
+          "episode": 65,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.0069191032089293,
+          "support_fg_rows": 28,
+          "members": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            2,
+            2,
+            3
+          ],
+          "groups_before_filter": 12,
+          "unsupported_rows": 1,
+          "member_indices": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              6,
+              18
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              12,
+              13,
+              19
+            ],
+            [
+              14,
+              15,
+              16,
+              21
+            ],
+            [
+              17,
+              23
+            ],
+            [
+              20,
+              22
+            ],
+            [
+              25,
+              26,
+              27
+            ]
+          ],
+          "centers": 11,
+          "linkage_merges": 27,
+          "fit_ms": 1.0889459999816609,
+          "select_and_transfer_ms": 1.9128570002067136,
+          "query_fg_rows": 20,
+          "query_fg_occupancy": [
+            0,
+            1,
+            0,
+            0,
+            4,
+            1,
+            3,
+            5,
+            3,
+            0,
+            3
+          ],
+          "auxiliary": 0.2231949418783188,
+          "primary_gradient_norm": 0.35863012075424194,
+          "auxiliary_gradient_norm": 6.216238975524902,
+          "coefficient": 0.008653869055700815,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.9869685490002666
+        },
+        {
+          "episode": 67,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.02246597222983837,
+          "support_fg_rows": 89,
+          "members": [
+            2,
+            2,
+            7,
+            3,
+            7,
+            5,
+            3,
+            3,
+            7,
+            3,
+            4,
+            5,
+            3,
+            3,
+            7,
+            8,
+            2,
+            8,
+            3,
+            2,
+            2
+          ],
+          "groups_before_filter": 21,
+          "unsupported_rows": 0,
+          "member_indices": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              11,
+              12,
+              19,
+              20
+            ],
+            [
+              7,
+              13,
+              23
+            ],
+            [
+              8,
+              9,
+              10,
+              26,
+              28,
+              29,
+              30
+            ],
+            [
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            [
+              21,
+              22,
+              43
+            ],
+            [
+              24,
+              46,
+              48
+            ],
+            [
+              25,
+              27,
+              36,
+              37,
+              38,
+              47,
+              49
+            ],
+            [
+              31,
+              32,
+              33
+            ],
+            [
+              34,
+              35,
+              45,
+              55
+            ],
+            [
+              39,
+              40,
+              41,
+              50,
+              52
+            ],
+            [
+              42,
+              53,
+              63
+            ],
+            [
+              44,
+              54,
+              64
+            ],
+            [
+              51,
+              60,
+              61,
+              62,
+              69,
+              70,
+              71
+            ],
+            [
+              56,
+              57,
+              58,
+              59,
+              65,
+              66,
+              67,
+              68
+            ],
+            [
+              72,
+              80
+            ],
+            [
+              73,
+              74,
+              75,
+              76,
+              81,
+              82,
+              83,
+              84
+            ],
+            [
+              77,
+              78,
+              79
+            ],
+            [
+              85,
+              86
+            ],
+            [
+              87,
+              88
+            ]
+          ],
+          "centers": 21,
+          "linkage_merges": 88,
+          "fit_ms": 2.8486890005297028,
+          "select_and_transfer_ms": 5.973423999421357,
+          "query_fg_rows": 33,
+          "query_fg_occupancy": [
+            0,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            14,
+            0
+          ],
+          "auxiliary": 0.7208361029624939,
+          "primary_gradient_norm": 1.1970162391662598,
+          "auxiliary_gradient_norm": 11.118461608886719,
+          "coefficient": 0.016149035918011086,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.9649842569997418
+        },
+        {
+          "episode": 68,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.03576945886015892,
+          "support_fg_rows": 70,
+          "members": [
+            2,
+            2,
+            7,
+            3,
+            4,
+            4,
+            2,
+            3,
+            8,
+            6,
+            3,
+            6,
+            5,
+            2,
+            6,
+            2,
+            4
+          ],
+          "groups_before_filter": 18,
+          "unsupported_rows": 1,
+          "member_indices": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              4,
+              9,
+              10,
+              11,
+              20,
+              30,
+              31
+            ],
+            [
+              5,
+              6,
+              7
+            ],
+            [
+              8,
+              19,
+              29,
+              38
+            ],
+            [
+              12,
+              13,
+              24,
+              33
+            ],
+            [
+              14,
+              35
+            ],
+            [
+              15,
+              16,
+              17
+            ],
+            [
+              21,
+              22,
+              23,
+              32,
+              40,
+              41,
+              42,
+              49
+            ],
+            [
+              25,
+              26,
+              34,
+              36,
+              44,
+              45
+            ],
+            [
+              27,
+              28,
+              37
+            ],
+            [
+              39,
+              47,
+              48,
+              55,
+              56,
+              57
+            ],
+            [
+              43,
+              50,
+              51,
+              58,
+              59
+            ],
+            [
+              46,
+              53
+            ],
+            [
+              52,
+              54,
+              60,
+              61,
+              65,
+              66
+            ],
+            [
+              62,
+              67
+            ],
+            [
+              63,
+              64,
+              68,
+              69
+            ]
+          ],
+          "centers": 17,
+          "linkage_merges": 69,
+          "fit_ms": 2.485553000042273,
+          "select_and_transfer_ms": 2.5176919998557423,
+          "query_fg_rows": 156,
+          "query_fg_occupancy": [
+            14,
+            26,
+            22,
+            0,
+            3,
+            18,
+            7,
+            22,
+            0,
+            1,
+            9,
+            9,
+            7,
+            0,
+            10,
+            2,
+            6
+          ],
+          "auxiliary": 0.2866431176662445,
+          "primary_gradient_norm": 1.4911956787109375,
+          "auxiliary_gradient_norm": 3.378586530685425,
+          "coefficient": 0.06620500904005619,
+          "weighted_gradient_ratio": 0.15000000000000002,
+          "step_seconds": 3.0617401729996345
+        },
+        {
+          "episode": 72,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.014328844845294952,
+          "support_fg_rows": 5,
+          "members": [
+            2,
+            2
+          ],
+          "groups_before_filter": 3,
+          "unsupported_rows": 1,
+          "member_indices": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "centers": 2,
+          "linkage_merges": 4,
+          "fit_ms": 2.5981559992942493,
+          "select_and_transfer_ms": 5.892636000680795,
+          "query_fg_rows": 49,
+          "query_fg_occupancy": [
+            8,
+            41
+          ],
+          "auxiliary": 0.7006084322929382,
+          "primary_gradient_norm": 0.5001420974731445,
+          "auxiliary_gradient_norm": 8.007792472839355,
+          "coefficient": 0.009368538817086885,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 3.1450704230001065
+        },
+        {
+          "episode": 74,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01780685782432556,
+          "support_fg_rows": 153,
+          "members": [
+            4,
+            7,
+            4,
+            14,
+            2,
+            4,
+            6,
+            6,
+            6,
+            5,
+            8,
+            4,
+            6,
+            9,
+            10,
+            6,
+            6,
+            4,
+            5,
+            2,
+            2,
+            3,
+            4,
+            10,
+            7,
+            4,
+            2,
+            3
+          ],
+          "groups_before_filter": 28,
+          "unsupported_rows": 0,
+          "member_indices": [
+            [
+              0,
+              1,
+              7,
+              22
+            ],
+            [
+              2,
+              12,
+              13,
+              14,
+              15,
+              29,
+              30
+            ],
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              8,
+              9,
+              23,
+              24,
+              25,
+              26,
+              40,
+              41,
+              42,
+              43,
+              57,
+              58,
+              59,
+              60
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              16,
+              17,
+              31,
+              32
+            ],
+            [
+              18,
+              19,
+              33,
+              34,
+              52,
+              53
+            ],
+            [
+              20,
+              21,
+              35,
+              36,
+              37,
+              38
+            ],
+            [
+              27,
+              28,
+              44,
+              45,
+              61,
+              62
+            ],
+            [
+              39,
+              56,
+              74,
+              91,
+              108
+            ],
+            [
+              46,
+              47,
+              48,
+              49,
+              63,
+              64,
+              65,
+              66
+            ],
+            [
+              50,
+              51,
+              67,
+              68
+            ],
+            [
+              54,
+              55,
+              71,
+              72,
+              73,
+              90
+            ],
+            [
+              69,
+              70,
+              86,
+              87,
+              88,
+              89,
+              103,
+              104,
+              105
+            ],
+            [
+              75,
+              76,
+              92,
+              93,
+              109,
+              110,
+              111,
+              122,
+              123,
+              124
+            ],
+            [
+              77,
+              78,
+              79,
+              94,
+              95,
+              112
+            ],
+            [
+              80,
+              81,
+              96,
+              97,
+              113,
+              114
+            ],
+            [
+              82,
+              83,
+              98,
+              99
+            ],
+            [
+              84,
+              85,
+              100,
+              101,
+              102
+            ],
+            [
+              106,
+              107
+            ],
+            [
+              115,
+              116
+            ],
+            [
+              117,
+              118,
+              141
+            ],
+            [
+              119,
+              120,
+              121,
+              132
+            ],
+            [
+              125,
+              126,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              142,
+              143
+            ],
+            [
+              127,
+              128,
+              140,
+              144,
+              145,
+              146,
+              147
+            ],
+            [
+              129,
+              130,
+              131,
+              148
+            ],
+            [
+              133,
+              149
+            ],
+            [
+              150,
+              151,
+              152
+            ]
+          ],
+          "centers": 28,
+          "linkage_merges": 152,
+          "fit_ms": 2.613374000247859,
+          "select_and_transfer_ms": 2.6956270003211102,
+          "query_fg_rows": 17,
+          "query_fg_occupancy": [
+            0,
+            0,
+            2,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1,
+            6,
+            2,
+            0,
+            0
+          ],
+          "auxiliary": 0.4020911753177643,
+          "primary_gradient_norm": 1.019195318222046,
+          "auxiliary_gradient_norm": 6.873042583465576,
+          "coefficient": 0.02224332177150879,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.8697439159996065
+        },
+        {
+          "episode": 76,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.037266768515110016,
+          "support_fg_rows": 59,
+          "members": [
+            2,
+            3,
+            3,
+            4,
+            6,
+            2,
+            6,
+            2,
+            2,
+            3,
+            6,
+            4,
+            7,
+            3,
+            2
+          ],
+          "groups_before_filter": 19,
+          "unsupported_rows": 4,
+          "member_indices": [
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              5,
+              8
+            ],
+            [
+              3,
+              6,
+              9
+            ],
+            [
+              10,
+              14,
+              15,
+              19
+            ],
+            [
+              11,
+              16,
+              21,
+              22,
+              28,
+              29
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              18,
+              23,
+              24,
+              30,
+              31,
+              38
+            ],
+            [
+              20,
+              27
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              32,
+              39,
+              40
+            ],
+            [
+              33,
+              34,
+              41,
+              42,
+              47,
+              48
+            ],
+            [
+              35,
+              36,
+              37,
+              43
+            ],
+            [
+              44,
+              49,
+              50,
+              51,
+              54,
+              55,
+              56
+            ],
+            [
+              45,
+              46,
+              52
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "centers": 15,
+          "linkage_merges": 58,
+          "fit_ms": 3.3627909997449024,
+          "select_and_transfer_ms": 2.9280560002007405,
+          "query_fg_rows": 43,
+          "query_fg_occupancy": [
+            10,
+            0,
+            14,
+            3,
+            0,
+            0,
+            8,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "auxiliary": 0.7360554337501526,
+          "primary_gradient_norm": 1.3066742420196533,
+          "auxiliary_gradient_norm": 8.227282524108887,
+          "coefficient": 0.02382331416583719,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.7920037570002023
+        },
+        {
+          "episode": 80,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.020518824458122253,
+          "support_fg_rows": 161,
+          "members": [
+            3,
+            5,
+            3,
+            3,
+            5,
+            6,
+            7,
+            2,
+            3,
+            2,
+            4,
+            2,
+            7,
+            5,
+            5,
+            4,
+            10,
+            6,
+            6,
+            4,
+            5,
+            10,
+            4,
+            5,
+            2,
+            4,
+            2,
+            3,
+            12,
+            7,
+            3,
+            2,
+            6,
+            2
+          ],
+          "groups_before_filter": 36,
+          "unsupported_rows": 2,
+          "member_indices": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              16,
+              17
+            ],
+            [
+              7,
+              8,
+              9
+            ],
+            [
+              10,
+              11,
+              24
+            ],
+            [
+              12,
+              13,
+              25,
+              26,
+              27
+            ],
+            [
+              14,
+              15,
+              28,
+              29,
+              42,
+              43
+            ],
+            [
+              18,
+              19,
+              20,
+              45,
+              46,
+              47,
+              48
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              30,
+              31,
+              32
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              35,
+              36,
+              49,
+              50
+            ],
+            [
+              37,
+              52
+            ],
+            [
+              38,
+              39,
+              53,
+              54,
+              69,
+              86,
+              103
+            ],
+            [
+              40,
+              41,
+              56,
+              57,
+              73
+            ],
+            [
+              44,
+              60,
+              61,
+              76,
+              77
+            ],
+            [
+              51,
+              67,
+              83,
+              84
+            ],
+            [
+              55,
+              70,
+              71,
+              72,
+              87,
+              88,
+              89,
+              104,
+              105,
+              106
+            ],
+            [
+              58,
+              59,
+              74,
+              75,
+              90,
+              107
+            ],
+            [
+              62,
+              63,
+              64,
+              78,
+              79,
+              80
+            ],
+            [
+              65,
+              66,
+              81,
+              82
+            ],
+            [
+              68,
+              85,
+              102,
+              120,
+              133
+            ],
+            [
+              91,
+              92,
+              108,
+              109,
+              126,
+              127,
+              128,
+              139,
+              140,
+              141
+            ],
+            [
+              93,
+              94,
+              110,
+              111
+            ],
+            [
+              95,
+              96,
+              112,
+              113,
+              130
+            ],
+            [
+              97,
+              98
+            ],
+            [
+              99,
+              100,
+              101,
+              116
+            ],
+            [
+              114,
+              115
+            ],
+            [
+              117,
+              118,
+              119
+            ],
+            [
+              121,
+              122,
+              123,
+              134,
+              135,
+              136,
+              143,
+              144,
+              145,
+              152,
+              153,
+              154
+            ],
+            [
+              124,
+              125,
+              137,
+              138,
+              146,
+              147,
+              155
+            ],
+            [
+              129,
+              142,
+              151
+            ],
+            [
+              131,
+              132
+            ],
+            [
+              148,
+              149,
+              150,
+              156,
+              157,
+              158
+            ],
+            [
+              159,
+              160
+            ]
+          ],
+          "centers": 34,
+          "linkage_merges": 160,
+          "fit_ms": 3.2460669999636593,
+          "select_and_transfer_ms": 3.51225800022803,
+          "query_fg_rows": 33,
+          "query_fg_occupancy": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            19,
+            0,
+            0,
+            0
+          ],
+          "auxiliary": 0.7498875260353088,
+          "primary_gradient_norm": 1.121275782585144,
+          "auxiliary_gradient_norm": 11.376361846923828,
+          "coefficient": 0.014784284259844512,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.863472271000319
+        },
+        {
+          "episode": 82,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.011580436490476131,
+          "support_fg_rows": 29,
+          "members": [
+            3,
+            2,
+            2,
+            4,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3
+          ],
+          "groups_before_filter": 13,
+          "unsupported_rows": 3,
+          "member_indices": [
+            [
+              2,
+              3,
+              10
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              9,
+              14,
+              15
+            ],
+            [
+              11,
+              12,
+              13
+            ],
+            [
+              16,
+              22,
+              23
+            ],
+            [
+              17,
+              28
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              25,
+              26,
+              27
+            ]
+          ],
+          "centers": 10,
+          "linkage_merges": 28,
+          "fit_ms": 23.114022000299883,
+          "select_and_transfer_ms": 8.565590999751294,
+          "query_fg_rows": 21,
+          "query_fg_occupancy": [
+            0,
+            2,
+            0,
+            0,
+            1,
+            4,
+            11,
+            0,
+            0,
+            3
+          ],
+          "auxiliary": 0.6990330219268799,
+          "primary_gradient_norm": 0.3856792747974396,
+          "auxiliary_gradient_norm": 9.275796890258789,
+          "coefficient": 0.006236864811083838,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.790209860999312
+        },
+        {
+          "episode": 83,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.010480612516403198,
+          "support_fg_rows": 9,
+          "members": [
+            2,
+            2,
+            3,
+            2
+          ],
+          "groups_before_filter": 4,
+          "unsupported_rows": 0,
+          "member_indices": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "centers": 4,
+          "linkage_merges": 8,
+          "fit_ms": 6.669966000117711,
+          "select_and_transfer_ms": 5.253766000350879,
+          "query_fg_rows": 42,
+          "query_fg_occupancy": [
+            0,
+            25,
+            5,
+            12
+          ],
+          "auxiliary": 0.7933144569396973,
+          "primary_gradient_norm": 0.4531748592853546,
+          "auxiliary_gradient_norm": 8.316951751708984,
+          "coefficient": 0.008173214288376182,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.921705612000551
+        },
+        {
+          "episode": 88,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01771445944905281,
+          "support_fg_rows": 65,
+          "members": [
+            2,
+            2,
+            3,
+            2,
+            2,
+            3,
+            3,
+            2,
+            3,
+            4,
+            2,
+            3,
+            3,
+            7,
+            2,
+            2,
+            2,
+            4,
+            2,
+            2,
+            3,
+            2
+          ],
+          "groups_before_filter": 27,
+          "unsupported_rows": 5,
+          "member_indices": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              7,
+              13,
+              22
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              10,
+              17
+            ],
+            [
+              11,
+              18,
+              29
+            ],
+            [
+              14,
+              23,
+              24
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              19,
+              20,
+              21
+            ],
+            [
+              25,
+              26,
+              27,
+              37
+            ],
+            [
+              28,
+              40
+            ],
+            [
+              30,
+              31,
+              32
+            ],
+            [
+              33,
+              34,
+              35
+            ],
+            [
+              36,
+              45,
+              46,
+              47,
+              53,
+              54,
+              55
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              48,
+              49,
+              56,
+              57
+            ],
+            [
+              50,
+              58
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              59,
+              60,
+              61
+            ],
+            [
+              62,
+              63
+            ]
+          ],
+          "centers": 22,
+          "linkage_merges": 64,
+          "fit_ms": 1.801864000299247,
+          "select_and_transfer_ms": 3.8395529991248623,
+          "query_fg_rows": 43,
+          "query_fg_occupancy": [
+            5,
+            3,
+            0,
+            5,
+            0,
+            9,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0,
+            2
+          ],
+          "auxiliary": 0.37734320759773254,
+          "primary_gradient_norm": 0.7688413262367249,
+          "auxiliary_gradient_norm": 7.129217624664307,
+          "coefficient": 0.016176557514042653,
+          "weighted_gradient_ratio": 0.14999999999999997,
+          "step_seconds": 2.941083957999581
+        },
+        {
+          "episode": 90,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006849443539977074,
+          "support_fg_rows": 15,
+          "members": [
+            2,
+            3,
+            2,
+            2,
+            2
+          ],
+          "groups_before_filter": 9,
+          "unsupported_rows": 4,
+          "member_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "centers": 5,
+          "linkage_merges": 14,
+          "fit_ms": 1.315094999881694,
+          "select_and_transfer_ms": 2.5784439994822606,
+          "query_fg_rows": 33,
+          "query_fg_occupancy": [
+            0,
+            19,
+            0,
+            13,
+            1
+          ],
+          "auxiliary": 0.5522518754005432,
+          "primary_gradient_norm": 0.3670423626899719,
+          "auxiliary_gradient_norm": 9.946172714233398,
+          "coefficient": 0.00553543116385942,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 3.108473023999977
+        },
+        {
+          "episode": 91,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.005679680034518242,
+          "support_fg_rows": 23,
+          "members": [
+            3,
+            2,
+            6,
+            4,
+            3
+          ],
+          "groups_before_filter": 10,
+          "unsupported_rows": 5,
+          "member_indices": [
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              7,
+              8,
+              9,
+              11,
+              12,
+              13
+            ],
+            [
+              16,
+              17,
+              18,
+              19
+            ],
+            [
+              20,
+              21,
+              22
+            ]
+          ],
+          "centers": 5,
+          "linkage_merges": 22,
+          "fit_ms": 3.278358999523334,
+          "select_and_transfer_ms": 2.695832999961567,
+          "query_fg_rows": 6,
+          "query_fg_occupancy": [
+            0,
+            1,
+            0,
+            1,
+            4
+          ],
+          "auxiliary": 0.6393211483955383,
+          "primary_gradient_norm": 0.2703350782394409,
+          "auxiliary_gradient_norm": 13.443126678466797,
+          "coefficient": 0.0030164308278720275,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 3.019604755999353
+        },
+        {
+          "episode": 95,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.006356445606797934,
+          "support_fg_rows": 26,
+          "members": [
+            2,
+            3,
+            3,
+            3,
+            2,
+            5,
+            2,
+            4
+          ],
+          "groups_before_filter": 10,
+          "unsupported_rows": 2,
+          "member_indices": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              5,
+              10
+            ],
+            [
+              2,
+              6,
+              7
+            ],
+            [
+              4,
+              8,
+              9
+            ],
+            [
+              11,
+              17
+            ],
+            [
+              12,
+              13,
+              14,
+              18,
+              19
+            ],
+            [
+              20,
+              23
+            ],
+            [
+              21,
+              22,
+              24,
+              25
+            ]
+          ],
+          "centers": 8,
+          "linkage_merges": 25,
+          "fit_ms": 8.4279949996926,
+          "select_and_transfer_ms": 14.913463000084448,
+          "query_fg_rows": 4,
+          "query_fg_occupancy": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "auxiliary": 0.375593364238739,
+          "primary_gradient_norm": 0.22284483909606934,
+          "auxiliary_gradient_norm": 9.311251640319824,
+          "coefficient": 0.003589928309923998,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.866538397000113
+        },
+        {
+          "episode": 96,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.008867241442203522,
+          "support_fg_rows": 43,
+          "members": [
+            4,
+            3,
+            2,
+            5,
+            2,
+            2,
+            2,
+            4,
+            4,
+            2,
+            2,
+            2,
+            2
+          ],
+          "groups_before_filter": 20,
+          "unsupported_rows": 7,
+          "member_indices": [
+            [
+              1,
+              2,
+              4,
+              5
+            ],
+            [
+              3,
+              6,
+              9
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              10,
+              12,
+              19,
+              20
+            ],
+            [
+              13,
+              22
+            ],
+            [
+              14,
+              23
+            ],
+            [
+              15,
+              24
+            ],
+            [
+              17,
+              18,
+              27,
+              28
+            ],
+            [
+              29,
+              30,
+              36,
+              37
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              39,
+              40
+            ],
+            [
+              41,
+              42
+            ]
+          ],
+          "centers": 13,
+          "linkage_merges": 42,
+          "fit_ms": 1.6962970003078226,
+          "select_and_transfer_ms": 1.9035089999306365,
+          "query_fg_rows": 38,
+          "query_fg_occupancy": [
+            2,
+            0,
+            0,
+            7,
+            0,
+            3,
+            1,
+            0,
+            11,
+            3,
+            3,
+            2,
+            6
+          ],
+          "auxiliary": 0.3929935395717621,
+          "primary_gradient_norm": 0.25430968403816223,
+          "auxiliary_gradient_norm": 6.573192596435547,
+          "coefficient": 0.005803337122117806,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.793868938999367
+        },
+        {
+          "episode": 97,
+          "optimizer_step": true,
+          "lr": 0.00095,
+          "ce_per_class": 0.01112557202577591,
+          "support_fg_rows": 12,
+          "members": [
+            3,
+            2,
+            2,
+            3,
+            2
+          ],
+          "groups_before_filter": 5,
+          "unsupported_rows": 0,
+          "member_indices": [
+            [
+              0,
+              3,
+              6
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              7,
+              9,
+              11
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "centers": 5,
+          "linkage_merges": 11,
+          "fit_ms": 1.7067729995687841,
+          "select_and_transfer_ms": 1.9581369997467846,
+          "query_fg_rows": 27,
+          "query_fg_occupancy": [
+            8,
+            0,
+            3,
+            0,
+            16
+          ],
+          "auxiliary": 0.654473066329956,
+          "primary_gradient_norm": 0.8044092655181885,
+          "auxiliary_gradient_norm": 8.059011459350586,
+          "coefficient": 0.014972232070439498,
+          "weighted_gradient_ratio": 0.15,
+          "step_seconds": 2.247444195000753
+        }
+      ],
+      "completed": true,
+      "after": [
+        {
+          "episode": 0,
+          "ce_per_class": 0.028157256543636322,
+          "tp": 1760,
+          "fn": 191,
+          "fp": 1636,
+          "slice_dice": 0.6583130727510754
+        },
+        {
+          "episode": 2,
+          "ce_per_class": 0.046288665384054184,
+          "tp": 4420,
+          "fn": 1982,
+          "fp": 836,
+          "slice_dice": 0.7582775776290959
+        },
+        {
+          "episode": 52,
+          "ce_per_class": 0.020002776756882668,
+          "tp": 1517,
+          "fn": 215,
+          "fp": 813,
+          "slice_dice": 0.7469226981782373
+        },
+        {
+          "episode": 64,
+          "ce_per_class": 0.0071366336196660995,
+          "tp": 1291,
+          "fn": 28,
+          "fp": 277,
+          "slice_dice": 0.8943540006927606
+        },
+        {
+          "episode": 70,
+          "ce_per_class": 0.004063786938786507,
+          "tp": 848,
+          "fn": 209,
+          "fp": 3,
+          "slice_dice": 0.8888888888888888
+        },
+        {
+          "episode": 79,
+          "ce_per_class": 0.03014247864484787,
+          "tp": 2923,
+          "fn": 647,
+          "fp": 217,
+          "slice_dice": 0.8712369597615499
+        },
+        {
+          "episode": 107,
+          "ce_per_class": 0.006044183392077684,
+          "tp": 614,
+          "fn": 130,
+          "fp": 130,
+          "slice_dice": 0.8252688172043011
+        },
+        {
+          "episode": 112,
+          "ce_per_class": 0.03934125229716301,
+          "tp": 2554,
+          "fn": 2107,
+          "fp": 24,
+          "slice_dice": 0.7056223235253488
+        },
+        {
+          "episode": 115,
+          "ce_per_class": 0.05954013019800186,
+          "tp": 4941,
+          "fn": 2232,
+          "fp": 1385,
+          "slice_dice": 0.7320542262389806
+        },
+        {
+          "episode": 143,
+          "ce_per_class": 0.01125572994351387,
+          "tp": 2509,
+          "fn": 127,
+          "fp": 386,
+          "slice_dice": 0.907250045199783
+        },
+        {
+          "episode": 149,
+          "ce_per_class": 0.011594139039516449,
+          "tp": 236,
+          "fn": 341,
+          "fp": 193,
+          "slice_dice": 0.4691848906560636
+        },
+        {
+          "episode": 327,
+          "ce_per_class": 0.0048775034956634045,
+          "tp": 1304,
+          "fn": 232,
+          "fp": 54,
+          "slice_dice": 0.9011748445058743
+        }
+      ],
+      "terminal_model_sha256": "386c2798f00cdf0716956fc66ceab9b3054e40840f0d80d3a1d6c2ba63d33df6"
+    }
+  },
+  "held_out": false,
+  "radius": 0.1,
+  "updates_per_arm": 40,
+  "sources": {
+    "equation_pmcr/__init__.py": "35c069b49845ff9e3a7dd5a8ba80e5dd7a31ec4274bd99e2cecfe251e17db9e5",
+    "equation_pmcr/cli.py": "174864edd2dcb5047e5e3def6329073ef2b9ef0d1e8e40354c3b72a3e5236624",
+    "equation_pmcr/crr.py": "f4ecc42b12e3d5b8aa7835063cfb3e479671ae51661bbd1b35a938f36d72203f",
+    "equation_pmcr/data_upstream.py": "14832a40f154a8031ee45c03b29a729f98747bc110fbe5679ed8551e27215bd8",
+    "equation_pmcr/episodes.py": "937230451c2d3e5e3c26268e84b5e7803276dbc15efa3fae6d1fe62bff7bf686",
+    "equation_pmcr/evaluation_episodes.py": "6ab2b2ff9370adcd728395f98127c674a69472e20fb1ebc28eb713d446ba8f66",
+    "equation_pmcr/factory.py": "67f1e166012a37858b04399b7651cdca6611d4c3770f5d6f6e997840cb1167f5",
+    "equation_pmcr/losses.py": "f9547210f53b6093dc43d6a5a8106df0ea4733f88f6c8bb6e08f72a33eda3842",
+    "equation_pmcr/model.py": "48f2f1c2bcb5061c1c16252ad7a5a5ff498de872484dd7ea510b2f9b770cd99e",
+    "equation_pmcr/pcm.py": "43fa53e9cc02d1e31ceb00b3ec240cc3fceaca4323e6dab1811b7fb84cc09c23",
+    "equation_pmcr/protocol.py": "96704dc6ee39ed5f9be7c4ed1f9e5c1a96ef130dde947a802c7deeadb20c36a2",
+    "equation_pmcr/registry.py": "6e4c274e2103a88c28050f4e1d0c3ed2951c094b807654ca9d72cddfb05cf4a1",
+    "equation_pmcr/runner.py": "8d44ab5349f43411231fdfcec05b04082a0a3ebc58ae0f7060c01cc95510fd0c",
+    "equation_pmcr/safety.py": "8ae8797ca955f1aaaa6c82e3df6061ba2f3baccbe6bb2d2e1e78c23f5ea61bcb",
+    "equation_pmcr/transport.py": "d1054a4022c307053fbc23acc655c86d2693da85ce305b7d06a3e94509fe7ac7",
+    "equation_pmcr/upstream.py": "af197414d7b0e10fc39c8cd48d1d25b38fa9a6ff56da0702bd7da9d88c8084db",
+    "experiments/adapted-pcm-v1/adapted_pcm_loss.py": "bf08f1930691fcfb2b7fe45fdcb7798f8669147cab4dcb7c33caa574d08eef85",
+    "experiments/frozen-prototype-probe-v1/cluster_objective.py": "9c51e329d02eb12c5d733bb045ca83452f56cb9bfef49c0ff9605952b6ea8b58",
+    "experiments/frozen-prototype-probe-v1/geometry.py": "257b13f5d116f76ecea0de8529d36aa0ce64110cfd7740c5a264fa10e0266544",
+    "experiments/frozen-prototype-probe-v1/probe.py": "7ae6bf56297d06c0b9b6deb4c2dd0a5e62ab1ebe3c4d68f4da51b98dd44b209d",
+    "experiments/paired-gt-v1/training.py": "5d429d9bb66f8a0ee367bd33e0175be7150de7a231edc6a3a03fbfb0a055f439",
+    "experiments/pcm-ambiguity-probes-v1/precision_policy.py": "81421392932a1bbf90347bf2bfa31ca0a42fbce36785188af32535db1d7a5ad8",
+    "upstream/ssl-alpnet/config_ssl_upload.py": "faeca72ba4943ae0aadda7f13c3b479fbd41f911a13086a13c2d538c1239d6c4",
+    "upstream/ssl-alpnet/dataloaders/GenericSuperDatasetv2.py": "d3c6fe2fea1d80690ae3fa4f0d2a8ccf1c1ca8d2cae4436668f319dd1b1bf699",
+    "upstream/ssl-alpnet/dataloaders/ManualAnnoDatasetv2.py": "78290e06f179bd6a22a98e85c580d47676bdab3e5dd813b9e30ed0a5c21f1b82",
+    "upstream/ssl-alpnet/dataloaders/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/dataloaders/augutils.py": "ec41150a76a64fa63e94a3f04ce382738f9974b51bd6dceeadd96af3cd49bc27",
+    "upstream/ssl-alpnet/dataloaders/common.py": "11e66a2882281c9dccf91d22e7a5087f1c62b10e7caf4fa07ca0f68f5834d4dc",
+    "upstream/ssl-alpnet/dataloaders/dataset_utils.py": "949571397513db582fa22f46a2e3555b7344fce739856e7c1c0e37472927ba55",
+    "upstream/ssl-alpnet/dataloaders/dev_customized_med.py": "09b2f7c7cb173f696eb37068c29a2bcf25e685b2b68592bafe49dcfc0f063c00",
+    "upstream/ssl-alpnet/dataloaders/image_transforms.py": "485dddca89eed732ab5489366f8cbf534f4829127548ef738fc2df5fc22558aa",
+    "upstream/ssl-alpnet/dataloaders/niftiio.py": "2503b0b7ff6abbb2e932a5b287446de7c93e2fe8e9f688ef62be42d254ad3c92",
+    "upstream/ssl-alpnet/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/models/alpmodule.py": "d4af49543cedc737aff74f95f4fcf4a4edde4c1fce543058a2c03ffc38f447ec",
+    "upstream/ssl-alpnet/models/backbone/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream/ssl-alpnet/models/backbone/torchvision_backbones.py": "59cd057a05493c9ab738ded68d74cea1cbe5b74d0c379bea4a5b478b7b36b882",
+    "upstream/ssl-alpnet/models/grid_proto_fewshot.py": "91617fab056a8d184843cf735bd240198ac2cc02865ae318895e168ebf3f5708",
+    "upstream/ssl-alpnet/training.py": "2d2df14d98a6f0d9eef1b92e0f96ed3dd4cc3bdc33ec3c5c6a837858089e318f",
+    "upstream/ssl-alpnet/util/__init__.py": "85ca049315a26d23050b2e233235aad2a2470e381606c0b7fcf630a772efab40",
+    "upstream/ssl-alpnet/util/metric.py": "c68ecc0169a2b3a403291db001c2515b2c3aa22729054b202e908d3f9a5e7ec9",
+    "upstream/ssl-alpnet/util/utils.py": "8ce41ea3f4211cdc8a01373b0df0e7256659d5e875379b46ae47f903cedca94f",
+    "upstream/ssl-alpnet/validation.py": "9ed9da52e8ccf1adf78838f7654c6533df7c76d143185274147d44df490dc987",
+    "experiments/nearest-centroid-aux-v1/one_step.py": "5d9591db8f053043bf6332180939cc307bd5b2a0cb19bd52775a4b9ae2f33282",
+    "experiments/nearest-centroid-aux-v1/objective.py": "59e22cc4241e17d6ccae8a68cd576847111791116215f840e23f62bf5b4d99f3",
+    "experiments/nearest-centroid-aux-v1/pilot.py": "4b3994bc491d90c270a00ae7b4a5842a7be1441ec2318b064aaa753172ee5a65",
+    "experiments/nearest-centroid-aux-v1/support_mix.py": "766a3fa72377f2a898062a8b6d8578d37e8a437ea8c5f1015533e07e7c6fc777",
+    "experiments/nearest-centroid-aux-v1/adaptive_probe.py": "7415ce864f5d6a8c93f02a2089faf31cd3ad70d5f040054a393725049c728065",
+    "experiments/nearest-centroid-aux-v1/adaptive_centers.py": "99059c88cac9523ede1855dda8ca56da7896e0471b5bad42077b5ff41b8793b7",
+    "experiments/nearest-centroid-aux-v1/gradient_scale_pilot.py": "4deb6eb2bdb115be12e398b1f2fedff8eb950c4e2017d9cd7c95fa661cafb780",
+    "experiments/nearest-centroid-aux-v1/foreground_control.py": "dd33dc9b076c09e07fb4d22c88b0f95062d6453467fb9f2376f15ddd01068727"
+  },
+  "source_digest": "0620617f887d0fa1381041af580b3f08fb76465089cb9f9b6b4c93711b818ce3",
+  "checkpoint_sha256": "8adb3157b79e8b46795511af0b1fbf4520c3d16e4510b27da036f416eb456096",
+  "manifest_sha256": "cd10d4817c664a9dd840f08cbfb86011b3fc277885523d1e7fde20852842ab3c",
+  "protocol_sha256": "4ca3606051d5baa5dd2b973c1028c10b17cc42413d9da15afdfeccd768706785",
+  "auxiliary_scale_policy": "per_update_primary_parameter_gradient_norm",
+  "target_auxiliary_gradient_ratio": 0.15,
+  "updates": [
+    {
+      "index": 5,
+      "sha256": "fc9d5f05a945d10733344551fafc622fc195e5711dbdc466d49a247c7bdd1b08",
+      "class_id": 1,
+      "support_patient": "34",
+      "query_patient": "31"
+    },
+    {
+      "index": 6,
+      "sha256": "07687cfa32aa4566181d884e45fbd32eefdd216c0e448c9598e77083bdb23a84",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "13"
+    },
+    {
+      "index": 9,
+      "sha256": "a86a1c1d9a67e79377b30cc57cd11701f5c100f97a1964a94c199b27fa4c3731",
+      "class_id": 3,
+      "support_patient": "15",
+      "query_patient": "22"
+    },
+    {
+      "index": 11,
+      "sha256": "b2f085d780680061789e2c5d5d9b204f2d873e826dd8692d6a7e5bde68dadb27",
+      "class_id": 3,
+      "support_patient": "39",
+      "query_patient": "36"
+    },
+    {
+      "index": 12,
+      "sha256": "7bc89e526786066b2e16efd869128e8d31673ebad87b48cdc0d5987e9f0f3129",
+      "class_id": 4,
+      "support_patient": "34",
+      "query_patient": "36"
+    },
+    {
+      "index": 13,
+      "sha256": "4267ac1a3ab2132931762d7fa610162f8c3411b3df55cf90e0013b6ec05eb4ec",
+      "class_id": 1,
+      "support_patient": "36",
+      "query_patient": "15"
+    },
+    {
+      "index": 15,
+      "sha256": "78e06c911f104ab580cf7ad9def0a945b48dfe7740445bd272ae525ef7061a91",
+      "class_id": 3,
+      "support_patient": "10",
+      "query_patient": "33"
+    },
+    {
+      "index": 19,
+      "sha256": "f322c5fbd1fd93579abda88bdbd742543e7bff1acd4868d07679e74e6a4b1457",
+      "class_id": 3,
+      "support_patient": "38",
+      "query_patient": "33"
+    },
+    {
+      "index": 20,
+      "sha256": "658d6b7e210e161ce74da9b637b0acc964fc3dd0e11f19932520c38436d2549a",
+      "class_id": 3,
+      "support_patient": "31",
+      "query_patient": "13"
+    },
+    {
+      "index": 23,
+      "sha256": "bd4fd64133e91f5e332a818999417fd830bf2f05cc83e10844820316b85c8a0e",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "15"
+    },
+    {
+      "index": 25,
+      "sha256": "38f5dea63b3c59710377c5f1f18001ae3a3fd59132a55fcf548f81fbc36a9681",
+      "class_id": 4,
+      "support_patient": "33",
+      "query_patient": "39"
+    },
+    {
+      "index": 26,
+      "sha256": "d0c5e5548b7cfaccb2cf2b64bf7c7cd3870ef756c6c70a7f38947191e8e79863",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "38"
+    },
+    {
+      "index": 30,
+      "sha256": "cd383ffd162f554d58ec48388bb9e79b2966c2636d62c1de4200e54c7536ad62",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "31"
+    },
+    {
+      "index": 31,
+      "sha256": "2d53b37f3f49529c71b4b53851b972cfa5d747ca6bda94a45fc2da5dac2e9aeb",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "10"
+    },
+    {
+      "index": 37,
+      "sha256": "3d3173b3d8f6e484ffc85cfa8781dd4db91075a866408b3bc17c77ba1552b318",
+      "class_id": 4,
+      "support_patient": "36",
+      "query_patient": "22"
+    },
+    {
+      "index": 38,
+      "sha256": "47e34ac4785f317fa6eb474183737079fc551f50b004ec1f5c9e6bc9adf38eae",
+      "class_id": 4,
+      "support_patient": "15",
+      "query_patient": "34"
+    },
+    {
+      "index": 40,
+      "sha256": "5e55f7ff609de34a746561a641384476c1da182ab03f3ab25be16e26ea219b57",
+      "class_id": 1,
+      "support_patient": "22",
+      "query_patient": "33"
+    },
+    {
+      "index": 46,
+      "sha256": "17b3639e1364022171e976376cdf4f26d2e0bd9d9217c91114206e91fb06f97e",
+      "class_id": 1,
+      "support_patient": "33",
+      "query_patient": "20"
+    },
+    {
+      "index": 47,
+      "sha256": "999f13d35507ae44f4056b567c6166b18b6bb48ebaa8e7e4a683cbd244761b2e",
+      "class_id": 1,
+      "support_patient": "20",
+      "query_patient": "34"
+    },
+    {
+      "index": 48,
+      "sha256": "063163fe73989d839bf8b1a881dfe0e48a4a5d7b3b877c6c1f36a1b3fa6b1cab",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "10"
+    },
+    {
+      "index": 55,
+      "sha256": "5225c443d58135094901de8731c994c444cde30422014b3078b8123ecb4039e8",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "39"
+    },
+    {
+      "index": 56,
+      "sha256": "3be77005a174f9d38d3db2d65ccfe930f75e8ba6f3aa0f53006c748f7985c6cf",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "22"
+    },
+    {
+      "index": 57,
+      "sha256": "c3a658bb91fdfe3d630bea8d1ce4d392be21517680ea85a9553f1342e41f4f4e",
+      "class_id": 3,
+      "support_patient": "13",
+      "query_patient": "31"
+    },
+    {
+      "index": 61,
+      "sha256": "1fe351eeefd1d9943cc292651b7ab3a64b65d94ee920adddf10434d0ad9a2740",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "34"
+    },
+    {
+      "index": 62,
+      "sha256": "f077cc91ad46959606e509701d3bd9a0a790494bf2c6ce6944958e1d402c09b5",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "34"
+    },
+    {
+      "index": 65,
+      "sha256": "6c3ef68061e359a2f183848a6175c6cf2cb42ef5825e8d931ce2905ad610c11e",
+      "class_id": 3,
+      "support_patient": "15",
+      "query_patient": "31"
+    },
+    {
+      "index": 67,
+      "sha256": "c798717dd4e692325807f9ce095e76e40f5fc44ec7bc92d454fb4648466bb9f8",
+      "class_id": 1,
+      "support_patient": "15",
+      "query_patient": "34"
+    },
+    {
+      "index": 68,
+      "sha256": "a9fe019aa2d6fc19089f5e8879818be59bf1b0f3a8b478f407b2e66a0a412194",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "38"
+    },
+    {
+      "index": 72,
+      "sha256": "58e22eb8ebe728d47a3ce4b88d6132b5dcaf4981751032d77b2ec6a7807ca833",
+      "class_id": 4,
+      "support_patient": "22",
+      "query_patient": "20"
+    },
+    {
+      "index": 74,
+      "sha256": "4f3a557cf8292ee979ce93c75438bb773fe85af2cb5fce5e2c1e0e97c981e016",
+      "class_id": 1,
+      "support_patient": "34",
+      "query_patient": "39"
+    },
+    {
+      "index": 76,
+      "sha256": "06a711a29c133425c4eb3c642d41faabe97da3e69d9cfbacce843d1f929ba402",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "15"
+    },
+    {
+      "index": 80,
+      "sha256": "d0c78230b9de418a377faea65101ba1c70c09ebc7c86f92942e1e90a05fd5c46",
+      "class_id": 1,
+      "support_patient": "13",
+      "query_patient": "34"
+    },
+    {
+      "index": 82,
+      "sha256": "2254e865b62e0e7cb983a28c43942337d5499c8c67bfcec8336ec9294a2ce5c5",
+      "class_id": 4,
+      "support_patient": "13",
+      "query_patient": "15"
+    },
+    {
+      "index": 83,
+      "sha256": "b6237224e8ab90cd2d0d775820e2474592d92585699ff0b786ad0d520f20b1ad",
+      "class_id": 4,
+      "support_patient": "31",
+      "query_patient": "33"
+    },
+    {
+      "index": 88,
+      "sha256": "fb92d0a780868138f0fa398aa141a16f7a27c8cbff9a21e4c2ca0093c526ff35",
+      "class_id": 4,
+      "support_patient": "22",
+      "query_patient": "20"
+    },
+    {
+      "index": 90,
+      "sha256": "06572f311d6154c24f9d67df7dab14eb648e18331b60cb24d3b3d1b3f7dba074",
+      "class_id": 3,
+      "support_patient": "34",
+      "query_patient": "22"
+    },
+    {
+      "index": 91,
+      "sha256": "71c2ba9f818f3fed9c173f5958fd5fce65ed3a9763c07f8790ffcc3bd7fa328e",
+      "class_id": 4,
+      "support_patient": "33",
+      "query_patient": "22"
+    },
+    {
+      "index": 95,
+      "sha256": "33af065bf3e7f148d209eddcedc11a54ae33b545917c3131993c80481c110cd5",
+      "class_id": 4,
+      "support_patient": "20",
+      "query_patient": "13"
+    },
+    {
+      "index": 96,
+      "sha256": "ac3dae7f8b4d87ccc1336b25feef5b815346f501bd995d527cc0790689495643",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "22"
+    },
+    {
+      "index": 97,
+      "sha256": "95499b90b109094bb4ce60d48b910a41786c3b35c2041040b68be867c418698e",
+      "class_id": 4,
+      "support_patient": "39",
+      "query_patient": "33"
+    }
+  ],
+  "development": [
+    {
+      "index": 0,
+      "sha256": "e9d28ea4151cf0d773db21fa4f56160de5ef1a8d4ad0ce77fb29094b8ecb9073",
+      "class_id": 4,
+      "support_patient": "21",
+      "query_patient": "32"
+    },
+    {
+      "index": 2,
+      "sha256": "48ae60e1c2d459662feee34f74dfeff4dddc134c0d793f54da5db9f2e74b1a76",
+      "class_id": 1,
+      "support_patient": "19",
+      "query_patient": "21"
+    },
+    {
+      "index": 52,
+      "sha256": "6accb2765cb27e3810be52627506fc21e5d0232c5e8e1b84b384a7fd64f054d4",
+      "class_id": 4,
+      "support_patient": "19",
+      "query_patient": "37"
+    },
+    {
+      "index": 64,
+      "sha256": "f27b9acc57e15763da1c546c838827e84e8647d595cd3b91b78e8822ade98085",
+      "class_id": 3,
+      "support_patient": "19",
+      "query_patient": "21"
+    },
+    {
+      "index": 70,
+      "sha256": "ca667d2a421e372a8d1bf7cffbaf6aeb4ffdc6ed70015bc7fb4ff8067f516205",
+      "class_id": 3,
+      "support_patient": "37",
+      "query_patient": "19"
+    },
+    {
+      "index": 79,
+      "sha256": "be721e306c20450c3917b3ac10d49411cd18abd6b005cc56a501c763d5c6275b",
+      "class_id": 1,
+      "support_patient": "37",
+      "query_patient": "19"
+    },
+    {
+      "index": 107,
+      "sha256": "9b5ebf4c3d4e73fe535354b823501c134a27a6931889fc97c6719cf03a34226f",
+      "class_id": 3,
+      "support_patient": "37",
+      "query_patient": "21"
+    },
+    {
+      "index": 112,
+      "sha256": "bfa9b8e87966d09e3dd98c2d5930f92f22b66d501b4dd2c7a1b8a92742d35210",
+      "class_id": 1,
+      "support_patient": "19",
+      "query_patient": "37"
+    },
+    {
+      "index": 115,
+      "sha256": "cfc28ab1f4b0b437385e77660b61cf661781a321f325063e0a23a69e0790e44b",
+      "class_id": 1,
+      "support_patient": "21",
+      "query_patient": "37"
+    },
+    {
+      "index": 143,
+      "sha256": "650657251729c7917788d873d910a4a26dd16e793028dada526deaedacb36eb7",
+      "class_id": 4,
+      "support_patient": "37",
+      "query_patient": "32"
+    },
+    {
+      "index": 149,
+      "sha256": "3fb8b31171fed447bc962545b073fe68db4a065f03bc55af9af49378231f5128",
+      "class_id": 4,
+      "support_patient": "19",
+      "query_patient": "37"
+    },
+    {
+      "index": 327,
+      "sha256": "0dd9c6855ec0c5dd7916c8fcf0da64b4c69307d13843f0b7697423140e615704",
+      "class_id": 3,
+      "support_patient": "21",
+      "query_patient": "37"
+    }
+  ],
+  "before": [
+    {
+      "episode": 0,
+      "ce_per_class": 0.029591437429189682,
+      "tp": 1754,
+      "fn": 197,
+      "fp": 1733,
+      "slice_dice": 0.6450901066568592
+    },
+    {
+      "episode": 2,
+      "ce_per_class": 0.040383175015449524,
+      "tp": 4754,
+      "fn": 1648,
+      "fp": 802,
+      "slice_dice": 0.7951162401739421
+    },
+    {
+      "episode": 52,
+      "ce_per_class": 0.01950424164533615,
+      "tp": 1527,
+      "fn": 205,
+      "fp": 814,
+      "slice_dice": 0.7498158605450528
+    },
+    {
+      "episode": 64,
+      "ce_per_class": 0.007111750077456236,
+      "tp": 1300,
+      "fn": 19,
+      "fp": 288,
+      "slice_dice": 0.8943928448572411
+    },
+    {
+      "episode": 70,
+      "ce_per_class": 0.0045339735224843025,
+      "tp": 825,
+      "fn": 232,
+      "fp": 2,
+      "slice_dice": 0.8757961783439491
+    },
+    {
+      "episode": 79,
+      "ce_per_class": 0.032344184815883636,
+      "tp": 3022,
+      "fn": 548,
+      "fp": 555,
+      "slice_dice": 0.8456695116832237
+    },
+    {
+      "episode": 107,
+      "ce_per_class": 0.006121063604950905,
+      "tp": 499,
+      "fn": 245,
+      "fp": 39,
+      "slice_dice": 0.7784711388455539
+    },
+    {
+      "episode": 112,
+      "ce_per_class": 0.03035927191376686,
+      "tp": 2985,
+      "fn": 1676,
+      "fp": 22,
+      "slice_dice": 0.7785602503912363
+    },
+    {
+      "episode": 115,
+      "ce_per_class": 0.06436626613140106,
+      "tp": 4872,
+      "fn": 2301,
+      "fp": 1391,
+      "slice_dice": 0.7252158380470378
+    },
+    {
+      "episode": 143,
+      "ce_per_class": 0.013154149055480957,
+      "tp": 2549,
+      "fn": 87,
+      "fp": 542,
+      "slice_dice": 0.890169373144753
+    },
+    {
+      "episode": 149,
+      "ce_per_class": 0.013297028839588165,
+      "tp": 49,
+      "fn": 528,
+      "fp": 0,
+      "slice_dice": 0.15654952076677317
+    },
+    {
+      "episode": 327,
+      "ce_per_class": 0.004602680914103985,
+      "tp": 1341,
+      "fn": 195,
+      "fp": 65,
+      "slice_dice": 0.91162474507138
+    }
+  ],
+  "xpu_peak_allocated_bytes": 1561753600,
+  "xpu_peak_reserved_bytes": 1631584256,
+  "host_peak_rss_kib": 5508280
+}

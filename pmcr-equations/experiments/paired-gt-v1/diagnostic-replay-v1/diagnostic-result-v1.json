@@ -1,0 +1,1241 @@
+{
+  "attempts": 1,
+  "attention": {
+    "available": true,
+    "computation_device": "cpu",
+    "computed_after_forward": true,
+    "interpretation": "reconstructed from detached CPU copies of the captured projection outputs after the forward; not a live attention capture, and CPU/dtype differences may apply",
+    "saturation_epsilon": 1e-06,
+    "stages": {
+      "joint": {
+        "available": true,
+        "context": 32,
+        "count_exactly_one": 0,
+        "count_exactly_zero": 512,
+        "count_lower_saturated": 768,
+        "count_upper_saturated": 0,
+        "head_dim": 256,
+        "heads": 1,
+        "k_scale": {
+          "abs_max": 79.2682876586914,
+          "abs_mean": 12.618749119617714,
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 79.2682876586914,
+          "min": -71.8832015991211,
+          "numel": 8192,
+          "rms": 20.988720803019937
+        },
+        "lower_saturated_fraction": 0.75,
+        "q_scale": {
+          "abs_max": 85.9916763305664,
+          "abs_mean": 12.020424623039347,
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 85.9916763305664,
+          "min": -71.87274169921875,
+          "numel": 8192,
+          "rms": 20.172300081666545
+        },
+        "score_max": -0.4269990026950836,
+        "score_min": -1241.4200439453125,
+        "scores_device": "cpu",
+        "scores_dtype": "torch.float32",
+        "scores_shape": [
+          1,
+          32,
+          32
+        ],
+        "tokens": 32,
+        "upper_saturated_fraction": 0.0,
+        "v_scale": {
+          "abs_max": 82.14603424072266,
+          "abs_mean": 11.846231527850117,
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 82.14603424072266,
+          "min": -80.81122589111328,
+          "numel": 8192,
+          "rms": 19.938995858592115
+        },
+        "weights_count": 1024,
+        "weights_max": 0.3948431611061096,
+        "weights_min": 0.0
+      },
+      "query": {
+        "available": true,
+        "context": 1024,
+        "count_exactly_one": 0,
+        "count_exactly_zero": 0,
+        "count_lower_saturated": 0,
+        "count_upper_saturated": 0,
+        "head_dim": 256,
+        "heads": 1,
+        "k_scale": {
+          "abs_max": 0.9318516254425049,
+          "abs_mean": 0.11744978337051479,
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 0.7843580842018127,
+          "min": -0.9318516254425049,
+          "numel": 262144,
+          "rms": 0.15281023661341145
+        },
+        "lower_saturated_fraction": 0.0,
+        "q_scale": {
+          "abs_max": 10.964568138122559,
+          "abs_mean": 0.69864634624183,
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 10.964568138122559,
+          "min": -8.511053085327148,
+          "numel": 4096,
+          "rms": 1.1458449789226113
+        },
+        "score_max": 0.7174378037452698,
+        "score_min": -0.8664809465408325,
+        "scores_device": "cpu",
+        "scores_dtype": "torch.float32",
+        "scores_shape": [
+          1,
+          16,
+          1024
+        ],
+        "tokens": 16,
+        "upper_saturated_fraction": 0.0,
+        "v_scale": {
+          "abs_max": 0.8250205516815186,
+          "abs_mean": 0.11574172156636364,
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 0.7546018362045288,
+          "min": -0.8250205516815186,
+          "numel": 262144,
+          "rms": 0.15041851937020176
+        },
+        "weights_count": 16384,
+        "weights_max": 0.6720425486564636,
+        "weights_min": 0.295987069606781
+      },
+      "support": {
+        "available": true,
+        "context": 26,
+        "count_exactly_one": 0,
+        "count_exactly_zero": 0,
+        "count_lower_saturated": 0,
+        "count_upper_saturated": 0,
+        "head_dim": 256,
+        "heads": 1,
+        "k_scale": {
+          "abs_max": 0.6960079669952393,
+          "abs_mean": 0.14496914176749254,
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 0.6960079669952393,
+          "min": -0.6602987051010132,
+          "numel": 6656,
+          "rms": 0.18605056051785332
+        },
+        "lower_saturated_fraction": 0.0,
+        "q_scale": {
+          "abs_max": 3.240453004837036,
+          "abs_mean": 0.09928574757897593,
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 2.1906607151031494,
+          "min": -3.240453004837036,
+          "numel": 4096,
+          "rms": 0.2528715238599429
+        },
+        "score_max": 0.2172255665063858,
+        "score_min": -0.10263916105031967,
+        "scores_device": "cpu",
+        "scores_dtype": "torch.float32",
+        "scores_shape": [
+          1,
+          16,
+          26
+        ],
+        "tokens": 16,
+        "upper_saturated_fraction": 0.0,
+        "v_scale": {
+          "abs_max": 0.8507624268531799,
+          "abs_mean": 0.14423649244187756,
+          "dtype": "torch.float32",
+          "finite": true,
+          "max": 0.8361198902130127,
+          "min": -0.8507624268531799,
+          "numel": 6656,
+          "rms": 0.18816300288245888
+        },
+        "weights_count": 416,
+        "weights_max": 0.5540938377380371,
+        "weights_min": 0.47436273097991943
+      }
+    }
+  },
+  "backward_called": false,
+  "bank_update_called": false,
+  "checkpoint": {
+    "counts": {
+      "backwards": 25,
+      "bank_updates": 0,
+      "checkpoints_saved": 2,
+      "episodes_loaded": 26,
+      "forwards": 26,
+      "guard_checks": 104,
+      "losses": 25,
+      "optimizer_steps": 25,
+      "steps_completed": 25
+    },
+    "embedded_source_sha256": "7f23151e42ab1d02d68a920899028713a759dd421c763792038a7b6630c4b37e",
+    "failed_state_hashes": {
+      "author_state_sha256": "bb44bbfe0246042881bfcb1996e35f49f416a3fac54496da025ce78bf19a38e0",
+      "buffer_sha256": "4ae1e91e5083681215da88decc7201d525c70292be8d9d24217c658a954e0d9e",
+      "model_state_sha256": "46b3daed3ccaedf616e1dea61ae8a082e57b1f6b65c37b89e61b761fc1eed849",
+      "parameter_sha256": "01ab14c857a4c9fd402a3b868e321ea9d78a3c859d89ffd54a1e28de3646c6b1",
+      "pcm_head_sha256": "f2a9d205ed278fe9a8dcd8bee57c3427cdd2f5c396b0fa10b912cee9920b713c",
+      "pcm_state_sha256": "f2a9d205ed278fe9a8dcd8bee57c3427cdd2f5c396b0fa10b912cee9920b713c"
+    },
+    "file_bytes": 414917687,
+    "file_sha256": "60c646f55f46229a2d0c34da11c147305998f8f6c649c05629854aa3e945cfe9",
+    "initial_state": {
+      "author_state_sha256": "4fc9e9c0d85fa2333e65a7c320e760edf558a3f94cb5640b9c4fd9d214cff5f8",
+      "buffer_sha256": "1a9a489c4acd822b15a1e2625e6a68cf6f829c30066fc012932c77d99a724620",
+      "model_state_sha256": "202683750d50bdeb3c780ecec634f5d2778c2e6048f2fd16b9c0c2b49b715d5b",
+      "parameter_sha256": "bddf26a5718d9555370356bac5dec57577cd0654db6c2ddab4710a1733c449bd",
+      "pcm_head_sha256": "8931d0d77b0735127bbd1d3f268dd82f1339ab3731143a1f295cad44155aa81b",
+      "pcm_state_sha256": "8931d0d77b0735127bbd1d3f268dd82f1339ab3731143a1f295cad44155aa81b",
+      "preflight_trusted_alone": false,
+      "probe_author_match": true,
+      "probe_author_state_sha256": "4fc9e9c0d85fa2333e65a7c320e760edf558a3f94cb5640b9c4fd9d214cff5f8",
+      "probe_pcm_head_match": true,
+      "probe_pcm_head_sha256": "8931d0d77b0735127bbd1d3f268dd82f1339ab3731143a1f295cad44155aa81b"
+    },
+    "initial_vs_failed": {
+      "available": true,
+      "changed_from_initial": true,
+      "hashes": {
+        "author_state_sha256": {
+          "changed": true,
+          "failed": "bb44bbfe0246042881bfcb1996e35f49f416a3fac54496da025ce78bf19a38e0",
+          "initial": "4fc9e9c0d85fa2333e65a7c320e760edf558a3f94cb5640b9c4fd9d214cff5f8"
+        },
+        "buffer_sha256": {
+          "changed": true,
+          "failed": "4ae1e91e5083681215da88decc7201d525c70292be8d9d24217c658a954e0d9e",
+          "initial": "1a9a489c4acd822b15a1e2625e6a68cf6f829c30066fc012932c77d99a724620"
+        },
+        "model_state_sha256": {
+          "changed": true,
+          "failed": "46b3daed3ccaedf616e1dea61ae8a082e57b1f6b65c37b89e61b761fc1eed849",
+          "initial": "202683750d50bdeb3c780ecec634f5d2778c2e6048f2fd16b9c0c2b49b715d5b"
+        },
+        "parameter_sha256": {
+          "changed": true,
+          "failed": "01ab14c857a4c9fd402a3b868e321ea9d78a3c859d89ffd54a1e28de3646c6b1",
+          "initial": "bddf26a5718d9555370356bac5dec57577cd0654db6c2ddab4710a1733c449bd"
+        },
+        "pcm_head_sha256": {
+          "changed": true,
+          "failed": "f2a9d205ed278fe9a8dcd8bee57c3427cdd2f5c396b0fa10b912cee9920b713c",
+          "initial": "8931d0d77b0735127bbd1d3f268dd82f1339ab3731143a1f295cad44155aa81b"
+        },
+        "pcm_state_sha256": {
+          "changed": true,
+          "failed": "f2a9d205ed278fe9a8dcd8bee57c3427cdd2f5c396b0fa10b912cee9920b713c",
+          "initial": "8931d0d77b0735127bbd1d3f268dd82f1339ab3731143a1f295cad44155aa81b"
+        }
+      }
+    },
+    "matches_expected": true,
+    "path": "/home/ayanp/courseWork/project-1/pmcr-equations/experiments/paired-gt-v1/runs/paired-v1/on/failed-state.pt",
+    "source_sha256": "7f23151e42ab1d02d68a920899028713a759dd421c763792038a7b6630c4b37e",
+    "step": 25
+  },
+  "classification": "diagnostic",
+  "counts": {
+    "adapted_loss_evaluations": 1,
+    "backwards": 0,
+    "bank_updates": 0,
+    "forward_preparations": 1,
+    "forwards": 1,
+    "forwards_completed": 1,
+    "optimizer_steps": 0
+  },
+  "deadline_utc": "2099-01-01T00:00:00+00:00",
+  "device": "xpu",
+  "episode": {
+    "bytes": 1254773,
+    "class_id": 4,
+    "index": 25,
+    "input_mask_foreground_pixels": 1451,
+    "latent_foreground_pixels": 26,
+    "sha256": "38f5dea63b3c59710377c5f1f18001ae3a3fd59132a55fcf548f81fbc36a9681"
+  },
+  "failures": [],
+  "finished_at_utc": "2026-10-28T08:55:08.971469+00:00",
+  "finite_state_before_forward": {
+    "buffers_finite": true,
+    "first_nonfinite": null,
+    "parameters_finite": true
+  },
+  "forward": {
+    "attempted": true,
+    "call_started": true,
+    "completed": true,
+    "deadline_alarm_armed": true,
+    "deadline_alarm_available": true,
+    "error": null,
+    "hooks_removed": true,
+    "preparation_attempted": true,
+    "root_forward_count": 1
+  },
+  "grads": {
+    "after_forward": {
+      "count_non_none": 0,
+      "count_total": 342,
+      "names_non_none": [],
+      "sha256_non_none": null
+    },
+    "after_restore": {
+      "count_non_none": 0,
+      "count_total": 342,
+      "names_non_none": [],
+      "sha256_non_none": null
+    },
+    "before": {
+      "count_non_none": 0,
+      "count_total": 342,
+      "names_non_none": [],
+      "sha256_non_none": null
+    },
+    "restored": true,
+    "unchanged_by_forward": true
+  },
+  "guard": {
+    "available": true,
+    "checks": 14,
+    "last_metrics": {
+      "max_memory_allocated": 1183349248,
+      "max_memory_reserved": 1191182336,
+      "memory_allocated": 1180376064,
+      "memory_reserved": 1191182336
+    },
+    "last_stage": "final",
+    "last_step": 0,
+    "max_bytes": 4294967296,
+    "peak_scope": "XPU allocator peaks were reset once immediately before the model build; reported peaks are per-process since that reset and are not a hard shared-device cap",
+    "peak_stats_reset": {
+      "attempted": true,
+      "reason": null,
+      "requested": true,
+      "reset": true
+    },
+    "peaks_ok": true,
+    "required_allocator_stats": [
+      "memory_allocated",
+      "memory_reserved",
+      "max_memory_allocated",
+      "max_memory_reserved"
+    ],
+    "stages": [
+      "before_checkpoint_load",
+      "after_checkpoint_load",
+      "before_model_build",
+      "after_model_build",
+      "before_state_load",
+      "after_state_load",
+      "after_device_move",
+      "before_episode_load",
+      "after_episode_load",
+      "before_forward",
+      "after_forward",
+      "before_restore",
+      "after_restore",
+      "final"
+    ],
+    "stats_available": true,
+    "stats_error": null
+  },
+  "hooks": {
+    "captures": {
+      "joint_k": {
+        "bytes": 32768,
+        "call_count": 1,
+        "captured": true,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "duplicate_call": false,
+        "reason": null,
+        "shape": [
+          32,
+          256
+        ]
+      },
+      "joint_q": {
+        "bytes": 32768,
+        "call_count": 1,
+        "captured": true,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "duplicate_call": false,
+        "reason": null,
+        "shape": [
+          32,
+          256
+        ]
+      },
+      "joint_v": {
+        "bytes": 32768,
+        "call_count": 1,
+        "captured": true,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "duplicate_call": false,
+        "reason": null,
+        "shape": [
+          32,
+          256
+        ]
+      },
+      "query_k": {
+        "bytes": 1048576,
+        "call_count": 1,
+        "captured": true,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "duplicate_call": false,
+        "reason": null,
+        "shape": [
+          1024,
+          256
+        ]
+      },
+      "query_q": {
+        "bytes": 16384,
+        "call_count": 1,
+        "captured": true,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "duplicate_call": false,
+        "reason": null,
+        "shape": [
+          16,
+          256
+        ]
+      },
+      "query_v": {
+        "bytes": 1048576,
+        "call_count": 1,
+        "captured": true,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "duplicate_call": false,
+        "reason": null,
+        "shape": [
+          1024,
+          256
+        ]
+      },
+      "support_k": {
+        "bytes": 26624,
+        "call_count": 1,
+        "captured": true,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "duplicate_call": false,
+        "reason": null,
+        "shape": [
+          26,
+          256
+        ]
+      },
+      "support_q": {
+        "bytes": 16384,
+        "call_count": 1,
+        "captured": true,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "duplicate_call": false,
+        "reason": null,
+        "shape": [
+          16,
+          256
+        ]
+      },
+      "support_v": {
+        "bytes": 26624,
+        "call_count": 1,
+        "captured": true,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "duplicate_call": false,
+        "reason": null,
+        "shape": [
+          26,
+          256
+        ]
+      }
+    },
+    "installed": 9,
+    "missing": [],
+    "removal_errors": [],
+    "removed": true,
+    "return_contract": "structural guarantee: every installed diagnostic hook (the projection forward hooks and the root forward pre-hook) returns None by construction; hook return values are not independently measured",
+    "root_installed": true,
+    "total_capture_bytes": 2281472
+  },
+  "input_integrity_after": {
+    "checkpoint": {
+      "bytes": 414917687,
+      "path": "/home/ayanp/courseWork/project-1/pmcr-equations/experiments/paired-gt-v1/runs/paired-v1/on/failed-state.pt",
+      "sha256": "60c646f55f46229a2d0c34da11c147305998f8f6c649c05629854aa3e945cfe9"
+    },
+    "checkpoint_unchanged": true,
+    "episode": {
+      "bytes": 1254773,
+      "path": "/home/ayanp/courseWork/project-1/pmcr-equations/experiments/staged-v1/episodes-gt-v2/0025.npz",
+      "sha256": "38f5dea63b3c59710377c5f1f18001ae3a3fd59132a55fcf548f81fbc36a9681"
+    },
+    "episode_unchanged": true
+  },
+  "label": "single zero-update diagnostic forward from the post-failure checkpoint; not an exact pre-failure replay; not training",
+  "limitations": [
+    "Not an exact pre-failure replay: checkpoint state postdates the failing forward.",
+    "One forward only; no backward, optimizer step, scheduler step or bank update.",
+    "The adapted-loss re-evaluation is not a training loss and has no gradients applied.",
+    "Reconstructed attention uses detached CPU copies of projection outputs after the forward; it is not a live attention capture.",
+    "The deadline uses ExecutionGuard's best-effort SIGALRM around the single forward; native kernels are not hard-preempted.",
+    "No held-out data, repair, floor, clipping, normalization, fallback, retry or resume.",
+    "This is evidence for one zero-mass observation, not a general verdict on the adapted objective."
+  ],
+  "observation": {
+    "adapted_domain_comparison": {
+      "adapted_attempted": true,
+      "adapted_exception_exact_match": true,
+      "differences": [],
+      "identical": true,
+      "loss_domain_consistent_with_original": true,
+      "loss_domain_reason": "same exact adapted exception and native matched mass is exactly zero",
+      "native_mass_state": "exact_zero",
+      "native_mass_zero": true,
+      "observed_available": true,
+      "observed_exception": {
+        "message": "matched must have a positive absolute L1 mass",
+        "type": "ValueError"
+      },
+      "observed_metrics": {
+        "absolute_mass_difference": 6.218442649696954e-09,
+        "accepted": true,
+        "castback_col_l1": 2.5960911587130653e-08,
+        "castback_row_l1": 2.6815138165492414e-08,
+        "exact_coupling": false,
+        "fallback": "none",
+        "input_col_dtype": "torch.float32",
+        "input_row_dtype": "torch.float32",
+        "max_castback_l1": 2.6815138165492414e-08,
+        "max_l1_lower_bound": 3.109221324848477e-09,
+        "original_col_sum": 1.00000002609886,
+        "original_cost_device": "xpu:0",
+        "original_cost_dtype": "torch.float32",
+        "original_row_sum": 1.0000000323173026,
+        "original_to_work_adjustment_l1": 0.0,
+        "original_to_work_col_l1": 0.0,
+        "original_to_work_row_l1": 0.0,
+        "plan_device": "xpu:0",
+        "plan_dtype": "torch.float32",
+        "plan_mass": 1.00000000555349,
+        "scope": "numerical-interface-completion-not-mathematical-exactness",
+        "solver_col_dtype": "torch.float32",
+        "solver_cost_dtype": "torch.float64",
+        "solver_row_dtype": "torch.float32",
+        "tolerance": 0.001,
+        "total_mass_difference": 6.218442649696954e-09
+      },
+      "original_exception": {
+        "message": "matched must have a positive absolute L1 mass",
+        "type": "ValueError"
+      },
+      "original_metrics": {
+        "absolute_mass_difference": 6.218442649696954e-09,
+        "accepted": true,
+        "castback_col_l1": 2.5960911587130653e-08,
+        "castback_row_l1": 2.6815138165492414e-08,
+        "exact_coupling": false,
+        "fallback": "none",
+        "input_col_dtype": "torch.float32",
+        "input_row_dtype": "torch.float32",
+        "max_castback_l1": 2.6815138165492414e-08,
+        "max_l1_lower_bound": 3.109221324848477e-09,
+        "original_col_sum": 1.00000002609886,
+        "original_cost_device": "xpu:0",
+        "original_cost_dtype": "torch.float32",
+        "original_row_sum": 1.0000000323173026,
+        "original_to_work_adjustment_l1": 0.0,
+        "original_to_work_col_l1": 0.0,
+        "original_to_work_row_l1": 0.0,
+        "plan_device": "xpu:0",
+        "plan_dtype": "torch.float32",
+        "plan_mass": 1.00000000555349,
+        "scope": "numerical-interface-completion-not-mathematical-exactness",
+        "solver_col_dtype": "torch.float32",
+        "solver_cost_dtype": "torch.float64",
+        "solver_row_dtype": "torch.float32",
+        "tolerance": 0.001,
+        "total_mass_difference": 6.218442649696954e-09
+      },
+      "reason": null,
+      "status": "identical-metadata",
+      "transport_metadata_exact_match": true,
+      "transport_metadata_note": "descriptive only: floating transport metrics need not be bitwise identical; the checkpoint's BN state is post-forward and kernel determinism is unverified, so metadata differences alone do not indicate loss-domain inconsistency"
+    },
+    "adapted_loss_reevaluation": {
+      "attempted": true,
+      "exception": {
+        "message": "matched must have a positive absolute L1 mass",
+        "type": "ValueError"
+      },
+      "failure": null,
+      "finite": null,
+      "returned": false,
+      "value": null
+    },
+    "diagnostics": {
+      "head_dim": 256,
+      "heads": 1,
+      "mu": 0.1,
+      "normalizer_name": "squared_score_energy",
+      "query_pixels": 1024,
+      "rank": 16,
+      "support_foreground_pixels": 26,
+      "support_pixels": 1024,
+      "svd_fn_name": "live_cpu64_native_svd",
+      "transport_col_l1": 2.5960911587130653e-08,
+      "transport_for_loss_name": "transport_identity",
+      "transport_row_l1": 2.6815138165492414e-08
+    },
+    "diagnostics_contract": {
+      "normalizer_ok": true,
+      "note": "the CPU64-native SVD wrapper must be named exactly in the live diagnostics; a device-only native_svd name is not accepted and no independent model binding is claimed",
+      "svd_cpu64_native_required": true,
+      "svd_expected": "live_cpu64_native_svd",
+      "svd_independent_model_binding": false,
+      "svd_observed": "live_cpu64_native_svd",
+      "svd_ok": true,
+      "transport_for_loss_ok": true
+    },
+    "diagnostics_contract_ok": true,
+    "head_dim": 256,
+    "heads": 1,
+    "input_mask_foreground_pixels": 1451,
+    "latent_foreground_available": true,
+    "latent_foreground_pixels": 26,
+    "matched": {
+      "abs_l1_mass": 0.0,
+      "abs_max": 0.0,
+      "abs_mean": 0.0,
+      "abs_min": 0.0,
+      "available": true,
+      "count_abs_le_near_zero": 256,
+      "count_exactly_zero": 256,
+      "cpu64_abs_l1_mass": 0.0,
+      "cpu64_mass_state": "exact_zero",
+      "cpu64_observed_abs_l1_positive": false,
+      "cpu64_observed_abs_l1_zero": true,
+      "device": "xpu:0",
+      "dtype": "torch.float32",
+      "finite": true,
+      "finite_count": 256,
+      "fraction_abs_le_near_zero": 1.0,
+      "fraction_exactly_zero": 1.0,
+      "mass_state": "exact_zero",
+      "matched_zero_while_both_operands_nonzero_count": 0,
+      "max": 0.0,
+      "mb_exactly_zero_count": 256,
+      "min": 0.0,
+      "name": "matched = mb * transport_loss",
+      "native_abs_l1_mass": 0.0,
+      "native_abs_l1_mass_finite": true,
+      "native_abs_l1_mass_reason": null,
+      "native_cpu64_mass_agreement": true,
+      "native_mass_state": "exact_zero",
+      "nonfinite_count": 0,
+      "numel": 256,
+      "observed_abs_l1_positive": false,
+      "observed_abs_l1_zero": true,
+      "reason": null,
+      "shape": [
+        16,
+        16
+      ],
+      "signed_sum": 0.0,
+      "transport_exactly_zero_count": 0
+    },
+    "missing": [],
+    "operands": {
+      "mb": {
+        "abs_l1_mass": 0.0,
+        "abs_max": 0.0,
+        "abs_mean": 0.0,
+        "abs_min": 0.0,
+        "available": true,
+        "count_abs_le_near_zero": 256,
+        "count_exactly_zero": 256,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_count": 256,
+        "fraction_abs_le_near_zero": 1.0,
+        "fraction_exactly_zero": 1.0,
+        "max": 0.0,
+        "min": 0.0,
+        "name": "mb",
+        "native_abs_l1_mass": 0.0,
+        "native_abs_l1_mass_finite": true,
+        "native_abs_l1_mass_reason": null,
+        "nonfinite_count": 0,
+        "numel": 256,
+        "reason": null,
+        "shape": [
+          16,
+          16
+        ],
+        "signed_sum": 0.0
+      },
+      "reference": {
+        "abs_l1_mass": 2178.276466497911,
+        "abs_max": 1765.137939453125,
+        "abs_mean": 8.508892447257464,
+        "abs_min": 6.339537783617288e-10,
+        "available": true,
+        "count_abs_le_near_zero": 0,
+        "count_exactly_zero": 0,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_count": 256,
+        "fraction_abs_le_near_zero": 0.0,
+        "fraction_exactly_zero": 0.0,
+        "max": 1765.137939453125,
+        "min": -4.696367250289768e-05,
+        "name": "reference",
+        "native_abs_l1_mass": 2178.2763671875,
+        "native_abs_l1_mass_finite": true,
+        "native_abs_l1_mass_reason": null,
+        "nonfinite_count": 0,
+        "numel": 256,
+        "reason": null,
+        "shape": [
+          16,
+          16
+        ],
+        "signed_sum": 2178.2757701348455
+      },
+      "transport_loss": {
+        "abs_l1_mass": 1.00000000555349,
+        "abs_max": 0.685628354549408,
+        "abs_mean": 0.00390625002169332,
+        "abs_min": 2.3154794748236895e-10,
+        "available": true,
+        "count_abs_le_near_zero": 0,
+        "count_exactly_zero": 0,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_count": 256,
+        "fraction_abs_le_near_zero": 0.0,
+        "fraction_exactly_zero": 0.0,
+        "max": 0.685628354549408,
+        "min": 2.3154794748236895e-10,
+        "name": "diagnostics['transport_loss']",
+        "native_abs_l1_mass": 0.9999999403953552,
+        "native_abs_l1_mass_finite": true,
+        "native_abs_l1_mass_reason": null,
+        "nonfinite_count": 0,
+        "numel": 256,
+        "reason": null,
+        "shape": [
+          16,
+          16
+        ],
+        "signed_sum": 1.00000000555349
+      },
+      "transport_plan": {
+        "abs_l1_mass": 1.00000000555349,
+        "abs_max": 0.685628354549408,
+        "abs_mean": 0.00390625002169332,
+        "abs_min": 2.3154794748236895e-10,
+        "available": true,
+        "count_abs_le_near_zero": 0,
+        "count_exactly_zero": 0,
+        "device": "xpu:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "finite_count": 256,
+        "fraction_abs_le_near_zero": 0.0,
+        "fraction_exactly_zero": 0.0,
+        "max": 0.685628354549408,
+        "min": 2.3154794748236895e-10,
+        "name": "pcm['transport'] solver plan",
+        "native_abs_l1_mass": 0.9999999403953552,
+        "native_abs_l1_mass_finite": true,
+        "native_abs_l1_mass_reason": null,
+        "nonfinite_count": 0,
+        "numel": 256,
+        "reason": null,
+        "shape": [
+          16,
+          16
+        ],
+        "signed_sum": 1.00000000555349
+      }
+    },
+    "outcome": "matched-exact-zero-mass-observed",
+    "pcm_mapping_available": true,
+    "precision_policy_metrics": {
+      "absolute_mass_difference": 6.218442649696954e-09,
+      "accepted": true,
+      "castback_col_l1": 2.5960911587130653e-08,
+      "castback_row_l1": 2.6815138165492414e-08,
+      "exact_coupling": false,
+      "fallback": "none",
+      "input_col_dtype": "torch.float32",
+      "input_row_dtype": "torch.float32",
+      "max_castback_l1": 2.6815138165492414e-08,
+      "max_l1_lower_bound": 3.109221324848477e-09,
+      "original_col_sum": 1.00000002609886,
+      "original_cost_device": "xpu:0",
+      "original_cost_dtype": "torch.float32",
+      "original_row_sum": 1.0000000323173026,
+      "original_to_work_adjustment_l1": 0.0,
+      "original_to_work_col_l1": 0.0,
+      "original_to_work_row_l1": 0.0,
+      "plan_device": "xpu:0",
+      "plan_dtype": "torch.float32",
+      "plan_mass": 1.00000000555349,
+      "scope": "numerical-interface-completion-not-mathematical-exactness",
+      "solver_col_dtype": "torch.float32",
+      "solver_cost_dtype": "torch.float64",
+      "solver_row_dtype": "torch.float32",
+      "tolerance": 0.001,
+      "total_mass_difference": 6.218442649696954e-09
+    },
+    "precision_policy_metrics_error": null,
+    "rank": 16,
+    "raw_eq9": {
+      "available": true,
+      "device": "xpu:0",
+      "dtype": "torch.float32",
+      "finite": true,
+      "reason": null,
+      "shape": [],
+      "value": 3162206.75
+    },
+    "scalar_masses": {
+      "matched_abs_l1": 0.0,
+      "matched_cpu64_abs_l1": 0.0,
+      "matched_native_abs_l1": 0.0,
+      "mb_abs_l1": 0.0,
+      "mb_native_abs_l1": 0.0,
+      "reference_abs_l1": 2178.276466497911,
+      "reference_native_abs_l1": 2178.2763671875,
+      "transport_loss_abs_l1": 1.00000000555349,
+      "transport_loss_native_abs_l1": 0.9999999403953552,
+      "transport_plan_abs_l1": 1.00000000555349,
+      "transport_plan_native_abs_l1": 0.9999999403953552
+    },
+    "support_foreground_pixels": 26,
+    "training_path": {
+      "adapted_objective_reached": null,
+      "available": true,
+      "inference": "inferred-from-frozen-training-source-order-not-executed",
+      "inferred_adapted_objective_reached": true,
+      "note": "conditioned on the preceding training checks succeeding, a finite raw Eq.9 lets training.combined_loss proceed to the adapted objective; the observed re-evaluation is a separate call on the same mapping, not an executed training step",
+      "observed_adapted_reevaluation_matches_training_order": null,
+      "outcome": "inferred-pcm-raw-eq9-gate-passed-adapted-objective-conditional",
+      "pcm_raw_eq9_gate_passed": true,
+      "preceding_training_checks_assumed_satisfied": true,
+      "raw_eq9_available": true,
+      "raw_eq9_checked_before_adapted": true,
+      "raw_eq9_finite": true,
+      "raw_eq9_source": "pcm_output['loss_be']",
+      "training_executed": false,
+      "training_function": "training.combined_loss"
+    },
+    "zero_support": {
+      "matched": {
+        "abs_l1_mass": 0.0,
+        "count_abs_le_near_zero": 256,
+        "count_exactly_zero": 256,
+        "cpu64_abs_l1_mass": 0.0,
+        "cpu64_mass_state": "exact_zero",
+        "cpu64_observed_abs_l1_zero": true,
+        "mass_state": "exact_zero",
+        "native_abs_l1_mass": 0.0,
+        "native_cpu64_mass_agreement": true,
+        "native_mass_state": "exact_zero",
+        "observed_abs_l1_positive": false,
+        "observed_abs_l1_zero": true
+      },
+      "near_zero_abs_threshold": 1e-12,
+      "operands": {
+        "mb": {
+          "count_abs_le_near_zero": 256,
+          "count_exactly_zero": 256,
+          "fraction_abs_le_near_zero": 1.0,
+          "fraction_exactly_zero": 1.0,
+          "numel": 256
+        },
+        "reference": {
+          "count_abs_le_near_zero": 0,
+          "count_exactly_zero": 0,
+          "fraction_abs_le_near_zero": 0.0,
+          "fraction_exactly_zero": 0.0,
+          "numel": 256
+        },
+        "transport_loss": {
+          "count_abs_le_near_zero": 0,
+          "count_exactly_zero": 0,
+          "fraction_abs_le_near_zero": 0.0,
+          "fraction_exactly_zero": 0.0,
+          "numel": 256
+        },
+        "transport_plan": {
+          "count_abs_le_near_zero": 0,
+          "count_exactly_zero": 0,
+          "fraction_abs_le_near_zero": 0.0,
+          "fraction_exactly_zero": 0.0,
+          "numel": 256
+        }
+      }
+    }
+  },
+  "optimizer_constructed": false,
+  "original_failure": {
+    "classification": "implementation",
+    "counts": {
+      "backwards": 25,
+      "bank_updates": 0,
+      "checkpoints_saved": 2,
+      "episodes_loaded": 26,
+      "forwards": 26,
+      "guard_checks": 104,
+      "losses": 25,
+      "optimizer_steps": 25,
+      "steps_completed": 25
+    },
+    "error": {
+      "message": "matched must have a positive absolute L1 mass",
+      "precision_policy_metrics": {
+        "absolute_mass_difference": 6.218442649696954e-09,
+        "accepted": true,
+        "castback_col_l1": 2.5960911587130653e-08,
+        "castback_row_l1": 2.6815138165492414e-08,
+        "exact_coupling": false,
+        "fallback": "none",
+        "input_col_dtype": "torch.float32",
+        "input_row_dtype": "torch.float32",
+        "max_castback_l1": 2.6815138165492414e-08,
+        "max_l1_lower_bound": 3.109221324848477e-09,
+        "original_col_sum": 1.00000002609886,
+        "original_cost_device": "xpu:0",
+        "original_cost_dtype": "torch.float32",
+        "original_row_sum": 1.0000000323173026,
+        "original_to_work_adjustment_l1": 0.0,
+        "original_to_work_col_l1": 0.0,
+        "original_to_work_row_l1": 0.0,
+        "plan_device": "xpu:0",
+        "plan_dtype": "torch.float32",
+        "plan_mass": 1.00000000555349,
+        "scope": "numerical-interface-completion-not-mathematical-exactness",
+        "solver_col_dtype": "torch.float32",
+        "solver_cost_dtype": "torch.float64",
+        "solver_row_dtype": "torch.float32",
+        "tolerance": 0.001,
+        "total_mass_difference": 6.218442649696954e-09
+      },
+      "type": "ValueError"
+    },
+    "last_episode": {
+      "class_id": 4,
+      "index": 25,
+      "sha256": "38f5dea63b3c59710377c5f1f18001ae3a3fd59132a55fcf548f81fbc36a9681"
+    },
+    "protocol_sha256": "8272738ccfb8e2c6cfb38b66b625ff2a5d24d8f9fdf975b3c1461e1a3c639862",
+    "source_sha256": "7f23151e42ab1d02d68a920899028713a759dd421c763792038a7b6630c4b37e",
+    "status": "failed"
+  },
+  "plan": {
+    "choices_sha256": "ec11c08595ccc292ef2cb7cff13650d47c12656e36efe420b820bdad70e47040",
+    "diagnostic_plan_sha256": "3aebe57ba97b90cffd7c6d26a9c907adc6b866630297f5e0c232bb77eff61032",
+    "diagnostic_source_sha256": "637dec032bd4646b2e7d7d2784d9f27d2bf3b6afe38f0c9eb07c41a16334350f",
+    "protocol_sha256": "8272738ccfb8e2c6cfb38b66b625ff2a5d24d8f9fdf975b3c1461e1a3c639862",
+    "seed": 1234,
+    "steps": 1000,
+    "training_plan_canonical_sha256": "696d179f9042b0f2249a6a45d8e5d0c5e261fd1cc85f4e81c14fbc3d7e270c57",
+    "training_plan_file_sha256": "7a3a12fc8593e56948853dcffb25a8edddb5dda89f4c6d50152aa5cd0533555c",
+    "training_plan_source_sha256": "7f23151e42ab1d02d68a920899028713a759dd421c763792038a7b6630c4b37e"
+  },
+  "reproduction": {
+    "adapted_domain_comparison": {
+      "adapted_attempted": true,
+      "adapted_exception_exact_match": true,
+      "differences": [],
+      "identical": true,
+      "loss_domain_consistent_with_original": true,
+      "loss_domain_reason": "same exact adapted exception and native matched mass is exactly zero",
+      "native_mass_state": "exact_zero",
+      "native_mass_zero": true,
+      "observed_available": true,
+      "observed_exception": {
+        "message": "matched must have a positive absolute L1 mass",
+        "type": "ValueError"
+      },
+      "observed_metrics": {
+        "absolute_mass_difference": 6.218442649696954e-09,
+        "accepted": true,
+        "castback_col_l1": 2.5960911587130653e-08,
+        "castback_row_l1": 2.6815138165492414e-08,
+        "exact_coupling": false,
+        "fallback": "none",
+        "input_col_dtype": "torch.float32",
+        "input_row_dtype": "torch.float32",
+        "max_castback_l1": 2.6815138165492414e-08,
+        "max_l1_lower_bound": 3.109221324848477e-09,
+        "original_col_sum": 1.00000002609886,
+        "original_cost_device": "xpu:0",
+        "original_cost_dtype": "torch.float32",
+        "original_row_sum": 1.0000000323173026,
+        "original_to_work_adjustment_l1": 0.0,
+        "original_to_work_col_l1": 0.0,
+        "original_to_work_row_l1": 0.0,
+        "plan_device": "xpu:0",
+        "plan_dtype": "torch.float32",
+        "plan_mass": 1.00000000555349,
+        "scope": "numerical-interface-completion-not-mathematical-exactness",
+        "solver_col_dtype": "torch.float32",
+        "solver_cost_dtype": "torch.float64",
+        "solver_row_dtype": "torch.float32",
+        "tolerance": 0.001,
+        "total_mass_difference": 6.218442649696954e-09
+      },
+      "original_exception": {
+        "message": "matched must have a positive absolute L1 mass",
+        "type": "ValueError"
+      },
+      "original_metrics": {
+        "absolute_mass_difference": 6.218442649696954e-09,
+        "accepted": true,
+        "castback_col_l1": 2.5960911587130653e-08,
+        "castback_row_l1": 2.6815138165492414e-08,
+        "exact_coupling": false,
+        "fallback": "none",
+        "input_col_dtype": "torch.float32",
+        "input_row_dtype": "torch.float32",
+        "max_castback_l1": 2.6815138165492414e-08,
+        "max_l1_lower_bound": 3.109221324848477e-09,
+        "original_col_sum": 1.00000002609886,
+        "original_cost_device": "xpu:0",
+        "original_cost_dtype": "torch.float32",
+        "original_row_sum": 1.0000000323173026,
+        "original_to_work_adjustment_l1": 0.0,
+        "original_to_work_col_l1": 0.0,
+        "original_to_work_row_l1": 0.0,
+        "plan_device": "xpu:0",
+        "plan_dtype": "torch.float32",
+        "plan_mass": 1.00000000555349,
+        "scope": "numerical-interface-completion-not-mathematical-exactness",
+        "solver_col_dtype": "torch.float32",
+        "solver_cost_dtype": "torch.float64",
+        "solver_row_dtype": "torch.float32",
+        "tolerance": 0.001,
+        "total_mass_difference": 6.218442649696954e-09
+      },
+      "reason": null,
+      "status": "identical-metadata",
+      "transport_metadata_exact_match": true,
+      "transport_metadata_note": "descriptive only: floating transport metrics need not be bitwise identical; the checkpoint's BN state is post-forward and kernel determinism is unverified, so metadata differences alone do not indicate loss-domain inconsistency"
+    },
+    "cpu64_matched_mass_state": "exact_zero",
+    "diagnostics_contract_ok": true,
+    "inconsistent_with_original_report": false,
+    "loss_domain_consistent_with_original": true,
+    "mass_observation_consistent_with_original": true,
+    "native_cpu64_mass_agreement": true,
+    "native_matched_mass_state": "exact_zero",
+    "not_exact_prefailure_replay": true,
+    "observed_cpu64_matched_mass_zero": true,
+    "observed_matched_mass_zero": true,
+    "original_matched_mass_was_zero": true,
+    "reasons": [
+      "failed-state.pt was written after the failing forward",
+      "BN buffers changed: the checkpoint was written after the failing forward and already includes it",
+      "RNG streams recorded in the checkpoint are unchanged from earlier checkpoints per passive inspection; this does not establish whether the failing forward consumed RNG",
+      "native kernel numerical determinism across the replay is unverified; floating transport metrics need not be bitwise identical",
+      "this is one diagnostic forward, not training update 26"
+    ],
+    "status": "non-exact-consistent-loss-domain-verdict",
+    "transport_metadata_exact_match": true,
+    "transport_metadata_note": "descriptive only; floating precision-policy metrics are not required to be bitwise identical, and a metadata difference is not evidence of loss-domain inconsistency"
+  },
+  "require_xpu_rng": true,
+  "result_type": "diagnostic-only-not-training",
+  "rng": {
+    "after_forward_digest": "fbe0747f182ff1e9168b6dabcff6122e5e067a51519031a53932fc8aa9b3375f",
+    "after_restore_digest": "fbe0747f182ff1e9168b6dabcff6122e5e067a51519031a53932fc8aa9b3375f",
+    "before_forward_digest": "fbe0747f182ff1e9168b6dabcff6122e5e067a51519031a53932fc8aa9b3375f",
+    "checkpoint_digest": "fbe0747f182ff1e9168b6dabcff6122e5e067a51519031a53932fc8aa9b3375f",
+    "checkpoint_xpu_digest": "8af47981752664759da8eb88ecbd5e83227b5ca4fb5dfad76a839dbe2aea059e",
+    "consumed_by_forward": false,
+    "restored": true
+  },
+  "runtime_identity": {
+    "executable": "/home/ayanp/courseWork/project-1/base/.venv-xpu212/bin/python",
+    "prefix": "/home/ayanp/courseWork/project-1/base/.venv-xpu212",
+    "python_version": "3.12.3",
+    "resolved_executable": "/usr/bin/python3.12",
+    "resolved_prefix": "/home/ayanp/courseWork/project-1/base/.venv-xpu212",
+    "torch_file": "/home/ayanp/courseWork/project-1/base/.venv-xpu212/lib/python3.12/site-packages/torch/__init__.py",
+    "torch_version": "2.12.0+xpu"
+  },
+  "safety": {
+    "fallback": "none",
+    "max_bytes": 4294967296,
+    "output": "exclusive",
+    "result_type": "diagnostic-only-not-training",
+    "resume": "none",
+    "retry": "none",
+    "whole_model_cpu_fallback": false
+  },
+  "scheduler_constructed": false,
+  "schema": "pmcr-paired-gt-diagnostic-replay-result-v1",
+  "source": {
+    "after_manifest_sha256": "7f23151e42ab1d02d68a920899028713a759dd421c763792038a7b6630c4b37e",
+    "before_manifest_sha256": "7f23151e42ab1d02d68a920899028713a759dd421c763792038a7b6630c4b37e",
+    "diagnostic_source_sha256": "637dec032bd4646b2e7d7d2784d9f27d2bf3b6afe38f0c9eb07c41a16334350f",
+    "matches_plan": true,
+    "sources_unchanged": true,
+    "training_plan_source_sha256": "7f23151e42ab1d02d68a920899028713a759dd421c763792038a7b6630c4b37e"
+  },
+  "started_at_utc": "2026-10-28T08:54:55.674036+00:00",
+  "state": {
+    "after_forward": {
+      "bn_buffer_sha256": "12662428a6a1f62bfc7955b8acaad9000621e2db32250b395e005de522b4d407",
+      "grads": {
+        "count_non_none": 0,
+        "count_total": 342,
+        "names_non_none": [],
+        "sha256_non_none": null
+      },
+      "hashes": {
+        "author_state_sha256": "17dbbe128d473f7b43d76e5b00d6e49cedb8e312194e689d7818d621b16940f1",
+        "bn_buffer_entries": 330,
+        "bn_buffer_sha256": "12662428a6a1f62bfc7955b8acaad9000621e2db32250b395e005de522b4d407",
+        "buffer_entries": 330,
+        "buffer_sha256": "12662428a6a1f62bfc7955b8acaad9000621e2db32250b395e005de522b4d407",
+        "model_state_sha256": "2fb32737efb908449f398b16dbad71fc186a661e1eca64b864cec930a834ef63",
+        "parameter_entries": 342,
+        "parameter_sha256": "01ab14c857a4c9fd402a3b868e321ea9d78a3c859d89ffd54a1e28de3646c6b1",
+        "pcm_head_sha256": "f2a9d205ed278fe9a8dcd8bee57c3427cdd2f5c396b0fa10b912cee9920b713c",
+        "pcm_state_sha256": "f2a9d205ed278fe9a8dcd8bee57c3427cdd2f5c396b0fa10b912cee9920b713c",
+        "state_entries": 672
+      },
+      "modes": {
+        "all_training": true,
+        "disabled_count": 0,
+        "enabled_count": 333,
+        "sha256": "ffc087378beeafb0861300521c34e5b26ed0b0067195f918ed47d7c2fff83cac"
+      },
+      "rng_digest": "fbe0747f182ff1e9168b6dabcff6122e5e067a51519031a53932fc8aa9b3375f"
+    },
+    "after_restore": {
+      "grads": {
+        "count_non_none": 0,
+        "count_total": 342,
+        "names_non_none": [],
+        "sha256_non_none": null
+      },
+      "hashes": {
+        "author_state_sha256": "bb44bbfe0246042881bfcb1996e35f49f416a3fac54496da025ce78bf19a38e0",
+        "bn_buffer_entries": 330,
+        "bn_buffer_sha256": "4ae1e91e5083681215da88decc7201d525c70292be8d9d24217c658a954e0d9e",
+        "buffer_entries": 330,
+        "buffer_sha256": "4ae1e91e5083681215da88decc7201d525c70292be8d9d24217c658a954e0d9e",
+        "model_state_sha256": "46b3daed3ccaedf616e1dea61ae8a082e57b1f6b65c37b89e61b761fc1eed849",
+        "parameter_entries": 342,
+        "parameter_sha256": "01ab14c857a4c9fd402a3b868e321ea9d78a3c859d89ffd54a1e28de3646c6b1",
+        "pcm_head_sha256": "f2a9d205ed278fe9a8dcd8bee57c3427cdd2f5c396b0fa10b912cee9920b713c",
+        "pcm_state_sha256": "f2a9d205ed278fe9a8dcd8bee57c3427cdd2f5c396b0fa10b912cee9920b713c",
+        "state_entries": 672
+      },
+      "modes": {
+        "all_training": true,
+        "disabled_count": 0,
+        "enabled_count": 333,
+        "sha256": "ffc087378beeafb0861300521c34e5b26ed0b0067195f918ed47d7c2fff83cac"
+      },
+      "rng_digest": "fbe0747f182ff1e9168b6dabcff6122e5e067a51519031a53932fc8aa9b3375f",
+      "verification": {
+        "errors": [],
+        "grads_restored": true,
+        "model_state_restored": true,
+        "rng_restored": true,
+        "training_mode_restored": true
+      }
+    },
+    "before": {
+      "bn_buffer_sha256": "4ae1e91e5083681215da88decc7201d525c70292be8d9d24217c658a954e0d9e",
+      "grads": {
+        "count_non_none": 0,
+        "count_total": 342,
+        "names_non_none": [],
+        "sha256_non_none": null
+      },
+      "hashes": {
+        "author_state_sha256": "bb44bbfe0246042881bfcb1996e35f49f416a3fac54496da025ce78bf19a38e0",
+        "bn_buffer_entries": 330,
+        "bn_buffer_sha256": "4ae1e91e5083681215da88decc7201d525c70292be8d9d24217c658a954e0d9e",
+        "buffer_entries": 330,
+        "buffer_sha256": "4ae1e91e5083681215da88decc7201d525c70292be8d9d24217c658a954e0d9e",
+        "model_state_sha256": "46b3daed3ccaedf616e1dea61ae8a082e57b1f6b65c37b89e61b761fc1eed849",
+        "parameter_entries": 342,
+        "parameter_sha256": "01ab14c857a4c9fd402a3b868e321ea9d78a3c859d89ffd54a1e28de3646c6b1",
+        "pcm_head_sha256": "f2a9d205ed278fe9a8dcd8bee57c3427cdd2f5c396b0fa10b912cee9920b713c",
+        "pcm_state_sha256": "f2a9d205ed278fe9a8dcd8bee57c3427cdd2f5c396b0fa10b912cee9920b713c",
+        "state_entries": 672
+      },
+      "modes": {
+        "all_training": true,
+        "disabled_count": 0,
+        "enabled_count": 333,
+        "sha256": "ffc087378beeafb0861300521c34e5b26ed0b0067195f918ed47d7c2fff83cac"
+      },
+      "rng_digest": "fbe0747f182ff1e9168b6dabcff6122e5e067a51519031a53932fc8aa9b3375f"
+    },
+    "restore_errors": [],
+    "restored": true
+  },
+  "status": "completed",
+  "training_mode": {
+    "after_forward": {
+      "all_training": true,
+      "disabled_count": 0,
+      "enabled_count": 333,
+      "sha256": "ffc087378beeafb0861300521c34e5b26ed0b0067195f918ed47d7c2fff83cac"
+    },
+    "after_restore": {
+      "all_training": true,
+      "disabled_count": 0,
+      "enabled_count": 333,
+      "sha256": "ffc087378beeafb0861300521c34e5b26ed0b0067195f918ed47d7c2fff83cac"
+    },
+    "before": {
+      "all_training": true,
+      "disabled_count": 0,
+      "enabled_count": 333,
+      "sha256": "ffc087378beeafb0861300521c34e5b26ed0b0067195f918ed47d7c2fff83cac"
+    },
+    "restored": true
+  }
+}
