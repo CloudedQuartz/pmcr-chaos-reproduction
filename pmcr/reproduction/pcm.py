@@ -54,8 +54,25 @@ from torch.nn import functional as F
 
 __all__ = ["RealPCM"]
 
-_NUMERICS = ("rms_cosine", "raw", "raw_cosine_marginals")
+_NUMERICS = ("rms_cosine", "raw", "raw_cosine_marginals", "paper")
 _NORM_EPS = 1e-6
+_LOG_FLOOR = -80.0
+
+
+def _l1_marginal(similarity: torch.Tensor) -> torch.Tensor:
+    """Eq. 7 ``u = N(F^bs F^s)``: per-prototype similarity scaled to unit mass.
+
+    The paper defines ``N`` only as a normalisation that makes the marginals sum to
+    one, so this is the plain L1 reading of "normalized similarity distribution":
+    mean similarity of each prototype to the support/query pixels, divided by its
+    total.  Non-positive means are floored at zero before normalising.
+    """
+    weights = similarity.mean(dim=1).clamp_min(0.0)
+    total = weights.sum()
+    if not bool(torch.isfinite(total)) or float(total.detach()) <= 0.0:
+        raise RuntimeError("Eq. 7 marginals have zero mass; no transport plan exists")
+    marginal = (weights / total).clamp_min(_NORM_EPS)
+    return marginal / marginal.sum()
 
 
 class RealPCM(nn.Module):
@@ -178,7 +195,12 @@ class RealPCM(nn.Module):
         lin_k: nn.Linear,
         lin_v: nn.Linear,
     ) -> torch.Tensor:
-        """Sigmoid attention of Eqs. 3-5 with a raw (never count-normalised) sum."""
+        """Sigmoid attention of Eqs. 3-5 with a raw (never count-normalised) sum.
+
+        ``paper`` numerics apply Eqs. 3-5 exactly: the paper normalises no input, so
+        no input normalisation happens here.  ``rms_cosine`` is a local, disclosed
+        departure kept only so earlier artifacts stay reproducible.
+        """
         if self.numerics == "rms_cosine":
             prototypes = self._rms_norm(prototypes)
             tokens = self._rms_norm(tokens)
@@ -286,6 +308,7 @@ class RealPCM(nn.Module):
                 if not torch.allclose(value.exp(), probability, atol=1e-7, rtol=1e-5):
                     raise ValueError("Sinkhorn log/probability marginals disagree")
             log_kernel = -(work - work.detach().min()) / self.epsilon
+            log_kernel = log_kernel.clamp_min(_LOG_FLOOR)
         alpha = torch.zeros_like(row)
         beta = torch.zeros_like(col)
         for _ in range(self.sinkhorn_iterations):
@@ -366,7 +389,14 @@ class RealPCM(nn.Module):
         enhanced_query = attention_joint_raw[effective:]
 
         log_marginals = None
-        if self.numerics == "rms_cosine":
+        if self.numerics == "paper":
+            # Eqs. 8-9 exactly: raw similarities, no cosine/RMS rescaling anywhere.
+            mb = enhanced_support @ enhanced_query.transpose(0, 1)
+            reference = support_proto @ query_proto.transpose(0, 1)
+            row_marginal = _l1_marginal(support_proto @ support_raw)
+            col_marginal = _l1_marginal(query_proto @ query_raw)
+            log_marginals = (torch.log(row_marginal), torch.log(col_marginal))
+        elif self.numerics == "rms_cosine":
             mb = F.normalize(enhanced_support, dim=-1, eps=_NORM_EPS) @ F.normalize(
                 enhanced_query, dim=-1, eps=_NORM_EPS
             ).transpose(0, 1)

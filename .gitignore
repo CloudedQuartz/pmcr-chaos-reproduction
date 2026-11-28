@@ -17,3 +17,6 @@ outputs/
 # Downloaded medical datasets and real-data run artifacts
 data/
 runs/
+
+# Local scratch workspaces
+scratch/

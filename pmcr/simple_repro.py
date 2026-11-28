@@ -846,7 +846,7 @@ def _ground_truth_pools(volumes, split, train_classes, test_classes, setting,
 
 
 def ground_truth_stream(volumes, split, train_classes, test_classes, setting, seed,
-                        count=None, pair_policy="strict"):
+                        count=None, pair_policy="strict", augmenter=None):
     """Class-balanced one-shot episodes, with distinct training patients by default.
 
     Setting 2 excludes novel-containing slices in both roles. Only the explicit
@@ -858,6 +858,7 @@ def ground_truth_stream(volumes, split, train_classes, test_classes, setting, se
     classes = tuple(int(class_id) for class_id in train_classes)
     if not classes:
         raise ValueError("train_classes must not be empty")
+    draw = augment if augmenter is None else augmenter
     pools = _ground_truth_pools(volumes, split, classes, test_classes, setting, pair_policy)
     rng = np.random.default_rng(seed)
 
@@ -866,6 +867,10 @@ def ground_truth_stream(volumes, split, train_classes, test_classes, setting, se
         drawn = 0
         while count is None or drawn < int(count):
             drawn += 1
+            # With a supplied augmenter the augmentation draws come from their own
+            # stream, so the episode selection (patients, slices, classes) stays
+            # fixed across augmentation variants.  The default path is unchanged.
+            view_rng = rng if augmenter is None else np.random.default_rng((seed, drawn))
             if not order:
                 order = [classes[int(index)]
                          for index in rng.permutation(len(classes))]
@@ -888,10 +893,10 @@ def ground_truth_stream(volumes, split, train_classes, test_classes, setting, se
             query_label = np.asarray(query_volume["label"])
             support_image = np.asarray(support_volume["image"], dtype=np.float32)[support_index]
             query_image = np.asarray(query_volume["image"], dtype=np.float32)[query_index]
-            support_image, support_mask = augment(
-                rng, support_image, support_label[support_index] == class_id)
-            query_image, query_mask = augment(
-                rng, query_image, query_label[query_index] == class_id)
+            support_image, support_mask = draw(
+                view_rng, support_image, support_label[support_index] == class_id)
+            query_image, query_mask = draw(
+                view_rng, query_image, query_label[query_index] == class_id)
             yield {"support_image": support_image, "support_mask": support_mask,
                    "query_image": query_image, "query_mask": query_mask,
                    "support_patient": str(support_patient),
@@ -998,10 +1003,54 @@ def train_ssl(model, episodes, steps, device, lr=1e-3, log=print):
     return history
 
 
+def prefetch(iterator, depth=2, stop_requested=None):
+    """Yield the same items in the same order, drawing ahead in a worker thread.
+
+    Episode preparation (volume slicing plus affine/elastic augmentation) is CPU
+    work that the accelerator waits on: measured at ~186 ms of a ~930 ms step.
+    A single producer keeps the generator single-threaded, so the seeded episode
+    stream and its order are unchanged; only *when* each item is built changes.
+    """
+    import queue
+    import threading
+
+    if depth < 1:
+        raise ValueError(f"prefetch depth must be at least 1, got {depth}")
+    items: queue.Queue = queue.Queue(maxsize=int(depth))
+    finished = object()
+    error: list[BaseException] = []
+
+    def produce():
+        try:
+            for item in iterator:
+                items.put(item)
+                if stop_requested is not None and stop_requested():
+                    break
+        except BaseException as exception:  # noqa: BLE001 - re-raised in the consumer
+            error.append(exception)
+        finally:
+            items.put(finished)
+
+    worker = threading.Thread(target=produce, name="episode-prefetch", daemon=True)
+    worker.start()
+    try:
+        while True:
+            item = items.get()
+            if item is finished:
+                break
+            yield item
+    finally:
+        items.put(finished) if not items.full() else None
+        worker.join(timeout=1.0)
+    if error:
+        raise error[0]
+
+
 def train_gt(model, volumes, split, train_classes, seed, steps, device,
              lambda_be=DEFAULT_LAMBDA_BE, lr=1e-3, log=print, setting=1,
              ce_implementation=COMPOSITE_CE, pair_policy="strict",
-             stop_requested=None, optimizer_observer=None):
+             stop_requested=None, optimizer_observer=None, augmenter=None,
+             step_observer=None, prefetch_depth=0):
     """Stage 2: Eq. 17 on class-balanced ground-truth episodes.
 
     Every loop iteration consumes one complete episode and performs exactly one
@@ -1016,7 +1065,10 @@ def train_gt(model, volumes, split, train_classes, seed, steps, device,
     if not held:
         raise ValueError("train_classes must leave at least one held class")
     episodes = ground_truth_stream(volumes, split, train_classes, held, setting, seed,
-                                   pair_policy=pair_policy)
+                                   pair_policy=pair_policy, augmenter=augmenter)
+    if int(prefetch_depth) > 0:
+        episodes = prefetch(episodes, depth=int(prefetch_depth),
+                            stop_requested=stop_requested)
     optimizer = torch.optim.SGD([p for p in model.parameters() if p.requires_grad],
                                 lr=lr, momentum=0.9, weight_decay=5e-4)
     if optimizer_observer is not None:
@@ -1066,6 +1118,8 @@ def train_gt(model, volumes, split, train_classes, seed, steps, device,
                       (outputs["diagnostics"].get("pcm") or [{}])[0].items()})
         history.append(entry)
         log(step + 1, entry)
+        if step_observer is not None:
+            step_observer(step + 1, entry, model)
         if stop_requested is not None and stop_requested():
             break
     return history

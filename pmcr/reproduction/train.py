@@ -368,6 +368,7 @@ class TrainConfig:
     num_workers: int = 0
     novel_class: int | None = None
     execution_policy: str = LEGACY_SSL_EXECUTION_POLICY
+    max_source_attempts: int = 8
 
     def __post_init__(self):
         if self.fold < 0:
@@ -380,6 +381,8 @@ class TrainConfig:
             raise ValueError("setting must be 1/2 (or 'setting1'/'setting2')")
         if self.steps < 0:
             raise ValueError("steps must be >= 0")
+        if self.max_source_attempts < 1:
+            raise ValueError("max_source_attempts must be >= 1")
         if self.num_workers != 0:
             raise ValueError(
                 "the minimal CPU implementation requires num_workers=0 so the XPU "
@@ -442,6 +445,8 @@ class SSLController:
             self.loss_fn = reference_ssl_loss
         self.augmenter = augmenter if augmenter is not None else _augment.JointViewAugmenter()
         self.max_aug_attempts = int(max_aug_attempts)
+        self.max_source_attempts = int(config.max_source_attempts)
+        self.source_rejections: list[dict] = []
         self.setting = 2 if config.setting in (2, "setting2") else 1
         self.setting_name = "setting2" if self.setting == 2 else "setting1"
         self.rng = np.random.RandomState(int(config.seed))
@@ -518,27 +523,65 @@ class SSLController:
         return str(patient_id), int(slice_index), pseudo_id, image, mask
 
     def sample_episode(self):
-        """Two independent augmented views of one pseudo object at full slice size."""
-        patient_id, slice_index, pseudo_id, image, mask = self.sample_source()
-        support_image, support_mask = self.augmenter.view(
-            self.rng, image, mask, max_attempts=self.max_aug_attempts
+        """Two independent augmented views of one pseudo object at full slice size.
+
+        Mirrors :meth:`SupervisedEpisodes.sample`: a candidate whose views all fail
+        the bounded rejection loop is discarded and another candidate is drawn.  A
+        pseudo object of a few pixels can genuinely vanish under the affine and
+        elastic resampling, so exhausting ten view attempts is a property of that
+        object, not a reason to abort a run that has already trained for hours.
+
+        Only rejected candidates consume extra RNG draws, so an episode that
+        succeeds on its first candidate is bit-identical to the stream produced
+        before this fallback existed.
+        """
+        rejected: list[dict] = []
+        last: dict | None = None
+        for _ in range(self.max_source_attempts):
+            patient_id, slice_index, pseudo_id, image, mask = self.sample_source()
+            try:
+                support_image, support_mask = self.augmenter.view(
+                    self.rng, image, mask, max_attempts=self.max_aug_attempts
+                )
+                query_image, query_mask = self.augmenter.view(
+                    self.rng, image, mask, max_attempts=self.max_aug_attempts
+                )
+            except _augment.AugmentationError as error:
+                last = {
+                    "patient_id": str(patient_id),
+                    "slice": int(slice_index),
+                    "pseudo_id": int(pseudo_id),
+                    "source_area": int(mask.sum()),
+                    "error": str(error),
+                }
+                rejected.append(last)
+                continue
+            self.source_rejections.extend(rejected)
+            return {
+                "support_image": self._tile(support_image),
+                "support_mask": self._mask_tensor(support_mask),
+                "query_image": self._tile(query_image),
+                "query_mask": self._mask_tensor(query_mask),
+                "support_area": int(support_mask.sum()),
+                "query_area": int(query_mask.sum()),
+                "source_rejections": list(rejected),
+                "provenance": {
+                    "patient_id": patient_id,
+                    "slice": slice_index,
+                    "pseudo_id": pseudo_id,
+                },
+            }
+        self.source_rejections.extend(rejected)
+        if last is None:  # pragma: no cover - rejected stays empty only with <1 attempt
+            detail = "no candidate drawn"
+        else:
+            detail = (
+                f"last: patient {last['patient_id']} slice {last['slice']} "
+                f"pseudo {last['pseudo_id']} area {last['source_area']}; {last['error']}"
+            )
+        raise _augment.AugmentationError(
+            f"no usable source after {self.max_source_attempts} bounded candidates ({detail})"
         )
-        query_image, query_mask = self.augmenter.view(
-            self.rng, image, mask, max_attempts=self.max_aug_attempts
-        )
-        return {
-            "support_image": self._tile(support_image),
-            "support_mask": self._mask_tensor(support_mask),
-            "query_image": self._tile(query_image),
-            "query_mask": self._mask_tensor(query_mask),
-            "support_area": int(support_mask.sum()),
-            "query_area": int(query_mask.sum()),
-            "provenance": {
-                "patient_id": patient_id,
-                "slice": slice_index,
-                "pseudo_id": pseudo_id,
-            },
-        }
 
     @staticmethod
     def _tile(image):
@@ -599,6 +642,7 @@ class SSLController:
             "provenance": episode["provenance"],
             "support_area": int(episode["support_area"]),
             "query_area": int(episode["query_area"]),
+            "source_rejections": len(episode["source_rejections"]),
             "device_memory_bytes": _memory_bytes(device),
         }
 
@@ -858,6 +902,8 @@ class SSLController:
             "checkpoints": [path.name for path in self._checkpoints],
             "manifest_path": str(run_dir / MANIFEST_NAME),
             "metrics_path": str(run_dir / "metrics.jsonl"),
+            "max_source_attempts": self.max_source_attempts,
+            "source_rejections": len(self.source_rejections),
         }
         return summary
 

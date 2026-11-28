@@ -247,6 +247,121 @@ class JointAugmentationTests(unittest.TestCase):
 
 
 class ControllerSamplingTests(unittest.TestCase):
+    def _tiny_source(self):
+        """A one-pixel pseudo object, the shape that stalls the view loop."""
+        image = np.zeros((SIZE, SIZE), np.float32)
+        mask = np.zeros((SIZE, SIZE), bool)
+        mask[0, 0] = True
+        return "1", 0, 1, image, mask
+
+    def _controller_rejecting_tiny(self, tmp, *, attempts=8):
+        volumes = _ssl_volumes(5)
+        fake = _FakeVolumes(volumes)
+        split = patient_split(fake.patient_ids, 0)
+        train_classes, test_classes = group_classes(0)
+        config = TrainConfig(
+            processed=str(Path(tmp) / "processed"),
+            run_dir=str(Path(tmp) / "run"),
+            weights=None,
+            steps=1,
+            seed=SEED,
+            device="cpu",
+            resume=None,
+            snapshot_every=1,
+            log_every=1,
+            max_source_attempts=attempts,
+        )
+        controller = SSLController(
+            config, _tiny_model(), fake, split=split,
+            train_classes=train_classes, test_classes=test_classes, device="cpu",
+        )
+        real_view = controller.augmenter.view
+
+        def view(rng, image, mask, max_attempts=10):
+            if int(np.asarray(mask).sum()) == 1:
+                raise augment.AugmentationError("tiny source vanishes under resampling")
+            return real_view(rng, image, mask, max_attempts=max_attempts)
+
+        controller.augmenter.view = view
+        return controller
+
+    def test_a_tiny_source_is_resampled_instead_of_aborting(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            controller = self._controller_rejecting_tiny(tmp)
+            normal = None
+            for patient_id, slice_index in controller.candidate_slices:
+                volume = controller.volumes.get(patient_id)
+                pseudo = np.asarray(volume["pseudo"])[slice_index]
+                present = [int(value) for value in np.unique(pseudo) if value > 0]
+                mask = pseudo == present[0]
+                if int(mask.sum()) > 1:
+                    normal = (
+                        str(patient_id), int(slice_index), present[0],
+                        np.asarray(volume["image"], np.float32)[slice_index], mask,
+                    )
+                    break
+            if normal is None:
+                self.fail("fixture has no non-degenerate candidate")
+            with mock.patch.object(
+                controller, "sample_source",
+                side_effect=[self._tiny_source(), normal, normal, normal],
+            ):
+                episode = controller.sample_episode()
+            self.assertEqual(len(episode["source_rejections"]), 1)
+            self.assertEqual(episode["source_rejections"][0]["source_area"], 1)
+            self.assertEqual(episode["provenance"]["patient_id"], normal[0])
+            self.assertGreater(episode["support_area"], 0)
+            self.assertGreater(episode["query_area"], 0)
+            self.assertEqual(len(controller.source_rejections), 1)
+
+    def test_an_exhausted_source_budget_fails_closed_and_names_the_candidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            controller = self._controller_rejecting_tiny(tmp, attempts=3)
+            calls = {"count": 0}
+
+            def always_tiny():
+                calls["count"] += 1
+                return self._tiny_source()
+
+            with (
+                mock.patch.object(controller, "sample_source", side_effect=always_tiny),
+                self.assertRaises(augment.AugmentationError) as caught,
+            ):
+                controller.sample_episode()
+            self.assertEqual(calls["count"], 3)
+            self.assertIn("no usable source after 3 bounded candidates", str(caught.exception))
+            self.assertIn("area 1", str(caught.exception))
+            self.assertEqual(len(controller.source_rejections), 3)
+
+    def test_a_successful_episode_draws_the_same_rng_as_the_pre_fallback_path(self):
+        """No extra RNG draws on success: the accepted stream is unchanged."""
+        with tempfile.TemporaryDirectory() as tmp:
+            patched = self._controller_rejecting_tiny(tmp)
+            legacy = self._controller_rejecting_tiny(tmp)
+            episode = patched.sample_episode()
+
+            patient_id, slice_index, pseudo_id, image, mask = legacy.sample_source()
+            support_image, support_mask = legacy.augmenter.view(
+                legacy.rng, image, mask, max_attempts=legacy.max_aug_attempts
+            )
+            query_image, query_mask = legacy.augmenter.view(
+                legacy.rng, image, mask, max_attempts=legacy.max_aug_attempts
+            )
+
+            self.assertEqual(episode["source_rejections"], [])
+            self.assertEqual(episode["provenance"],
+                             {"patient_id": patient_id, "slice": slice_index,
+                              "pseudo_id": pseudo_id})
+            torch.testing.assert_close(episode["support_mask"],
+                                       legacy._mask_tensor(support_mask))
+            torch.testing.assert_close(episode["query_mask"],
+                                       legacy._mask_tensor(query_mask))
+            torch.testing.assert_close(episode["support_image"],
+                                       legacy._tile(support_image))
+            torch.testing.assert_close(episode["query_image"], legacy._tile(query_image))
+            self.assertEqual(patched.rng.get_state()[1].tolist(),
+                             legacy.rng.get_state()[1].tolist())
+
     def test_train_pool_excludes_query_and_support_patients(self):
         with tempfile.TemporaryDirectory() as tmp:
             volumes = _ssl_volumes(5)

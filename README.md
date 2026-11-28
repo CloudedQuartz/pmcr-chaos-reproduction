@@ -11,7 +11,51 @@ Reasoning for Few-Shot Medical Image Segmentation* (IEEE TMI 2024):
 
 **Neither currently reproduces the paper's published PMCR scores.**
 
-## Fixed full-coverage reconstruction (running, incomplete)
+## Current minimal paper-constrained path
+
+`pmcr/minimal_repro.py` is the isolated, readable supervised-stage entrypoint on
+existing CHAOS data. It reuses a validated SSL teacher and the full encoder,
+classifier and CRR; `pmcr/reproduction/paper_pcm.py` supplies the printed raw-dot
+PCM operations. Historical trainers and evidence remain separate.
+
+**Status: not a successful training reproduction.** One real XPU update completed,
+but its raw `L_be` was `7.1847e10` and the next forward failed after the update
+inflated encoder parameter norm from `60.13` to `9.162e9`. Independent matrix
+recomputation matches Eq. 9 to `2.65e-8` relative error; no missing divisor was
+found. Log-domain marginals and invariant per-row OT cost centering fix arithmetic
+without changing the selected mathematical problem. They do not repair learning.
+
+The paper leaves the Eq. 7 normalizer unspecified and prints an entropy sign
+inconsistent with its Sinkhorn procedure. Those choices are mandatory arguments,
+not hidden author settings. Q/K/V initialization is a named function (default:
+untouched PyTorch initialization). `--transport-gradient` explicitly records
+unrolled or fixed-plan gradients; its default preserves prior computation.
+Other inherited CRR conventions are documented, not claimed author-identical.
+The SSL-initializer → GT sequence is inferred: PMCR does not specify that schedule,
+and reference [18] uses SSL-only training. PMCR's testing “finetune” wording does
+not specify optimizer updates; support-conditioned forward refinement is present,
+but gradient-based testing updates are not implemented. See the current
+[fidelity record](docs/pcm-fidelity-check-v1.md) and the preserved
+`runs/pmcr-minimal-smoke-1step-xpu-v4/` and
+`runs/pmcr-minimal-v4-exact-matrix-audit.json` artifacts.
+
+Inspect the recipe without loading a model or accessing hardware:
+
+```bash
+.venv-xpu212/bin/python -m pmcr.minimal_repro \
+  --marginal softmax_dot_mean --transport-convention standard_convex \
+  --sinkhorn-iterations 100 --sinkhorn-tolerance 1e-3 \
+  --ssl-init runs/chaos-alp-f0-g0-10k-20261003-main-recovery/checkpoint-00010000.pt \
+  --ssl-step 10000 \
+  --ssl-sha256 77d2612913ae4d2bfcba6b5dbe379d0c35b471feea8265e57b210f5765d0e779
+```
+
+This example records one interpretation, not recovered author choices. Execution
+additionally requires `--execute`, explicit `--steps`, and a fresh `--out`; current
+instability is not grounds to silently normalize features, rescale Eq. 9, or tune
+its printed coefficient.
+
+## Historical full-coverage reconstruction (stopped, incomplete)
 
 `pmcr/simple_repro.py` is the readable entrypoint using the audited full-size
 historical PCM, CRR, and adaptive prototype classifier. `pmcr/chaos_benchmark.py`
@@ -438,3 +482,64 @@ are handled by the separate `pmcr.reproduction` pipeline above.
   scores is out of scope.
 - The prototype does not implement dataset preprocessing or paper fold definitions;
   those are provided separately by the real-data ALP baseline above.
+
+## Replaying the local 20-step energy-N run
+
+`--marginal energy_n` (with exact `log_energy_n`), `--head-init metric-preserving`
+and `--normalize-operands` select the configuration of the local run recorded in
+`runs/pmcr-scale-invariant-train20-v2/`: 20/20 training steps, no evaluation. It is
+an explicitly labelled Eq. 9 scale-invariant experiment, not the raw paper
+objective and not a Dice or paper-reproduction result. Defaults remain raw and
+torch-initialized.
+
+Plan only (no hardware, checkpoint or volume access):
+
+```bash
+.venv-xpu212/bin/python -m pmcr.minimal_repro \
+  --marginal energy_n --transport-convention standard_convex \
+  --head-init metric-preserving --normalize-operands \
+  --sinkhorn-iterations 1000 --sinkhorn-tolerance 1e-3 \
+  --ssl-init runs/chaos-alp-f0-g0-10k-20261003-main-recovery/checkpoint-00010000.pt \
+  --ssl-step 10000 \
+  --ssl-sha256 77d2612913ae4d2bfcba6b5dbe379d0c35b471feea8265e57b210f5765d0e779
+```
+
+Add `--execute --steps 20 --out NEW_DIR` to train into a fresh directory.
+
+Optional numerical execution controls (not a strict replay of that run):
+`--transport-backend cpu64 --adaptive-sinkhorn --sinkhorn-check-interval 25`.
+Only the small transport solve moves to CPU float64, through live differentiable
+copies; the encoder, attention, CRR and loss remain on the requested accelerator.
+With adaptive stopping, `--sinkhorn-iterations` is a maximum, not a fixed count.
+The unchanged mass/log-mass gates stop the solve, and an exhausted budget still
+raises; the returned coupling is also checked after casting back. Defaults remain
+native arithmetic and fixed iterations. No automatic training retry or resume is
+introduced. These controls do not change the separately labelled Eq. 9 departure.
+
+`--svd-backend cpu64` separately selects live CPU float64 SVD, returning the same
+number of leading vectors to the original device/dtype. It adds no rank filter,
+epsilon, singular-value rescaling, sign canonicalization or detached bases.
+This option addresses the measured float32 backward failure from repeated unused
+tail singular values; it is not a guarantee against every degenerate spectrum.
+Native CPU64 paired signs can differ from float32, so this is an explicit local
+numerical convention, not strict replay or a recovered author implementation.
+The default remains `--svd-backend native`.
+
+`--epsilon-scaling` additionally enables **numerical homotopy**, requiring
+`--adaptive-sinkhorn` and an unclamped log-marginal mode. Intermediate temperatures
+only warm the live duals; the returned plan must reach exactly the original
+`mu=0.1` and pass the unchanged gates. The iteration budget is global across all
+stages. Marginals, features, loss and final regularization are not rescaled.
+This is not fixed-trajectory or strict plan replay: one captured case differed by
+0.00472 in plan L1 despite both solvers meeting the same 0.001 marginal gate.
+It is default-off, and exhaustion still raises rather than returning a warm plan.
+
+`--column-preconditioner` is a further **experimental, default-off** numerical
+completion requiring CPU64 transport, epsilon scaling, adaptive stopping,
+25-round checks, and no log floor. After a stage's first failed check it permits one live semi-dual column
+correction. The same global budget includes the row check, 52 bisections, one
+Newton update, and ordinary Sinkhorn rounds. The original valid bracket and
+coordinate-residual check guard Newton; no clipping, cost/marginal rescaling,
+detached duals, or relaxed final mass/log/cast gates are introduced. Finite plans
+and gradients need not replay the unpreconditioned path. Passing captured CPU
+cases does **not** establish full-run stability, accuracy, or paper parity.
